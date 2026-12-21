@@ -1,0 +1,455 @@
+{
+  "benchmarks": {},
+  "checkpoints": {
+    "4b": {
+      "base": {
+        "effect": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "components": 1002,
+          "delta_pp": 0.0,
+          "draws": 5000,
+          "harms": 0,
+          "n": 1002,
+          "rescues": 0,
+          "seed": 20261221
+        },
+        "general": {
+          "invalid": 0,
+          "n": 642,
+          "passes": 493,
+          "truncated": 61
+        },
+        "no_k": {
+          "invalid": 954,
+          "n": 1002,
+          "passes": 0,
+          "truncated": 29
+        },
+        "routing": {
+          "10": {
+            "cap": {
+              "harmed": 0.0,
+              "net": 0.0,
+              "rescued": 0.0,
+              "used": 100
+            },
+            "comparison": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "draws": 5000,
+              "pp": 0.0
+            },
+            "difficulty": {
+              "harmed": 0.0,
+              "net": 0.0,
+              "rescued": 0.0,
+              "used": 100
+            },
+            "k": 100,
+            "signed": {
+              "harmed": 0.0,
+              "net": 0.0,
+              "rescued": 0.0,
+              "used": 100
+            },
+            "uniform": 0.0
+          },
+          "20": {
+            "cap": {
+              "harmed": 0.0,
+              "net": 0.0,
+              "rescued": 0.0,
+              "used": 200
+            },
+            "difficulty": {
+              "harmed": 0.0,
+              "net": 0.0,
+              "rescued": 0.0,
+              "used": 200
+            },
+            "k": 200,
+            "signed": {
+              "harmed": 0.0,
+              "net": 0.0,
+              "rescued": 0.0,
+              "used": 200
+            },
+            "uniform": 0.0
+          },
+          "5": {
+            "cap": {
+              "harmed": 0.0,
+              "net": 0.0,
+              "rescued": 0.0,
+              "used": 50
+            },
+            "difficulty": {
+              "harmed": 0.0,
+              "net": 0.0,
+              "rescued": 0.0,
+              "used": 50
+            },
+            "k": 50,
+            "signed": {
+              "harmed": 0.0,
+              "net": 0.0,
+              "rescued": 0.0,
+              "used": 50
+            },
+            "uniform": 0.0
+          },
+          "50": {
+            "cap": {
+              "harmed": 0.0,
+              "net": 0.0,
+              "rescued": 0.0,
+              "used": 501
+            },
+            "difficulty": {
+              "harmed": 0.0,
+              "net": 0.0,
+              "rescued": 0.0,
+              "used": 501
+            },
+            "k": 501,
+            "signed": {
+              "harmed": 0.0,
+              "net": 0.0,
+              "rescued": 0.0,
+              "used": 501
+            },
+            "uniform": 0.0
+          }
+        },
+        "with_k": {
+          "invalid": 1002,
+          "n": 1002,
+          "passes": 0,
+          "truncated": 28
+        },
+        "without_fence": {
+          "blocks": 1739,
+          "no_k": {
+            "passes": 1,
+            "valid": 78
+          },
+          "with_k": {
+            "passes": 3,
+            "valid": 263
+          }
+        }
+      },
+      "control": {
+        "effect": {
+          "ci95": [
+            2.1956087824351296,
+            7.385229540918163
+          ],
+          "components": 1002,
+          "delta_pp": 4.790419161676646,
+          "draws": 5000,
+          "harms": 64,
+          "n": 1002,
+          "rescues": 112,
+          "seed": 20261221
+        },
+        "general": {
+          "invalid": 0,
+          "n": 642,
+          "passes": 616,
+          "truncated": 0
+        },
+        "no_k": {
+          "invalid": 0,
+          "n": 1002,
+          "passes": 761,
+          "truncated": 0
+        },
+        "routing": {
+          "10": {
+            "cap": {
+              "harmed": 8.0,
+              "net": 19.0,
+              "rescued": 27.0,
+              "used": 100
+            },
+            "comparison": {
+              "ci95": [
+                -0.19960079840319359,
+                2.5948103792415167
+              ],
+              "draws": 5000,
+              "pp": 1.1976047904191618
+            },
+            "difficulty": {
+              "harmed": 9.0,
+              "net": 7.0,
+              "rescued": 16.0,
+              "used": 100
+            },
+            "k": 100,
+            "signed": {
+              "harmed": 8.0,
+              "net": 19.0,
+              "rescued": 27.0,
+              "used": 100
+            },
+            "uniform": 4.790419161676647
+          },
+          "20": {
+            "cap": {
+              "harmed": 13.0,
+              "net": 36.0,
+              "rescued": 49.0,
+              "used": 200
+            },
+            "difficulty": {
+              "harmed": 20.0,
+              "net": 21.0,
+              "rescued": 41.0,
+              "used": 200
+            },
+            "k": 200,
+            "signed": {
+              "harmed": 13.0,
+              "net": 36.0,
+              "rescued": 49.0,
+              "used": 200
+            },
+            "uniform": 9.580838323353294
+          },
+          "5": {
+            "cap": {
+              "harmed": 4.0,
+              "net": 10.0,
+              "rescued": 14.0,
+              "used": 50
+            },
+            "difficulty": {
+              "harmed": 1.0,
+              "net": 6.0,
+              "rescued": 7.0,
+              "used": 50
+            },
+            "k": 50,
+            "signed": {
+              "harmed": 4.0,
+              "net": 10.0,
+              "rescued": 14.0,
+              "used": 50
+            },
+            "uniform": 2.3952095808383236
+          },
+          "50": {
+            "cap": {
+              "harmed": 38.0,
+              "net": 46.0,
+              "rescued": 84.0,
+              "used": 501
+            },
+            "difficulty": {
+              "harmed": 42.0,
+              "net": 50.0,
+              "rescued": 92.0,
+              "used": 501
+            },
+            "k": 501,
+            "signed": {
+              "harmed": 38.0,
+              "net": 46.0,
+              "rescued": 84.0,
+              "used": 501
+            },
+            "uniform": 24.0
+          }
+        },
+        "with_k": {
+          "invalid": 0,
+          "n": 1002,
+          "passes": 809,
+          "truncated": 0
+        },
+        "without_fence": {
+          "blocks": 0,
+          "no_k": {
+            "passes": 761,
+            "valid": 1002
+          },
+          "with_k": {
+            "passes": 809,
+            "valid": 1002
+          }
+        }
+      }
+    },
+    "9b": {
+      "base": {
+        "effect": {
+          "ci95": [
+            6.287425149700598,
+            9.980039920159681
+          ],
+          "components": 1002,
+          "delta_pp": 8.083832335329342,
+          "draws": 5000,
+          "harms": 7,
+          "n": 1002,
+          "rescues": 88,
+          "seed": 20261221
+        },
+        "general": {
+          "invalid": 0,
+          "n": 642,
+          "passes": 625,
+          "truncated": 0
+        },
+        "no_k": {
+          "invalid": 0,
+          "n": 1002,
+          "passes": 77,
+          "truncated": 0
+        },
+        "routing": {
+          "10": {
+            "cap": {
+              "harmed": 0.0,
+              "net": 15.0,
+              "rescued": 15.0,
+              "used": 100
+            },
+            "comparison": {
+              "ci95": [
+                -0.19960079840319359,
+                1.4970059880239521
+              ],
+              "draws": 5000,
+              "pp": 0.5988023952095809
+            },
+            "difficulty": {
+              "harmed": 0.0,
+              "net": 9.0,
+              "rescued": 9.0,
+              "used": 100
+            },
+            "k": 100,
+            "signed": {
+              "harmed": 0.0,
+              "net": 15.0,
+              "rescued": 15.0,
+              "used": 100
+            },
+            "uniform": 8.08383233532934
+          },
+          "20": {
+            "cap": {
+              "harmed": 0.0,
+              "net": 32.0,
+              "rescued": 32.0,
+              "used": 200
+            },
+            "difficulty": {
+              "harmed": 2.0,
+              "net": 20.0,
+              "rescued": 22.0,
+              "used": 200
+            },
+            "k": 200,
+            "signed": {
+              "harmed": 0.0,
+              "net": 32.0,
+              "rescued": 32.0,
+              "used": 200
+            },
+            "uniform": 16.16766467065868
+          },
+          "5": {
+            "cap": {
+              "harmed": 0.0,
+              "net": 6.0,
+              "rescued": 6.0,
+              "used": 50
+            },
+            "difficulty": {
+              "harmed": 0.0,
+              "net": 3.0,
+              "rescued": 3.0,
+              "used": 50
+            },
+            "k": 50,
+            "signed": {
+              "harmed": 0.0,
+              "net": 6.0,
+              "rescued": 6.0,
+              "used": 50
+            },
+            "uniform": 4.04191616766467
+          },
+          "50": {
+            "cap": {
+              "harmed": 2.0,
+              "net": 61.0,
+              "rescued": 63.0,
+              "used": 501
+            },
+            "difficulty": {
+              "harmed": 3.0,
+              "net": 56.0,
+              "rescued": 59.0,
+              "used": 501
+            },
+            "k": 501,
+            "signed": {
+              "harmed": 2.0,
+              "net": 61.0,
+              "rescued": 63.0,
+              "used": 501
+            },
+            "uniform": 40.5
+          }
+        },
+        "with_k": {
+          "invalid": 0,
+          "n": 1002,
+          "passes": 158,
+          "truncated": 0
+        },
+        "without_fence": {
+          "blocks": 0,
+          "no_k": {
+            "passes": 77,
+            "valid": 1002
+          },
+          "with_k": {
+            "passes": 158,
+            "valid": 1002
+          }
+        }
+      }
+    }
+  },
+  "contrasts": {},
+  "training": {
+    "4b": {
+      "control": {
+        "accumulation": 12,
+        "batch": 384,
+        "gpu_hours": 21.035555555555554,
+        "grad_norm": 1.841769,
+        "loss": 0.433317,
+        "micro": 4,
+        "peak_GiB": 13.77,
+        "seen": 200064,
+        "step": 521,
+        "supervised": 4765198,
+        "tokens": 127066558,
+        "wall_seconds": 9466.0,
+        "world": 8
+      }
+    }
+  }
+}

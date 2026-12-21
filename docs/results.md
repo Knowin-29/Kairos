@@ -122,3 +122,46 @@ The 100-request gain ranking preserves all 77 original successes and repairs 15 
 Primary scoring requires a single JSON object with the specified keys, finite coordinates and positive depth. On the 4B parent, 48 answers satisfy this contract without K and zero satisfy it with K. A secondary analysis removes one complete Markdown fence from 1,739 responses while preserving their numeric content. Valid counts rise to 78 and 263. One and three centers, respectively, meet the geometric threshold. This isolates the effect of formatting while preserving the original score and denominator.
 
 The [parent aggregates](data/parents.json) include both scoring passes. The [reproduction commands](reproduction.md#check-paired-prompts) regenerate them from sealed predictions.
+
+## Camera exposure and representation
+
+Each model is evaluated twice on the same 1,002 scenes. Location passes require valid coordinates with positive depth and a center error at most 10% of reference depth. General exact match uses 642 questions. Invalid counts combine both location prompts. Changes compare the two prompts for a single checkpoint. Paired 95% intervals in percentage points use 5,000 scene resamples.
+
+Full K supplies camera intrinsics on all 35,000 center examples. XYZ supplies them on half, and Ray + depth keeps those same inputs while changing the target. The 4B exposure comparison also changes the grouping of examples within microbatches. Both representation arms use the same grouping.
+
+**4B after full exposure.** The model produced valid coordinates for all 2,004 prompts. Adding intrinsics corrected 112 answers and displaced 64 correct ones, a net gain of 48. This raised the pass rate from 75.95% to 80.74%. General exact match was 616/642. The strict scoring rule is identical to the one used for the parent checkpoints.
+
+| Model | Arm | Without K | With K | Rescued | Lost | Invalid | General | Change in pp [95% CI] |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4B | Parent | 0 | 0 | 0 | 0 | 1956 | 493 | +0.00 [0.00, 0.00] |
+| 4B | Full K | 761 | 809 | 112 | 64 | 0 | 616 | +4.79 [2.20, 7.39] |
+| 9B | Parent | 77 | 158 | 88 | 7 | 0 | 625 | +8.08 [6.29, 9.98] |
+
+### Requesting camera information
+
+Net changes in correct answers at 100 requests use fixed rankings from a separate 96-scene study. The cap skips nonpositive gains. Averaging over ties can yield fractional changes. The final column compares signed gain with risk under an exact quota.
+
+| Model | Arm | Uniform | Risk | Gain | Cap used | Cap net | Gain vs. risk in pp [95% CI] |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4B | Parent | 0.0 | 0.0 | 0.0 | 100 | 0.0 | +0.00 [0.00, 0.00] |
+| 4B | Full K | 4.8 | 7.0 | 19.0 | 100 | 19.0 | +1.20 [-0.20, 2.59] |
+| 9B | Parent | 8.1 | 9.0 | 15.0 | 100 | 15.0 | +0.60 [-0.20, 1.50] |
+
+At 100 requests, signed gain recovers 27 misses and loses eight original successes. Risk ranking recovers 16 and loses nine. The difference is 12 correct answers, or 1.20 percentage points (95% CI [−0.20, 2.59]). The interval includes zero. At 501 requests, risk recovers four more answers on net. The table shows why request volume matters even when both rankings stay fixed.
+
+| 4B full K · requests | Signed net | Risk net | Correct with signed gain | Correct with risk |
+| --- | --- | ---: | ---: | ---: |
+| 50 | 10 | 6 | 771 | 767 |
+| 100 | 19 | 7 | 780 | 768 |
+| 200 | 36 | 21 | 797 | 782 |
+| 501 | 46 | 50 | 807 | 811 |
+
+### Training traces
+
+Each run uses 521 optimizer updates on 200,064 examples. Four examples per rank and the accumulation counts below yield a global batch of 384. Loss and gradient norm come from the last update. Memory is the peak allocation on rank zero.
+
+| Model | Arm | GPUs | Accum. | Tokens | Supervised | Loss | Grad. norm | GiB | GPU h |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4B | Full K | 8 | 12 | 127,066,558 | 4,765,198 | 0.4333 | 1.842 | 13.77 | 21.04 |
+
+[Download the aggregate counts, all four budgets and paired intervals](data/comparison.json).

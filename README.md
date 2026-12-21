@@ -28,6 +28,20 @@ A robot holds a bowl over a plate. Waiting eight steps gives it a fresh view, bu
 
 A ranking learned on 96 separate scenes selects 100 of 1,002 scenes for a second answer. On the spatial 9B parent, it preserves all 77 original successes and corrects **15 more**. Ranking by failure risk corrects nine. [Inspect the paired interval, both parent models and the output-format analysis](docs/results.md#camera-intrinsics).
 
+### [Compare camera exposure and output formats ↗](docs/results.md#camera-exposure-and-representation)
+
+**4B after one training pass.** The full-exposure model returns valid locations for all 2,004 prompts. Supplying camera intrinsics raises the pass count from **761 to 809** on 1,002 scenes. With 100 requests, signed gain reaches 780 correct answers and risk ranking reaches 768. [Explore all four request budgets ↗](https://knowin-29.github.io/Kairos/?checkpoint=4b-control#camera-study)
+
+Full K supplies camera intrinsics on all 35,000 center examples. XYZ supplies them on half, and Ray + depth keeps those same inputs while changing the target. The 4B exposure comparison also changes the grouping of examples within microbatches. Both representation arms use the same grouping.
+
+Correct responses for each checkpoint on 1,002 matched scenes per condition and 642 general questions.
+
+| Model | Arm | Without K | With K | General |
+| --- | --- | ---: | ---: | ---: |
+| 4B | Parent | 0 | 0 | 493 |
+| 4B | Full K | 761 | 809 | 616 |
+| 9B | Parent | 77 | 158 | 625 |
+
 ## Quick start
 
 Use Python 3.11 or 3.12. The example and result explorer run on a CPU.

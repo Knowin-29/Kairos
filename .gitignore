@@ -50,3 +50,4 @@ build/
 dist/
 !/docs/data/summary.json
 !/docs/data/parents.json
+!/docs/data/comparison.json

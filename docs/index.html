@@ -243,13 +243,12 @@
         <div class="chapterhead">
           <div class="index" data-zh="03  /  相机内参与定位">03 &nbsp; / &nbsp; Camera information</div>
           <h2 data-zh="给出相机内参，哪些答案会变？">When does camera calibration help?</h2>
-          <p
-            data-zh="让同一个经过空间任务微调的 9B 基座模型对 1,002 个场景各回答两遍。图片和目标框保持不变，第二遍提供相机内参 K。定位正确数从 77 增至 158，成功率提高 8.08 个百分点，95% 区间为 [6.29, 9.98]。"
-          >
-            The same spatially adapted 9B checkpoint sees each of 1,002 scenes twice. The image and
-            target box stay fixed. Adding camera intrinsics K raises the number of correct centers from
-            77 to 158, a gain of 8.08 percentage points (95% CI [6.29, 9.98]).
-          </p>
+          <p data-zh="固定图像、目标框和模型，逐一对照 1,002 个场景的两次回答。第二次提供相机内参 K。选择模型，再调整允许请求内参的次数。">Keep the image, target box and checkpoint fixed. Each of 1,002 scenes has two answers, one with camera intrinsics K and one without. Pick a checkpoint and set a request budget.</p>
+          <div class="modelChoice">
+            <label for="checkpoint" data-zh="评测模型">Checkpoint</label>
+            <select id="checkpoint"></select>
+          </div>
+          <p id="modelEffect" aria-live="polite"></p>
         </div>
         <div class="pairedStrip" id="pairedStrip"></div>
         <div class="switchrow">
@@ -298,9 +297,22 @@
           >
         </details>
       </section>
+      <section class="wrap chapter" id="model-comparison">
+<div class="chapterhead"><div class="index"><span data-zh="04  /  模型对照">04  /  Model comparison</span></div><h2><span data-zh="输出格式如何影响三维定位？">How does the output format affect localization?</span></h2>
+<p><span data-zh="全量 K 为全部 35,000 条中心定位训练样本提供相机内参。XYZ 只为其中一半提供内参。射线与深度组沿用 XYZ 的输入，改变输出表示。4B 的内参覆盖率对照还改变了微批分组，两种输出表示的分组一致。">Full K supplies camera intrinsics on all 35,000 center examples. XYZ supplies them on half, and Ray + depth keeps those same inputs while changing the target. The 4B exposure comparison also changes the grouping of examples within microbatches. Both representation arms use the same grouping.</span></p>
+</div>
+<div class="tablewrap"><table><thead><tr><th><span data-zh="模型">Model</span></th><th><span data-zh="设置">Arm</span></th><th><span data-zh="无内参">Without K</span></th><th><span data-zh="有内参">With K</span></th><th><span data-zh="通用题">General</span></th><th><span data-zh="变化百分点 [95% 区间]">Change in pp [95% CI]</span></th></tr></thead><tbody><tr><td>4B</td><td><span data-zh="基座">Parent</span></td><td>0</td><td>0</td><td>493</td><td>+0.00 [0.00, 0.00]</td></tr>
+<tr><td>4B</td><td><span data-zh="全量 K">Full K</span></td><td>761</td><td>809</td><td>616</td><td>+4.79 [2.20, 7.39]</td></tr>
+<tr><td>9B</td><td><span data-zh="基座">Parent</span></td><td>77</td><td>158</td><td>625</td><td>+8.08 [6.29, 9.98]</td></tr></tbody></table></div>
+<p class="note"><span data-zh="两种定位条件分别使用同一批 1,002 个场景，通用题共 642 道。最后一列是同一行加入内参后的定位成功率变化。">Location counts use the same 1,002 scenes in each condition. General counts use 642 questions. The last column measures the effect of adding K within each row.</span></p>
+<details><summary><span data-zh="训练记录 · 每组 200,064 条样本，521 步">Training · 521 updates on 200,064 examples per run</span></summary>
+<div class="tablewrap"><table><thead><tr><th><span data-zh="模型">Model</span></th><th><span data-zh="设置">Arm</span></th><th><span data-zh="卡数">GPUs</span></th><th><span data-zh="累积次数">Accumulation</span></th><th><span data-zh="末步损失">Final loss</span></th><th><span data-zh="峰值 GiB">Peak GiB</span></th></tr></thead><tbody><tr><td>4B</td><td><span data-zh="全量 K">Full K</span></td><td>8</td><td>12</td><td>0.4333</td><td>13.77</td></tr></tbody></table></div>
+</details>
+<a class="textlink" href="https://github.com/Knowin-29/Kairos/blob/main/docs/results.md#camera-exposure-and-representation"><span data-zh="逐项查看对照结果 ↗">Read the comparisons ↗</span></a>
+</section>
       <section id="reproduce" class="chapter wrap start">
         <div>
-          <div class="index" data-zh="04  /  开始复现">04 &nbsp; / &nbsp; Reproduce</div>
+          <div class="index" data-zh="05  /  开始复现">05 &nbsp; / &nbsp; Reproduce</div>
           <h2 data-zh="动手复现">Run it yourself.</h2>
           <p
             data-zh="在 CPU 上跑一组种子固定的合成示例，再读取实验汇总。复现指南列出了完整回放、4B 和 9B 训练与评测需要的数据和模型。"

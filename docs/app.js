@@ -343,15 +343,48 @@ function locationChart() {
     "</tbody>";
 }
 
-let parents,
+let parents, checkpoints,
   cameraRate = 10;
 function cameraStudy() {
-  if (!parents) return;
-  const q = parents["9b"],
+  if (!parents || !checkpoints) return;
+  for (const grid of document.querySelectorAll("#model-comparison table")) {
+    const headers = Array.from(grid.tHead.rows[0].cells, (cell) => cell.textContent);
+    for (const cell of grid.querySelectorAll("tbody td")) {
+      cell.dataset.label = headers[cell.cellIndex];
+    }
+  }
+  const picker = $("checkpoint");
+  const labels = {
+    base: t("Parent", "基座"),
+    control: t("Full K", "全量内参"),
+    xyz: t("XYZ · half K", "XYZ · 半量内参"),
+    ray: t("Ray + depth · half K", "射线与深度 · 半量内参"),
+  };
+  const selected = picker.value || new URL(location.href).searchParams.get("checkpoint");
+  const options = [];
+  for (const size of ["4b", "9b"]) {
+    for (const arm of Object.keys(labels)) {
+      if (!checkpoints[size][arm]) continue;
+      const sizeLabel = size === "9b" ? t("Spatial 9B", "空间 9B") : "4B";
+      options.push(new Option(sizeLabel + " · " + labels[arm], size + "-" + arm));
+    }
+  }
+  picker.replaceChildren(...options);
+  picker.value = options.some((o) => o.value === selected) ? selected : "9b-base";
+  const [size, arm] = picker.value.split("-");
+  const q = checkpoints[size][arm],
     e = q.effect,
     r = q.routing[cameraRate];
   const start = q.no_k.passes,
     both = start - e.harms;
+  const ci = e.ci95.map((x) => x.toFixed(2).replace("-", "−")).join(", ");
+  const pp = (e.delta_pp > 0 ? "+" : "") + e.delta_pp.toFixed(2).replace("-", "−");
+  $("modelEffect").textContent = t(
+    "Without K, " + fmt(start) + " estimates pass. With K, " + fmt(q.with_k.passes) +
+      " pass. The change is " + pp + " percentage points (95% CI [" + ci + "]).",
+    "无内参时答对 " + fmt(start) + " 个，提供内参后答对 " + fmt(q.with_k.passes) +
+      " 个。成功率变化为 " + pp + " 个百分点（95% 区间 [" + ci + "]）。",
+  );
   const pairs = [
     [both, t("Correct both times", "两次均正确"), "both"],
     [e.rescues, t("Corrected by K", "加入 K 后纠正"), "rescued"],
@@ -366,16 +399,18 @@ function cameraStudy() {
     "Supply K for " + r.k + " of " + fmt(e.n) + " scenes",
     "为 " + fmt(e.n) + " 个场景中的 " + r.k + " 个提供内参",
   );
-  const m = Math.max(r.signed.net, r.difficulty.net, r.uniform, 1);
+  const m = Math.max(Math.abs(r.signed.net), Math.abs(r.difficulty.net), Math.abs(r.uniform), 1);
+  const signedWidth = (n) => (100 * Math.abs(n)) / m;
+  const style = (n, kind) => (n < 0 ? "negative" : n === 0 ? "zero" : kind);
   function bars(name, z, kind) {
     return bar(
       name,
       delta(z.net),
-      (100 * z.net) / m,
-      kind,
+      signedWidth(z.net),
+      style(z.net, kind),
       t(
-        z.rescued + " rescues − " + z.harmed + " harms",
-        z.rescued + " 次纠正 − " + z.harmed + " 次损失",
+        fmt(z.rescued) + " rescues − " + fmt(z.harmed) + " harms",
+        fmt(z.rescued) + " 次纠正 − " + fmt(z.harmed) + " 次损失",
       ),
     );
   }
@@ -384,9 +419,9 @@ function cameraStudy() {
     bars(t("Failure risk", "失败风险"), r.difficulty, "risk") +
     bar(
       t("Random", "随机排序"),
-      "+" + r.uniform.toFixed(1),
-      (100 * r.uniform) / m,
-      "random",
+      (r.uniform > 0 ? "+" : "") + r.uniform.toFixed(1),
+      signedWidth(r.uniform),
+      style(r.uniform, "random"),
       t("Expected net gain", "预期净增正确数"),
     );
   $("cameraTotal").textContent = fmt(start + r.signed.net) + " / " + fmt(e.n);
@@ -394,7 +429,7 @@ function cameraStudy() {
     "The first answers get " +
       start +
       " right. Risk ranking reaches " +
-      (start + r.difficulty.net) +
+      fmt(start + r.difficulty.net) +
       " with the same " +
       r.k +
       " requests.",
@@ -403,7 +438,7 @@ function cameraStudy() {
       " 例。相同的 " +
       r.k +
       " 次请求下，风险排序达到 " +
-      (start + r.difficulty.net) +
+      fmt(start + r.difficulty.net) +
       " 例。",
   );
   if (r.comparison) {
@@ -517,6 +552,19 @@ async function start() {
   parents = parentData
     ? JSON.parse(parentData.textContent)
     : await fetch("data/parents.json").then((response) => response.json());
+  const matched = $("matchedSnapshot");
+  const results = matched
+    ? JSON.parse(matched.textContent)
+    : await fetch("data/comparison.json").then((response) => response.json());
+  checkpoints = results.checkpoints;
+  $("checkpoint").onchange = () => {
+    if (location.protocol !== "file:") {
+      const url = new URL(location.href);
+      url.searchParams.set("checkpoint", $("checkpoint").value);
+      history.replaceState({}, "", url);
+    }
+    cameraStudy();
+  };
   rateButtons("cameraRates", (p) => {
     cameraRate = p;
     cameraStudy();
