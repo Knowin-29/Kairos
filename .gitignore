@@ -49,3 +49,4 @@ __pycache__/
 build/
 dist/
 !/docs/data/summary.json
+!/docs/data/parents.json

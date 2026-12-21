@@ -83,7 +83,7 @@ bash scripts/run_eval_4b_base.sh
 bash scripts/run_eval_4b_xyz.sh
 ```
 
-The Gloo check uses two optimizer steps and restores a deliberately perturbed parameter shard after step one. It loads the selected checkpoint and needs enough host memory for the optimizer and sharded state. Formal SFT uses eight GPU processes by default, frozen vision layers, a global batch of 384 and 521 updates for 200,064 examples. All arms shuffle with seed 20261221. `MICRO` sets the per-rank microbatch and `NPROC` sets the local process count. Their product must divide the global batch. Resume an incomplete run by setting `RESUME` to a completed `state-N` directory. Change the three-digit `KAIROS_RUN` suffix for a fresh run.
+The Gloo check uses two optimizer steps and restores a deliberately perturbed parameter shard after step one. It loads the selected checkpoint and needs enough host memory for the optimizer and sharded state. Formal SFT uses [two, four or eight GPU processes](#distributed-layout), frozen vision layers, a global batch of 384 and 521 updates for 200,064 examples. All arms shuffle with seed 20261221. `MICRO` sets the per-rank microbatch and `NPROC` sets the local process count. Their product must divide the global batch. Resume an incomplete run by setting `RESUME` to a completed `state-N` directory. Change the three-digit `KAIROS_RUN` suffix for a fresh run.
 
 For parallel scheduling set `KAIROS_SUBMIT` to an executable adapter that accepts the job name, process count, then the worker command as separate arguments. For a DLC deployment, the adapter supplies the site's image, resource queue, storage mounts and authentication. Run from the repository root with the same mounted inputs and outputs. Unset `KAIROS_SUBMIT` inside workers. The board launches six training jobs and two base evaluations first. After training completes, run the second phase for six trained evaluations and two external sweeps. Each external sweep evaluates all four checkpoints sequentially. Omit its board line when external inputs are absent.
 
@@ -120,3 +120,30 @@ python -m kairos.report --runs "$KAIROS_OUT" --check --output "$KAIROS_OUT/summa
 | `geometry/intervals.json` | `signed_difficulty` holds the paired difference at the 10% allowance, its interval and the five fold differences. |
 
 For new inputs, omit `--check` to write your own summary. Running `python -m kairos.report` without arguments reads the bundled snapshot. Serve the interactive version locally with `python -m http.server 8000 --directory docs`.
+
+## Check paired prompts
+
+The following commands freeze the first-answer ranking before reading labels, then recompute the paired camera effect and the code-fence sensitivity check. For a formal run, supply a split containing 1,002 matched scene pairs and 642 general questions. The parent must match the checkpoint used for the comparison. The 9B parent has prior spatial training.
+
+```bash
+for size in 4b 9b; do
+    run="$KAIROS_OUT/train-kairos-eval-$size-base-v1-001"
+    python -m kairos.vlm.routing "$run" "$KAIROS_OUT/s4/models.json"
+    python -m kairos.vlm.checkpoints "$run" --data "$KAIROS_DATA" \
+        --routing "$run/routing.json" --output "$run/aggregate.json"
+done
+```
+
+Check `effect` for paired rescues, harms and the 95% interval. `routing.10` records 100 selections, their outcomes and uncertainty. `without_fence` is a separate sensitivity analysis. The strict pass counts stay unchanged. Compare your files to the two keys in [the aggregate snapshot](data/parents.json).
+
+### Distributed layout
+
+The launcher uses four examples per rank per microbatch. Each optimizer step covers the same 384 examples in the same global sequence. Within a step, the rank count determines the grouping of examples for token-averaged loss.
+
+| Parent | Arm | GPUs | Accumulation steps | Examples per step |
+|:--|:--|--:|--:|--:|
+| 4B | control | 8 | 12 | 384 |
+| 4B | xyz, ray | 2 | 48 | 384 |
+| Spatial 9B | control, xyz, ray | 4 | 24 | 384 |
+
+The two representation arms share a layout within each model family. The 4B control comparison also changes microbatch grouping. Each run makes 521 updates over 200,064 examples. Set `NPROC` and `MICRO` together to adapt the layout. Verify divisibility by their product before launch and record both values with the result.

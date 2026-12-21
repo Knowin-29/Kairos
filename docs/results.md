@@ -92,3 +92,33 @@ python -m kairos.report --runs "$KAIROS_OUT" --check --output "$KAIROS_OUT/summa
 ```
 
 The report checks assignment counts, matched outcome order, equality of predicted depths, paired differences and the published aggregate fields. For a new dataset, omit `--check` and keep the output in the run directory. The [4B and 9B training protocol](reproduction.md#vision-language-experiments) has separate inputs, checkpoints and metrics.
+
+## Camera intrinsics
+
+The [camera study](https://knowin-29.github.io/Kairos/#camera-study) pairs two answers from each of 1,002 held-out scenes. It adds camera intrinsics K to the second prompt and keeps the image, target box and checkpoint fixed. The 4B parent is a public checkpoint. The 9B parent has prior spatial fine-tuning. Each row compares prompts within one checkpoint.
+
+| Parent | Without K | With K | Rescues | Harms | General exact match |
+|:--|--:|--:|--:|--:|--:|
+| 4B | 0 / 1,002 | 0 / 1,002 | 0 | 0 | 493 / 642 |
+| Spatial 9B | 77 / 1,002 | 158 / 1,002 | 88 | 7 | 625 / 642 |
+
+**What changed in the spatial 9B answers?** Seventy scenes pass twice and 837 miss twice. The remaining 95 cases explain the difference of 81 correct estimates. The gain is **8.08 percentage points** with a paired 95% interval of [6.29, 9.98] from 5,000 resamples of entire scene pairs. All 2,004 location answers have valid coordinates.
+
+### Transfer from 96 scenes
+
+Two score functions learned in a separate 96-scene experiment select which of the 1,002 scenes should receive K. Their inputs are the first prediction and the target box. The table gives the change in correct estimates from the original 77 on the spatial 9B parent. Each row uses the same number of requests for both rankings.
+
+| Requests | Gain ranking | Risk ranking | Uniform expectation | Total correct with gain |
+|--:|--:|--:|--:|--:|
+| 50 | 6 − 0 = 6 | 3 − 0 = 3 | 4.04 | 83 |
+| **100** | **15 − 0 = 15** | **9 − 0 = 9** | **8.08** | **92** |
+| 200 | 32 − 0 = 32 | 22 − 2 = 20 | 16.17 | 109 |
+| 501 | 63 − 2 = 61 | 59 − 3 = 56 | 40.50 | 138 |
+
+The 100-request gain ranking preserves all 77 original successes and repairs 15 additional cases. Its observed advantage over risk is six cases, or **0.60 pp** across the 1,002 pairs. The paired interval [−0.20, 1.50] spans zero. It resamples scenes with the transferred scores and assignments fixed.
+
+### Format sensitivity
+
+Primary scoring requires a single JSON object with the specified keys, finite coordinates and positive depth. On the 4B parent, 48 answers satisfy this contract without K and zero satisfy it with K. A secondary analysis removes one complete Markdown fence from 1,739 responses while preserving their numeric content. Valid counts rise to 78 and 263. One and three centers, respectively, meet the geometric threshold. This isolates the effect of formatting while preserving the original score and denominator.
+
+The [parent aggregates](data/parents.json) include both scoring passes. The [reproduction commands](reproduction.md#check-paired-prompts) regenerate them from sealed predictions.

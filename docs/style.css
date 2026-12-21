@@ -885,3 +885,52 @@ footer .brand {
     overflow-wrap: anywhere;
   }
 }
+
+.pairedStrip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 30px;
+}
+.pairedStrip > div {
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #efeeeb;
+  color: #4e4858;
+  padding: 18px 24px;
+  border-radius: 12px;
+}
+.pairedStrip b {
+  font: 400 38px/1.1 var(--serif);
+  font-variant-numeric: lining-nums;
+}
+.pairedStrip .rescued {
+  background: #eaf1df;
+  color: var(--grass);
+}
+.pairedStrip .lost {
+  background: #f7ede7;
+  color: #88492c;
+}
+.pairedStrip .both {
+  background: #efe9f7;
+  color: var(--plum);
+}
+#cameraTotal {
+  font-size: clamp(35px, 4.1vw, 57px);
+}
+@media (max-width: 650px) {
+  .pairedStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pairedStrip > div {
+    font-size: 13px;
+    padding: 13px;
+  }
+  .pairedStrip b {
+    font-size: 31px;
+  }
+}

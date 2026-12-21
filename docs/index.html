@@ -29,6 +29,7 @@
         <div class="links">
           <a href="#control" data-zh="动作决策">Control</a>
           <a href="#localization" data-zh="三维定位">Localization</a>
+          <a href="#camera-study" data-zh="相机内参">Camera</a>
           <a href="#reproduce" data-zh="复现实验">Reproduce</a>
         </div>
         <button id="language" lang="zh-Hans">中文</button>
@@ -238,9 +239,68 @@
           </details>
         </div>
       </section>
+      <section class="wrap chapter" id="camera-study">
+        <div class="chapterhead">
+          <div class="index" data-zh="03  /  相机内参与定位">03 &nbsp; / &nbsp; Camera information</div>
+          <h2 data-zh="给出相机内参，哪些答案会变？">When does camera calibration help?</h2>
+          <p
+            data-zh="让同一个经过空间任务微调的 9B 基座模型对 1,002 个场景各回答两遍。图片和目标框保持不变，第二遍提供相机内参 K。定位正确数从 77 增至 158，成功率提高 8.08 个百分点，95% 区间为 [6.29, 9.98]。"
+          >
+            The same spatially adapted 9B checkpoint sees each of 1,002 scenes twice. The image and
+            target box stay fixed. Adding camera intrinsics K raises the number of correct centers from
+            77 to 158, a gain of 8.08 percentage points (95% CI [6.29, 9.98]).
+          </p>
+        </div>
+        <div class="pairedStrip" id="pairedStrip"></div>
+        <div class="switchrow">
+          <strong id="cameraVolume" class="subline"></strong>
+          <div class="options">
+            <span data-zh="请求比例">Request rate</span>
+            <div class="seg rates" id="cameraRates"></div>
+          </div>
+        </div>
+        <div class="controlPanel">
+          <div class="chart" id="cameraBars"></div>
+          <div class="finding" aria-live="polite">
+            <div class="kicker" data-zh="收益排序下的正确总数">Correct with gain ranking</div>
+            <strong id="cameraTotal"></strong>
+            <div id="cameraCount"></div>
+            <p id="cameraInterval"></p>
+          </div>
+        </div>
+        <p
+          class="note"
+          data-zh="两种排序来自另一组 96 个场景。它们只使用目标框和第一次预测，先确定请求分配，再按配对结果计算收益。随机分配使用期望值。"
+        >
+          Both rankings transfer from a separate 96-scene study. They use the target box and first
+          prediction to allocate requests before scoring the paired outcomes. Random selection shows its
+          expected gain.
+        </p>
+        <details>
+          <summary data-zh="查看两个基座的配对结果与格式检查">
+            Compare both parent checkpoints and inspect the format check
+          </summary>
+          <div class="tablewrap"><table id="checkpointRows"></table></div>
+          <p
+            class="note"
+            data-zh="三维定位各条件分母为 1,002，通用题为 642。4B 使用公开基座，9B 使用经过空间训练的基座。各行对比同一模型的两个输入条件。主评分要求严格 JSON 和正深度。只移除完整的 Markdown 代码围栏后，4B 在两种条件下分别有 1 个和 3 个定位答案通过几何标准。"
+          >
+            Location counts use 1,002 scenes per condition and general exact matches use 642 questions.
+            The 4B parent is the public checkpoint. The 9B parent has prior spatial training. Compare
+            prompts within each row. Primary scoring requires strict JSON and positive depth. Removing
+            complete Markdown fences alone yields one and three 4B location passes, respectively.
+          </p>
+          <a
+            class="textlink"
+            href="https://github.com/Knowin-29/Kairos/blob/main/docs/results.md#camera-intrinsics"
+            data-zh="查看配对统计 ↗"
+            >Read the paired analysis ↗</a
+          >
+        </details>
+      </section>
       <section id="reproduce" class="chapter wrap start">
         <div>
-          <div class="index" data-zh="03  /  开始复现">03 &nbsp; / &nbsp; Reproduce</div>
+          <div class="index" data-zh="04  /  开始复现">04 &nbsp; / &nbsp; Reproduce</div>
           <h2 data-zh="动手复现">Run it yourself.</h2>
           <p
             data-zh="在 CPU 上跑一组种子固定的合成示例，再读取实验汇总。复现指南列出了完整回放、4B 和 9B 训练与评测需要的数据和模型。"

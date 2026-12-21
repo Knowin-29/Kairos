@@ -12,7 +12,14 @@ export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 case "$kind" in
     bowl|room|audit|transfer|caps|geometry) exec "$python" -m kairos "$kind" ;;
     s4) exec "$python" -m kairos s4 --model "${KAIROS_REFERENCE:?set the calibration checkpoint label}" ;;
-    sft) workers=8 ;;
+    sft)
+        case "$model/$arm" in
+            4b/control) workers=8 ;;
+            4b/xyz|4b/ray) workers=2 ;;
+            9b/control|9b/xyz|9b/ray) workers=4 ;;
+            *) echo "Unsupported training arm" >&2; exit 2 ;;
+        esac
+        ;;
     eval|external|gloo) workers=2 ;;
     smoke) workers=4 ;;
     *) echo "Unknown experiment $kind" >&2; exit 2 ;;
@@ -26,6 +33,14 @@ version=${KAIROS_RUN:-001}
 [[ "$version" =~ ^[0-9]{3}$ ]] || exit 2
 name=train-kairos-$kind-$model-$arm-v1-$version
 workers=${NPROC:-$workers}
+if [[ "$kind" == sft ]]; then
+    micro=${MICRO:-4}
+    [[ "$workers" =~ ^[1-9][0-9]*$ && "$micro" =~ ^[1-9][0-9]*$ ]] || exit 2
+    if (( workers < 2 || 384 % (workers * micro) )); then
+        echo "SFT requires at least two ranks and a global batch divisible by NPROC × MICRO." >&2
+        exit 2
+    fi
+fi
 if [[ "${KAIROS_DRY_RUN:-0}" == 1 ]]; then
     printf '%s  %s processes  bash ./scripts/launch.sh %s %s %s\n' "$name" "$workers" "$kind" "$model" "$arm"
     exit 0

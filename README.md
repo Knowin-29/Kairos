@@ -11,6 +11,7 @@ A robot holds a bowl over a plate. Waiting eight steps gives it a fresh view, bu
 | [Room control](https://knowin-29.github.io/Kairos/#control) | Replanning scores, 50% allowance | Use the budget as a cap instead of filling every slot | **135 fewer calls, 78 more successes** across 816 start–deadline pairs |
 | [Bowl control](docs/results.md#robot-control) | Replanning scores, 50% allowance | Skip requests with nonpositive predicted gain | **240 fewer calls, 9 more successes** across 1,440 pairs |
 | [3D localization](https://knowin-29.github.io/Kairos/#localization) | Same predicted depth, 3,498 switches | Rank by expected improvement over the original estimate instead of failure risk | **102 more correct estimates** across 35,000 targets |
+| [Camera intrinsics](https://knowin-29.github.io/Kairos/#camera-study) | Spatial 9B checkpoint, image and target box | Supply camera intrinsics on 1,002 matched scenes | **77 → 158 correct centers**, an increase of 8.08 pp [6.29, 9.98] |
 
 ### [Watch the robot decide ↗](https://knowin-29.github.io/Kairos/#replay)
 
@@ -22,6 +23,10 @@ A robot holds a bowl over a plate. Waiting eight steps gives it a fresh view, bu
 </p>
 
 **Left pair** · The robot replans after eight steps and settles the bowl on the plate. **Right pair** · The robot acts immediately and settles the can in the basket. The interactive replay synchronizes the main and wrist cameras for both simulated placements. The [results report](docs/results.md) covers every start at all three deadlines.
+
+### [Try a 100-request camera budget ↗](https://knowin-29.github.io/Kairos/#camera-study)
+
+A ranking learned on 96 separate scenes selects 100 of 1,002 scenes for a second answer. On the spatial 9B parent, it preserves all 77 original successes and corrects **15 more**. Ranking by failure risk corrects nine. [Inspect the paired interval, both parent models and the output-format analysis](docs/results.md#camera-intrinsics).
 
 ## Quick start
 

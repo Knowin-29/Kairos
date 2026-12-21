@@ -342,6 +342,108 @@ function locationChart() {
       .join("") +
     "</tbody>";
 }
+
+let parents,
+  cameraRate = 10;
+function cameraStudy() {
+  if (!parents) return;
+  const q = parents["9b"],
+    e = q.effect,
+    r = q.routing[cameraRate];
+  const start = q.no_k.passes,
+    both = start - e.harms;
+  const pairs = [
+    [both, t("Correct both times", "两次均正确"), "both"],
+    [e.rescues, t("Corrected by K", "加入 K 后纠正"), "rescued"],
+    [e.harms, t("Lost after K", "加入 K 后由对变错"), "lost"],
+    [e.n - e.rescues - e.harms - both, t("Missed both times", "两次均偏离目标"), "missed"],
+  ];
+  $("pairedStrip").innerHTML = pairs
+    .map(([v, n, cls]) => '<div class="' + cls + '"><b>' + fmt(v) + "</b><span>" + n + "</span></div>")
+    .join("");
+  pressed("cameraRates", "rate", cameraRate);
+  $("cameraVolume").textContent = t(
+    "Supply K for " + r.k + " of " + fmt(e.n) + " scenes",
+    "为 " + fmt(e.n) + " 个场景中的 " + r.k + " 个提供内参",
+  );
+  const m = Math.max(r.signed.net, r.difficulty.net, r.uniform, 1);
+  function bars(name, z, kind) {
+    return bar(
+      name,
+      delta(z.net),
+      (100 * z.net) / m,
+      kind,
+      t(
+        z.rescued + " rescues − " + z.harmed + " harms",
+        z.rescued + " 次纠正 − " + z.harmed + " 次损失",
+      ),
+    );
+  }
+  $("cameraBars").innerHTML =
+    bars(t("Signed gain", "预期净收益"), r.signed, "") +
+    bars(t("Failure risk", "失败风险"), r.difficulty, "risk") +
+    bar(
+      t("Random", "随机排序"),
+      "+" + r.uniform.toFixed(1),
+      (100 * r.uniform) / m,
+      "random",
+      t("Expected net gain", "预期净增正确数"),
+    );
+  $("cameraTotal").textContent = fmt(start + r.signed.net) + " / " + fmt(e.n);
+  $("cameraCount").textContent = t(
+    "The first answers get " +
+      start +
+      " right. Risk ranking reaches " +
+      (start + r.difficulty.net) +
+      " with the same " +
+      r.k +
+      " requests.",
+    "首次回答正确 " +
+      start +
+      " 例。相同的 " +
+      r.k +
+      " 次请求下，风险排序达到 " +
+      (start + r.difficulty.net) +
+      " 例。",
+  );
+  if (r.comparison) {
+    const ci = r.comparison.ci95.map((x) => x.toFixed(2).replace("-", "−")).join(", ");
+    const diff = delta(Number(r.comparison.pp.toFixed(2)));
+    $("cameraInterval").textContent = t(
+      "Gain vs. risk · " + diff + " pp, 95% CI [" + ci + "]",
+      "收益排序相对风险排序 " + diff + " 个百分点，95% 区间 [" + ci + "]",
+    );
+  } else {
+    $("cameraInterval").textContent = t(
+      "Using K for every scene gives " + q.with_k.passes + " correct estimates.",
+      "向全部场景提供内参时，共有 " + q.with_k.passes + " 个正确估计。",
+    );
+  }
+  const cols = t(
+    ["Parent", "Without K", "With K", "Rescues", "Harms", "General"],
+    ["基座", "不提供 K", "提供 K", "纠正", "损失", "通用题"],
+  );
+  $("checkpointRows").innerHTML =
+    "<thead><tr>" +
+    cols.map((c) => '<th scope="col">' + c + "</th>").join("") +
+    "</tr></thead><tbody>" +
+    ["4b", "9b"]
+      .map((k) => {
+        const c = parents[k];
+        return (
+          '<tr><th scope="row">' +
+          (k === "4b" ? "4B" : t("Spatial 9B", "空间 9B")) +
+          "</th>" +
+          [c.no_k.passes, c.with_k.passes, c.effect.rescues, c.effect.harms, c.general.passes]
+            .map((n) => "<td>" + n + "</td>")
+            .join("") +
+          "</tr>"
+        );
+      })
+      .join("") +
+    "</tbody>";
+}
+
 function redraw() {
   document.documentElement.lang = zh ? "zh-Hans" : "en";
   document.title = t(
@@ -356,6 +458,7 @@ function redraw() {
     control();
     bound();
     locationChart();
+    cameraStudy();
   }
 }
 $("language").onclick = () => {
@@ -409,6 +512,14 @@ async function start() {
   rateButtons("geoRates", (p) => {
     geoRate = p;
     locationChart();
+  });
+  const parentData = $("parentSnapshot");
+  parents = parentData
+    ? JSON.parse(parentData.textContent)
+    : await fetch("data/parents.json").then((response) => response.json());
+  rateButtons("cameraRates", (p) => {
+    cameraRate = p;
+    cameraStudy();
   });
   $("requests").max = data.room.eligible;
   $("requests").oninput = bound;
