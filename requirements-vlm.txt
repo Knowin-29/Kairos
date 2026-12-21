@@ -1,0 +1,9 @@
+# Linux environment used for distributed training. Install a matching PyTorch build.
+numpy==2.4.6
+Pillow==12.3.0
+torch==2.8.0
+torchvision==0.23.0
+transformers==5.16.0
+accelerate==1.15.0
+safetensors==0.8.0
+fla-core==0.4.2 ; sys_platform == "linux"
