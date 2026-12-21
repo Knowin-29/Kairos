@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kairos · When is a second look worth the wait?</title>
+    <meta
+      name="description"
+      content="Explore paired robot rollouts and 35,000 matched 3D estimates. Change the budget to see how the decision changes."
+    />
+    <meta property="og:title" content="Kairos · When is a second look worth the wait?" />
+    <meta
+      property="og:description"
+      content="Compare paired robot decisions and explore switch budgets for 35,000 3D targets."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://knowin-29.github.io/Kairos/" />
+    <meta name="theme-color" content="#fbfaf6" />
+    <link rel="icon" href="assets/kairos.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#replay" data-zh="跳到轨迹回放">Skip to replay</a>
+    <header>
+      <nav class="wrap">
+        <a class="brand" href="#top"
+          ><img src="assets/kairos.svg" alt="" width="32" height="32" />Kairos</a
+        >
+        <div class="links">
+          <a href="#control" data-zh="动作决策">Control</a>
+          <a href="#localization" data-zh="三维定位">Localization</a>
+          <a href="#reproduce" data-zh="复现实验">Reproduce</a>
+        </div>
+        <button id="language" lang="zh-Hans">中文</button>
+        <a class="git" href="https://github.com/Knowin-29/Kairos"
+          >GitHub <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main id="top">
+      <section class="hero wrap">
+        <div class="intro">
+          <div class="eyebrow">
+            <i></i
+            ><span data-zh="具身智能 · 配对验证">Embodied AI &nbsp; / &nbsp; Paired verification</span>
+          </div>
+          <h1>
+            <span data-zh="再看一眼，">When is a</span><br /><span data-zh="值得机器人"
+              >second look</span
+            ><br /><em data-zh="等一等吗？">worth the wait?</em>
+          </h1>
+          <p
+            data-zh="机器人可以立即执行，等待后沿用原计划，或根据新画面重新规划。Kairos 从同一个状态回放三种选择，比较哪些时候值得等，有限的请求又该用在哪里。"
+          >
+            Kairos compares three decisions from the same robot state. Act now, wait and reuse the plan,
+            or take a fresh look. The paired outcomes show how often to ask again and which cases to
+            choose.
+          </p>
+          <div class="actions">
+            <a class="button" href="#control"
+              ><span data-zh="调整预算">Explore budgets</span><span aria-hidden="true">↓</span></a
+            >
+            <a class="textlink" href="#localization"
+              ><span data-zh="查看定位结果">See results</span> <span aria-hidden="true">↘</span></a
+            >
+          </div>
+        </div>
+        <div class="viewer" id="replay">
+          <div class="playerHeader">
+            <div class="caption">
+              <b class="signal"></b><span data-zh="仿真回放">Simulation replay</span>
+            </div>
+            <div class="seg" id="scenes">
+              <button data-scene="bowl" aria-pressed="true" data-zh="放碗">Bowl</button
+              ><button data-scene="room" aria-pressed="false" data-zh="入篮">Room</button>
+            </div>
+          </div>
+          <div class="camera">
+            <div>
+              <img
+                id="mainCamera"
+                src="assets/bowl/main-2.png"
+                alt="Robot arm holding a bowl above a plate"
+              /><span data-zh="主相机">Main view</span>
+            </div>
+            <div>
+              <img
+                id="wristCamera"
+                src="assets/bowl/wrist-2.png"
+                alt="View from the robot wrist"
+              /><span data-zh="腕部相机">Wrist view</span>
+            </div>
+          </div>
+          <div class="transport">
+            <button id="play" aria-label="Play replay">
+              <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
+                <path fill="currentColor" d="M5 3L17 10 5 17Z" />
+              </svg>
+            </button>
+            <input type="range" id="frame" min="0" max="5" value="2" aria-label="Saved frame" />
+            <output id="tick" for="frame">Proposal</output>
+          </div>
+          <div class="clipnote">
+            <div class="cliptitle">
+              <strong id="demoTitle">Replan after eight steps</strong
+              ><span id="win">✓ Settled by +20</span>
+            </div>
+            <p id="demoText">Step 0 marks the first proposal. The bowl settles by step +20.</p>
+          </div>
+        </div>
+      </section>
+      <div class="ribbon">
+        <div class="wrap stats">
+          <div>
+            <strong>135</strong>
+            <p data-zh="次重规划请求得以省下">fewer replans</p>
+            <small data-zh="Room · 50% 预算上限与定额对比">Room · cap vs. quota at 50%</small>
+          </div>
+          <div>
+            <strong>+78</strong>
+            <p data-zh="次额外成功放置">successful placements gained</p>
+            <small data-zh="Room · 816 个起点与截止时间组合">Room · 816 start–deadline pairs</small>
+          </div>
+          <div>
+            <strong>+102</strong>
+            <p data-zh="个额外定位正确的样本">more correct 3D estimates</p>
+            <small data-zh="3,498 次切换 · 收益排序与风险排序对比"
+              >3,498 switches · gain vs. risk</small
+            >
+          </div>
+        </div>
+      </div>
+      <section class="wrap chapter" id="control">
+        <div class="chapterhead">
+          <div class="index" data-zh="01  /  动作决策">01 &nbsp; / &nbsp; Robot control</div>
+          <h2 data-zh="给机器人留出执行时间">Leave time to act.</h2>
+          <p
+            data-zh="每个起点都有三个截止时间。固定同一组重规划评分，比较两种规则。定额要求用满每个时间窗的请求数，上限允许跳过预测收益小于或等于零的请求。"
+          >
+            At each of three deadlines, the same ranking decides when to replan. A quota fills every
+            slot. A cap lets the robot act immediately when the predicted gain is zero or negative.
+          </p>
+        </div>
+        <div class="switchrow">
+          <div id="suites" class="seg">
+            <button data-suite="room" aria-pressed="true">Room</button
+            ><button data-suite="bowl" aria-pressed="false">Bowl</button>
+          </div>
+          <div class="options">
+            <span data-zh="预算">Budget</span>
+            <div id="controlRates" class="seg rates"></div>
+          </div>
+        </div>
+        <div class="controlPanel">
+          <div class="chart" id="spend"></div>
+          <div class="finding" aria-live="polite">
+            <div class="kicker" data-zh="上限相对定额的提升">Cap over quota</div>
+            <strong id="controlValue"></strong>
+            <div id="controlDetail"></div>
+            <p id="controlCI"></p>
+          </div>
+        </div>
+        <p class="note" id="controlFoot"></p>
+        <details id="bound">
+          <summary data-zh="为什么即使排序完美，用满预算也可能吃亏？">
+            Why can filling a quota cost successes even with perfect ranking?
+          </summary>
+          <div class="proof">
+            <div>
+              <h3 data-zh="Room · 最短时间窗">Room at the shortest deadline</h3>
+              <p
+                data-zh="270 个可重规划的起点中，1 个能被挽回，100 个保持原状，169 个会由成功变为失败。按实际结果从优到劣排列，拖动滑块改变请求数。"
+              >
+                Among 270 eligible starts, replanning rescues one, leaves 100 unchanged and disrupts 169
+                successes. Move the slider to select cases in the best possible order with hindsight.
+              </p>
+              <label for="requests"
+                ><span data-zh="请求数">Requests</span> <output id="volume" for="requests"></output
+              ></label>
+              <input id="requests" type="range" min="0" max="270" value="135" />
+            </div>
+            <div>
+              <div class="legend" id="legend"></div>
+              <div id="matrix" aria-hidden="true"></div>
+              <p id="explain" aria-live="polite"></p>
+            </div>
+          </div>
+        </details>
+      </section>
+      <section class="tinted" id="localization">
+        <div class="wrap chapter">
+          <div class="chapterhead">
+            <div class="index" data-zh="02  /  三维定位">02 &nbsp; / &nbsp; 3D localization</div>
+            <h2 data-zh="优先纠正能通过切换修复的误差">Find the errors a switch can fix.</h2>
+            <p
+              data-zh="35,000 个目标各有两种坐标估计。直接回归和射线重建共用相同的预测深度。切换次数固定时，Kairos 按预计能增加的正确数排序，风险基线按原估计出错的可能性排序。"
+            >
+              For 35,000 targets, direct XYZ regression and ray reconstruction share exactly the same
+              predicted depth. Kairos ranks switches by expected gain. The risk baseline ranks them by
+              the chance that the original estimate is wrong.
+            </p>
+          </div>
+          <div class="switchrow">
+            <strong class="subline" id="kCount"></strong>
+            <div class="options">
+              <span data-zh="切换比例">Switch rate</span>
+              <div id="geoRates" class="seg rates"></div>
+            </div>
+          </div>
+          <div class="controlPanel">
+            <div class="chart" id="gain"></div>
+            <div class="finding purple" aria-live="polite">
+              <div class="kicker" data-zh="收益排序相对风险排序的提升">Gain over risk</div>
+              <strong id="geoValue"></strong>
+              <div id="geoDetail"></div>
+              <p id="geoCI"></p>
+            </div>
+          </div>
+          <p
+            class="note"
+            data-zh="每折分别向下取整。正确的标准是三维中心位置误差不超过参考深度的 10%。随机排序给出期望值。两个估计均仅使用框与相机元数据。"
+          >
+            Quotas round down within each fold. A correct center lies within 10% of the reference depth
+            in Euclidean distance. Random selection shows its expectation. Both regressors use box and
+            camera metadata.
+          </p>
+          <details>
+            <summary data-zh="查看全部预算的配对统计">See paired counts for all four budgets</summary>
+            <div class="tablewrap"><table id="breakdown"></table></div>
+            <p
+              class="note"
+              data-zh="10% 预算下，五折差值依次为 +20、−1、+23、+28、+32。对 17,247 个关联组按折重采样 5,000 次，保持预测与分配固定。"
+            >
+              At 10%, the five fold differences are +20, −1, +23, +28 and +32. The paired bootstrap
+              resamples 17,247 components within folds 5,000 times with predictions and assignments held
+              fixed.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section id="reproduce" class="chapter wrap start">
+        <div>
+          <div class="index" data-zh="03  /  开始复现">03 &nbsp; / &nbsp; Reproduce</div>
+          <h2 data-zh="动手复现">Run it yourself.</h2>
+          <p
+            data-zh="在 CPU 上跑一组种子固定的合成示例，再读取实验汇总。复现指南列出了完整回放、4B 和 9B 训练与评测需要的数据和模型。"
+          >
+            Try the seeded synthetic example on a CPU, then inspect the measured aggregates. The guide
+            covers full replay inputs, 4B and 9B training, and paired evaluation.
+          </p>
+          <div class="actions">
+            <a
+              class="textlink"
+              href="https://github.com/Knowin-29/Kairos/blob/main/docs/reproduction.md"
+              data-zh="复现指南 ↗"
+              >Reproduction guide ↗</a
+            ><a
+              class="textlink"
+              href="https://github.com/Knowin-29/Kairos/blob/main/docs/results.md"
+              data-zh="结果报告 ↗"
+              >Results report ↗</a
+            >
+          </div>
+        </div>
+        <div class="terminal">
+          <div>
+            <span data-zh="终端 · Python 3.11+">Terminal · Python 3.11+</span
+            ><button id="copy" data-zh="复制命令">Copy commands</button>
+          </div>
+          <pre><code id="commands">git clone https://github.com/Knowin-29/Kairos.git
+cd Kairos
+python -m pip install -r requirements.txt
+python -m kairos demo
+python -m kairos.report
+python -m unittest discover -s tests</code></pre>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="#top" class="brand"
+        ><img src="assets/kairos.svg" width="26" height="26" alt="" />Kairos</a
+      >
+      <span data-zh="配对实验 · 机器人控制与三维定位"
+        >Paired experiments in control and localization</span
+      >
+      <a href="data/summary.json" id="download" download="kairos-summary.json" data-zh="下载汇总数据 ↓"
+        >Download data ↓</a
+      >
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,344 @@
+{
+  "room": {
+    "n": 272,
+    "eligible": 270,
+    "windows": [
+      {
+        "passes": [
+          173,
+          8,
+          5
+        ],
+        "rescues": 1,
+        "harms": 169
+      },
+      {
+        "passes": [
+          224,
+          221,
+          225
+        ],
+        "rescues": 7,
+        "harms": 6
+      },
+      {
+        "passes": [
+          238,
+          238,
+          239
+        ],
+        "rescues": 3,
+        "harms": 2
+      }
+    ],
+    "budgets": [
+      {
+        "pct": 5,
+        "allowed": 39,
+        "used": 26,
+        "quota": -4.0,
+        "cap": 0.0,
+        "best_quota": 11.0,
+        "best_cap": 11,
+        "difficulty": 1.0,
+        "saved": 4.0,
+        "pp": 0.49019608,
+        "ci": [
+          0.0,
+          1.47058824
+        ],
+        "avoided_harms": 4.0,
+        "forgone_rescues": 0.0
+      },
+      {
+        "pct": 10,
+        "allowed": 81,
+        "used": 54,
+        "quota": -8.0,
+        "cap": -1.0,
+        "best_quota": 11.0,
+        "best_cap": 11,
+        "difficulty": -4.0,
+        "saved": 7.0,
+        "pp": 0.85784314,
+        "ci": [
+          0.0,
+          2.57352941
+        ],
+        "avoided_harms": 7.0,
+        "forgone_rescues": 0.0
+      },
+      {
+        "pct": 20,
+        "allowed": 162,
+        "used": 108,
+        "quota": -20.0,
+        "cap": 1.0,
+        "best_quota": 11.0,
+        "best_cap": 11,
+        "difficulty": -24.0,
+        "saved": 21.0,
+        "pp": 2.57352941,
+        "ci": [
+          1.10294118,
+          4.41176471
+        ],
+        "avoided_harms": 21.0,
+        "forgone_rescues": 0.0
+      },
+      {
+        "pct": 50,
+        "allowed": 405,
+        "used": 270,
+        "quota": -79.0,
+        "cap": -1.0,
+        "best_quota": -23.0,
+        "best_cap": 11,
+        "difficulty": -81.0,
+        "saved": 78.0,
+        "pp": 9.55882353,
+        "ci": [
+          5.63419118,
+          13.60294118
+        ],
+        "avoided_harms": 79.0,
+        "forgone_rescues": 1.0
+      }
+    ],
+    "means": {
+      "full": 77.94117647,
+      "entropy_matched": 59.3627451,
+      "rule": 77.94117647,
+      "immediate": 77.81862745,
+      "raw": 77.79411765,
+      "oracle": 79.53431373
+    },
+    "comparison": {
+      "pp": 18.57843137,
+      "ci": [
+        14.60723039,
+        22.5
+      ]
+    },
+    "same_as_rule": true
+  },
+  "bowl": {
+    "n": 480,
+    "eligible": 479,
+    "windows": [
+      {
+        "passes": [
+          396,
+          332,
+          357
+        ],
+        "rescues": 7,
+        "harms": 46
+      },
+      {
+        "passes": [
+          379,
+          391,
+          390
+        ],
+        "rescues": 22,
+        "harms": 11
+      },
+      {
+        "passes": [
+          345,
+          343,
+          350
+        ],
+        "rescues": 33,
+        "harms": 28
+      }
+    ],
+    "budgets": [
+      {
+        "pct": 5,
+        "allowed": 69,
+        "used": 69,
+        "quota": -4.0,
+        "cap": -4.0,
+        "best_quota": 40.0,
+        "best_cap": 40,
+        "difficulty": -1.61111111,
+        "saved": 0.0,
+        "pp": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "avoided_harms": 0.0,
+        "forgone_rescues": 0.0
+      },
+      {
+        "pct": 10,
+        "allowed": 141,
+        "used": 131,
+        "quota": -5.0,
+        "cap": -5.0,
+        "best_quota": 61.0,
+        "best_cap": 61,
+        "difficulty": -3.0,
+        "saved": 0.0,
+        "pp": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "avoided_harms": 0.0,
+        "forgone_rescues": 0.0
+      },
+      {
+        "pct": 20,
+        "allowed": 285,
+        "used": 251,
+        "quota": -9.0,
+        "cap": -8.0,
+        "best_quota": 62.0,
+        "best_cap": 62,
+        "difficulty": -6.0,
+        "saved": 1.0,
+        "pp": 0.06944444,
+        "ci": [
+          0.0,
+          0.20833333
+        ],
+        "avoided_harms": 1.0,
+        "forgone_rescues": 0.0
+      },
+      {
+        "pct": 50,
+        "allowed": 717,
+        "used": 477,
+        "quota": -17.0,
+        "cap": -8.0,
+        "best_quota": 62.0,
+        "best_cap": 62,
+        "difficulty": -3.0,
+        "saved": 9.0,
+        "pp": 0.625,
+        "ci": [
+          0.06944444,
+          1.04166667
+        ],
+        "avoided_harms": 12.0,
+        "forgone_rescues": 3.0
+      }
+    ],
+    "means": {
+      "full": 78.19444444,
+      "entropy_matched": 76.625,
+      "rule": 78.19444444,
+      "immediate": 77.77777778,
+      "raw": 77.40277778,
+      "oracle": 82.56944444
+    },
+    "comparison": {
+      "pp": 1.56944444,
+      "ci": [
+        0.88888889,
+        2.25
+      ]
+    },
+    "same_as_rule": true
+  },
+  "geometry": {
+    "n": 35000,
+    "direct": 6260,
+    "ray": 6813,
+    "rescues": 786,
+    "harms": 233,
+    "budgets": [
+      {
+        "pct": 5,
+        "k": 1748,
+        "random": 27.61622123,
+        "signed": {
+          "rescues": 123.0,
+          "harms": 26.0,
+          "net": 97.0,
+          "used": 1748
+        },
+        "difficulty": {
+          "rescues": 70.0,
+          "harms": 17.0,
+          "net": 53.0,
+          "used": 1748
+        },
+        "advantage": 44.0
+      },
+      {
+        "pct": 10,
+        "k": 3498,
+        "random": 55.26493361,
+        "signed": {
+          "rescues": 256.0,
+          "harms": 44.0,
+          "net": 212.0,
+          "used": 3498
+        },
+        "difficulty": {
+          "rescues": 137.0,
+          "harms": 27.0,
+          "net": 110.0,
+          "used": 3498
+        },
+        "advantage": 102.0
+      },
+      {
+        "pct": 20,
+        "k": 6997,
+        "random": 110.55050512,
+        "signed": {
+          "rescues": 428.0,
+          "harms": 80.0,
+          "net": 348.0,
+          "used": 6997
+        },
+        "difficulty": {
+          "rescues": 227.0,
+          "harms": 38.0,
+          "net": 189.0,
+          "used": 6997
+        },
+        "advantage": 159.0
+      },
+      {
+        "pct": 50,
+        "k": 17499,
+        "random": 276.48232089,
+        "signed": {
+          "rescues": 673.0,
+          "harms": 161.0,
+          "net": 512.0,
+          "used": 17499
+        },
+        "difficulty": {
+          "rescues": 475.0,
+          "harms": 85.0,
+          "net": 390.0,
+          "used": 17499
+        },
+        "advantage": 122.0
+      }
+    ],
+    "comparison": {
+      "pp": 0.29142857,
+      "ci": [
+        0.20283831,
+        0.37988115
+      ],
+      "by_fold": [
+        20.0,
+        -1.0,
+        23.0,
+        28.0,
+        32.0
+      ]
+    },
+    "clusters": 17247
+  }
+}

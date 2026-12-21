@@ -102,3 +102,21 @@ python -m kairos.vlm.routing "$candidate" "$KAIROS_OUT/s4/models.json"
 ```
 
 Check `metrics.json` for denominators, invalid counts and the paired effect of K. `vs-base.json` reports candidate minus reference with 5,000 component bootstrap draws. Routing computes and hashes assignments from the first answer and prompt box before joining held-out outcomes. `routing.json` reports used budget, rescues, harms and net changes. External runs report per-task letter accuracy and its unweighted macro average.
+
+## Verify a complete replay
+
+Use the [results report](results.md) to match each table to its comparator. With the five output directories under one root, compare the reconstructed fields with the [public snapshot](data/summary.json).
+
+```bash
+python -m kairos.report --runs "$KAIROS_OUT" --check --output "$KAIROS_OUT/summary.json"
+```
+
+| Output | Fields to compare |
+|:--|:--|
+| `room/paired.npz` and `bowl/paired.npz` | `y`, `live`, `full`, `rule`. Preserve start order and keep the three deadlines together. |
+| `transfer/ranking.npz` and `transfer/metrics.json` | Match the saved targets to eligible starts and check the signed ranks and per-fold quotas. |
+| `caps/metrics.json` | `summary` records requests spent, net gain and each hindsight bound. |
+| `geometry/predictions.npz` | The two three-coordinate predictions share the same depth. Scores select the same number of switches in each fold. |
+| `geometry/intervals.json` | `signed_difficulty` holds the paired difference at the 10% allowance, its interval and the five fold differences. |
+
+For new inputs, omit `--check` to write your own summary. Running `python -m kairos.report` without arguments reads the bundled snapshot. Serve the interactive version locally with `python -m http.server 8000 --directory docs`.

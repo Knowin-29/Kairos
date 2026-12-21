@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 310" width="1100" height="310" role="img" aria-labelledby="title desc">
+<title id="title">How many requests to make and which estimates to switch</title>
+<desc id="desc">Room control compares replanning calls. Shared-depth localization compares net gains in correct estimates at the same number of switches.</desc>
+<rect width="1100" height="310" rx="16" fill="#fbfaf7"/>
+<path d="M550,26 V284" stroke="#d6d0de" stroke-width="2" stroke-dasharray="4 5"/>
+<g font-family="Arial, sans-serif" fill="#282237">
+<text x="33" y="46" font-size="26" font-weight="700" text-anchor="start" fill="#282237" font-family="Georgia, serif">How often should it replan?</text>
+<text x="33" y="76" font-size="19" font-weight="400" text-anchor="start" fill="#625d71">Room · Replanning calls at a 50% allowance</text>
+<text x="33" y="122" font-size="20" font-weight="600" text-anchor="start" fill="#282237">Full quota</text>
+<rect x="174" y="104" width="262" height="20" fill="#e9e5eb" rx="3"/>
+<rect x="174" y="104" width="262.00" height="20" fill="#625d71" rx="3"/>
+<text x="516" y="122" font-size="21" font-weight="700" text-anchor="end" fill="#625d71">405</text>
+<text x="33" y="172" font-size="20" font-weight="600" text-anchor="start" fill="#282237">Optional cap</text>
+<rect x="174" y="154" width="262" height="20" fill="#e9e5eb" rx="3"/>
+<rect x="174" y="154" width="174.67" height="20" fill="#45691e" rx="3"/>
+<text x="516" y="172" font-size="21" font-weight="700" text-anchor="end" fill="#45691e">270</text>
+<rect x="26" y="205" width="500" height="84" rx="10" fill="#eaf1de"/>
+<text x="44" y="239" font-size="24" font-weight="700" text-anchor="start" fill="#45691e" font-family="Georgia, serif">135 fewer calls, 78 more successes</text>
+<text x="44" y="269" font-size="18" font-weight="400" text-anchor="start" fill="#282237">556 → 634 successes across 816 start–deadline pairs</text>
+<text x="584" y="46" font-size="26" font-weight="700" text-anchor="start" fill="#282237" font-family="Georgia, serif">Which estimates should change?</text>
+<text x="584" y="76" font-size="19" font-weight="400" text-anchor="start" fill="#625d71">3D localization · Net gains at 3,498 switches</text>
+<text x="584" y="122" font-size="20" font-weight="600" text-anchor="start" fill="#282237">Failure risk</text>
+<rect x="725" y="104" width="262" height="20" fill="#e9e5eb" rx="3"/>
+<rect x="725" y="104" width="135.94" height="20" fill="#625d71" rx="3"/>
+<text x="1067" y="122" font-size="21" font-weight="700" text-anchor="end" fill="#625d71">+110</text>
+<text x="584" y="172" font-size="20" font-weight="600" text-anchor="start" fill="#282237">Signed gain</text>
+<rect x="725" y="154" width="262" height="20" fill="#e9e5eb" rx="3"/>
+<rect x="725" y="154" width="262.00" height="20" fill="#674399" rx="3"/>
+<text x="1067" y="172" font-size="21" font-weight="700" text-anchor="end" fill="#674399">+212</text>
+<rect x="577" y="205" width="500" height="84" rx="10" fill="#eee8f7"/>
+<text x="595" y="239" font-size="24" font-weight="700" text-anchor="start" fill="#674399" font-family="Georgia, serif">102 more correct estimates</text>
+<text x="595" y="269" font-size="18" font-weight="400" text-anchor="start" fill="#282237">6,370 → 6,472 correct out of 35,000 targets</text>
+</g>
+</svg>

@@ -1,0 +1,422 @@
+"use strict";
+const $ = (id) => document.getElementById(id);
+const langNodes = Array.from(document.querySelectorAll("[data-zh]"));
+langNodes.forEach((el) => (el.dataset.en = el.textContent));
+const langParam = new URL(location.href).searchParams.get("lang");
+let zh = langParam === "zh";
+if (!langParam) {
+  try {
+    zh = localStorage.getItem("kairos-lang") === "zh";
+  } catch {}
+}
+const t = (en, cn) => (zh ? cn : en);
+const fmt = (value) => value.toLocaleString("en-US");
+const delta = (value) => (value > 0 ? "+" : "") + fmt(value);
+const clips = {
+  bowl: {
+    frames: [-40, -15, 0, 8, 13, 18],
+    title: ["Replan after eight steps", "等待八步后重新规划"],
+    note: [
+      "The first proposal is step 0. The last frame shows the bowl at +18, two steps before scoring.",
+      "以首次提案为第 0 步。画面记录到第 18 步，碗在第 20 步判定时已经放稳。",
+    ],
+    subject: ["placing a bowl on the plate", "把碗放到盘中"],
+  },
+  room: {
+    frames: [-40, -15, 0, 5, 10, 15, 20],
+    title: ["Act on the first proposal", "立即执行首次提案"],
+    note: [
+      "The robot acts on the first proposal at step 0. The soup can settles in the basket by +20.",
+      "机器人在第 0 步执行首次提案，罐头在第 20 步判定时已经稳稳落入篮中。",
+    ],
+    subject: ["placing a soup can in the basket", "把罐头放进篮中"],
+  },
+};
+let scene = "bowl",
+  suite = "room",
+  controlRate = 50,
+  geoRate = 10;
+let poster = true;
+let timer = null,
+  data;
+function pressed(id, attr, val) {
+  for (const b of $(id).querySelectorAll("button"))
+    b.setAttribute("aria-pressed", String(b.dataset[attr] === String(val)));
+}
+function frame() {
+  const clip = clips[scene],
+    i = Number($("frame").value),
+    step = clip.frames[i];
+  const stamp =
+    step === 0
+      ? t("Proposal", "首次提案")
+      : (step < 0 ? "−" : "+") + Math.abs(step) + t(" steps", " 步");
+  $("tick").textContent = stamp;
+  $("frame").setAttribute("aria-valuetext", stamp);
+  for (const v of ["main", "wrist"]) {
+    const img = $(v + "Camera");
+    img.src = "assets/" + scene + "/" + v + "-" + i + ".png";
+    img.alt = t(
+      (v === "main" ? "Main" : "Wrist") + " camera, " + clip.subject[0] + ", " + stamp,
+      (v === "main" ? "主" : "腕部") + "相机，" + clip.subject[1] + "，" + stamp,
+    );
+  }
+}
+function playState() {
+  $("play").setAttribute(
+    "aria-label",
+    timer ? t("Pause replay", "暂停回放") : t("Play replay", "播放回放"),
+  );
+  $("play")
+    .querySelector("path")
+    .setAttribute("d", timer ? "M4 3h4v14H4zM12 3h4v14h-4z" : "M5 3L17 10 5 17Z");
+}
+function stop() {
+  clearInterval(timer);
+  timer = null;
+  playState();
+}
+function showClip() {
+  const c = clips[scene];
+  pressed("scenes", "scene", scene);
+  $("frame").max = c.frames.length - 1;
+  $("frame").setAttribute(
+    "aria-label",
+    t("Saved frame relative to first proposal", "相对于首次提案的记录帧"),
+  );
+  $("demoTitle").textContent = t(...c.title);
+  $("demoText").textContent = t(...c.note);
+  $("win").textContent = t("✓ Settled by +20", "✓ 20 步内放稳");
+  playState();
+  frame();
+}
+$("play").onclick = () => {
+  if (timer) {
+    stop();
+    return;
+  }
+  if (poster || +$("frame").value === +$("frame").max) $("frame").value = 0;
+  poster = false;
+  frame();
+  timer = setInterval(() => {
+    $("frame").value = +$("frame").value + 1;
+    frame();
+    if (+$("frame").value >= +$("frame").max) stop();
+  }, 680);
+  playState();
+};
+$("frame").oninput = () => {
+  poster = false;
+  stop();
+  frame();
+};
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stop();
+});
+for (const b of $("scenes").querySelectorAll("button"))
+  b.onclick = () => {
+    stop();
+    scene = b.dataset.scene;
+    poster = true;
+    $("frame").value = 2;
+    showClip();
+  };
+function rateButtons(id, onChange) {
+  for (const pct of [5, 10, 20, 50]) {
+    const b = document.createElement("button");
+    b.textContent = pct + "%";
+    b.dataset.rate = pct;
+    b.onclick = () => onChange(pct);
+    $(id).append(b);
+  }
+}
+function bar(label, value, width, kind, note) {
+  return (
+    '<div class="bar"><div class="barTitle"><b>' +
+    label +
+    "</b><b>" +
+    value +
+    '</b></div><div class="track" aria-hidden="true"><i class="' +
+    kind +
+    '" style="width:' +
+    width +
+    '%"></i></div><small>' +
+    note +
+    "</small></div>"
+  );
+}
+function control() {
+  const s = data[suite],
+    r = s.budgets.find((x) => x.pct === controlRate);
+  pressed("suites", "suite", suite);
+  pressed("controlRates", "rate", controlRate);
+  const info = (n) =>
+    t("Net settlements vs. acting now · " + delta(n), "相对立即执行的净成功次数 · " + delta(n));
+  $("spend").innerHTML =
+    bar(
+      t("Mandatory quota", "必须用满"),
+      t(r.allowed + " calls", r.allowed + " 次请求"),
+      100,
+      "",
+      info(r.quota),
+    ) +
+    bar(
+      t("Optional cap", "按需使用"),
+      t(r.used + " calls", r.used + " 次请求"),
+      (100 * r.used) / r.allowed,
+      "cap",
+      info(r.cap),
+    );
+  $("controlValue").textContent = delta(r.saved);
+  const fewer = r.allowed - r.used;
+  let detail;
+  if (!fewer)
+    detail = t(
+      "Both rules use all " + r.used + " calls and achieve the same success count.",
+      "两条规则都用满 " + r.used + " 次请求，成功次数相同。",
+    );
+  else if (!r.saved)
+    detail = t(
+      "The cap saves " + fewer + " calls and preserves every placement outcome.",
+      "按需使用节省 " + fewer + " 次请求，每个起点的放置结果保持一致。",
+    );
+  else
+    detail = t(
+      (r.saved === 1 ? "additional success" : "additional successes") +
+        " with " +
+        fmt(fewer) +
+        " fewer calls. Skipping these calls avoids " +
+        r.avoided_harms +
+        (r.avoided_harms === 1 ? " harm" : " harms") +
+        " and forgoes " +
+        r.forgone_rescues +
+        " " +
+        (r.forgone_rescues === 1 ? "rescue." : "rescues."),
+      "次额外成功，节省 " +
+        fewer +
+        " 次请求。跳过这些请求避免了 " +
+        r.avoided_harms +
+        " 次由对变错，同时放弃了 " +
+        r.forgone_rescues +
+        " 次纠错机会。",
+    );
+  $("controlDetail").textContent = detail;
+  const ci = r.ci.map((v) => v.toFixed(2)).join(", ");
+  $("controlCI").textContent = t(
+    "Change in success rate · " + r.pp.toFixed(3) + " pp, 95% CI [" + ci + "]",
+    "成功率变化 " + r.pp.toFixed(3) + " 个百分点，95% 区间 [" + ci + "]",
+  );
+  $("controlFoot").textContent = t(
+    "Across " +
+      s.n +
+      " " +
+      (suite === "room" ? "Room" : "Bowl") +
+      " starts and three deadlines (" +
+      fmt(3 * s.n) +
+      " outcomes). Quotas round down per fold and deadline. Intervals use 2,000 stratified task resamples, keeping the ranking and assignments fixed.",
+    "共有 " +
+      s.n +
+      " 个起点和 3 个截止时间，共 " +
+      fmt(3 * s.n) +
+      " 个结果。各折、各时间窗内分别向下取整。区间来自 2,000 次按任务分层重采样，保持排序和分配固定。",
+  );
+}
+function bound() {
+  const n = data.room.eligible,
+    w = data.room.windows[0],
+    k = +$("requests").value;
+  const rescued = Math.min(k, w.rescues),
+    harm = Math.max(0, k - (n - w.harms));
+  $("volume").textContent = k + " / " + n;
+  const groups = [
+    [w.rescues, "#588340", t("rescue", "挽回")],
+    [n - w.rescues - w.harms, "#8e82aa", t("ties", "持平")],
+    [w.harms, "#bd6544", t("harms", "受损")],
+  ];
+  $("legend").innerHTML = groups
+    .map(([count, c, name]) => '<span style="--fill:' + c + '">' + count + " " + name + "</span>")
+    .join("");
+  let j = 0;
+  $("matrix").innerHTML = groups
+    .map(([n, c]) =>
+      Array.from(
+        { length: n },
+        () => '<i style="--fill:' + c + '" class="' + (j++ < k ? "selected" : "") + '"></i>',
+      ).join(""),
+    )
+    .join("");
+  $("explain").textContent = t(
+    "Best net gain · exact quota " +
+      delta(rescued - harm) +
+      " / optional cap " +
+      delta(rescued) +
+      ". The quota forces " +
+      harm +
+      " harmful " +
+      (harm === 1 ? "request." : "requests."),
+    "最优净收益 · 定额 " +
+      delta(rescued - harm) +
+      " / 上限 " +
+      delta(rescued) +
+      "。用满预算至少会触发 " +
+      harm +
+      " 次有害请求。",
+  );
+}
+function locationChart() {
+  const g = data.geometry,
+    r = g.budgets.find((x) => x.pct === geoRate),
+    s = r.signed,
+    d = r.difficulty;
+  pressed("geoRates", "rate", geoRate);
+  $("kCount").textContent = t(
+    fmt(r.k) + " switches · " + fmt(g.n) + " targets",
+    fmt(r.k) + " 次切换 · " + fmt(g.n) + " 个目标",
+  );
+  const note = (metric) =>
+    t(
+      metric.rescues + " rescues − " + metric.harms + " harms",
+      metric.rescues + " 次纠正 − " + metric.harms + " 次受损",
+    );
+  const max = Math.max(s.net, d.net, r.random);
+  $("gain").innerHTML =
+    bar(t("Signed gain", "预期净收益"), delta(s.net), (s.net / max) * 100, "", note(s)) +
+    bar(t("Failure risk", "失败风险"), delta(d.net), (d.net / max) * 100, "risk", note(d)) +
+    bar(
+      t("Random", "随机排序"),
+      "+" + r.random.toFixed(1),
+      (r.random / max) * 100,
+      "random",
+      t("Expected net gain", "净增正确数的期望值"),
+    );
+  $("geoValue").textContent = delta(r.advantage);
+  $("geoDetail").textContent = t(
+    "more correct estimates at the same switch count. " +
+      (s.rescues - d.rescues) +
+      " extra rescues outweigh " +
+      (s.harms - d.harms) +
+      " extra harms.",
+    "个额外正确估计。相同的切换次数下，多纠正 " +
+      (s.rescues - d.rescues) +
+      " 例，同时多损失 " +
+      (s.harms - d.harms) +
+      " 例。",
+  );
+  const diff = "+" + g.comparison.pp.toFixed(2),
+    interval = "[" + g.comparison.ci.map((v) => v.toFixed(2)).join(", ") + "]";
+  $("geoCI").textContent =
+    geoRate === 10
+      ? t(
+          "Paired difference · " + diff + " pp, 95% CI " + interval,
+          "配对差值 " + diff + " 个百分点，95% 区间 " + interval,
+        )
+      : t(
+          "Total correct · " + fmt(g.direct + s.net) + " vs. " + fmt(g.direct + d.net),
+          "正确总数 · " + fmt(g.direct + s.net) + " 对 " + fmt(g.direct + d.net),
+        );
+  const cols = t(
+    ["Rate", "Switches", "Signed gain", "Failure risk", "Random", "Advantage"],
+    ["切换比例", "切换次数", "收益排序", "风险排序", "随机排序", "优势"],
+  );
+  $("breakdown").innerHTML =
+    "<thead><tr>" +
+    cols.map((x) => '<th scope="col">' + x + "</th>").join("") +
+    "</tr></thead><tbody>" +
+    g.budgets
+      .map(
+        (x) =>
+          '<tr><th scope="row">' +
+          x.pct +
+          "%</th>" +
+          [
+            fmt(x.k),
+            delta(x.signed.net),
+            delta(x.difficulty.net),
+            "+" + x.random.toFixed(1),
+            delta(x.advantage),
+          ]
+            .map((v) => "<td>" + v + "</td>")
+            .join("") +
+          "</tr>",
+      )
+      .join("") +
+    "</tbody>";
+}
+function redraw() {
+  document.documentElement.lang = zh ? "zh-Hans" : "en";
+  document.title = t(
+    "Kairos · When is a second look worth the wait?",
+    "Kairos · 什么时候值得再看一眼？",
+  );
+  $("language").textContent = t("中文", "EN");
+  $("language").lang = t("zh-Hans", "en");
+  for (const node of langNodes) node.textContent = zh ? node.dataset.zh : node.dataset.en;
+  showClip();
+  if (data) {
+    control();
+    bound();
+    locationChart();
+  }
+}
+$("language").onclick = () => {
+  zh = !zh;
+  try {
+    localStorage.setItem("kairos-lang", zh ? "zh" : "en");
+  } catch {}
+  if (location.protocol !== "file:") {
+    const url = new URL(location.href);
+    url.searchParams.set("lang", zh ? "zh" : "en");
+    history.replaceState({}, "", url);
+  }
+  redraw();
+};
+$("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($("commands").textContent);
+    $("copy").textContent = t("Copied", "已复制");
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents($("commands"));
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    $("copy").textContent = t("Selected", "已选中");
+  }
+  setTimeout(() => ($("copy").textContent = t("Copy commands", "复制命令")), 1900);
+};
+async function start() {
+  redraw();
+  const embedded = $("snapshot");
+  if (embedded) {
+    data = JSON.parse(embedded.textContent);
+    $("download").href = URL.createObjectURL(
+      new Blob([embedded.textContent], { type: "application/json" }),
+    );
+  } else {
+    const response = await fetch("data/summary.json");
+    if (!response.ok) throw new Error("Results file unavailable");
+    data = await response.json();
+  }
+  for (const b of $("suites").querySelectorAll("button"))
+    b.onclick = () => {
+      suite = b.dataset.suite;
+      control();
+    };
+  rateButtons("controlRates", (p) => {
+    controlRate = p;
+    control();
+  });
+  rateButtons("geoRates", (p) => {
+    geoRate = p;
+    locationChart();
+  });
+  $("requests").max = data.room.eligible;
+  $("requests").oninput = bound;
+  redraw();
+}
+start().catch(() => {
+  $("controlFoot").textContent = t(
+    "Open the hosted project page or serve docs/ over HTTP to load the results.",
+    "请在项目网站上查看结果，或使用 HTTP 服务打开 docs/。",
+  );
+});
