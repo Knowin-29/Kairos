@@ -11,6 +11,14 @@ mkdir -p ./logs
 # nohup bash ./scripts/run_s4.sh > ./logs/run_s4.log 2>&1 &
 # nohup bash ./scripts/run_audit.sh > ./logs/run_audit.log 2>&1 &
 
+
+# Matched comparison. Each line is a separate stage, in dependency order.
+# nohup bash ./scripts/run_geometry_factor_001.sh > ./logs/run_geometry_factor_001.log 2>&1 &
+# nohup bash ./scripts/run_geometry_features_001.sh > ./logs/run_geometry_features_001.log 2>&1 &
+# nohup bash ./scripts/run_window_pool_001.sh > ./logs/run_window_pool_001.log 2>&1 &
+# nohup bash ./scripts/run_sft_4b_format_001.sh > ./logs/run_sft_4b_format_001.log 2>&1 &
+# nohup bash ./scripts/run_eval_4b_format_001.sh > ./logs/run_eval_4b_format_001.log 2>&1 &
+
 # Use a scheduler adapter for parallel jobs. Local dry runs only print the plan.
 if [[ -z "${KAIROS_SUBMIT:-}" && "${KAIROS_DRY_RUN:-0}" != 1 ]]; then
     echo 'Set KAIROS_SUBMIT or KAIROS_DRY_RUN=1. For one worker, use a run script directly.' >&2

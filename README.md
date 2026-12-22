@@ -1,16 +1,17 @@
 # Kairos · Signed Gains for Selective Replanning and 3D Localization
 
-[**Explore the project ↗**](https://knowin-29.github.io/Kairos/) · [中文演示](https://knowin-29.github.io/Kairos/?lang=zh) · [Results](docs/results.md) · [Reproduction guide](docs/reproduction.md) · [Experiment scripts](todo_exp.sh)
+[**Explore the project ↗**](https://knowin-29.github.io/Kairos/) · [中文演示](https://knowin-29.github.io/Kairos/?lang=zh) · [4B format study](https://knowin-29.github.io/Kairos/#format-study) · [Results](docs/results.md) · [Reproduction guide](docs/reproduction.md) · [Experiment scripts](todo_exp.sh)
 
 A robot holds a bowl over a plate. Waiting eight steps gives it a fresh view, but leaves less time to release the bowl. **Kairos measures the value of that choice by replaying both actions from the same state.** The signed difference determines both the request count and the cases selected.
 
-[![In Room, 270 calls under a cap recover 78 placements compared with 405 under a quota. At 3,498 switches, gain ranking adds 212 correct estimates and risk ranking adds 110.](docs/assets/overview.svg)](https://knowin-29.github.io/Kairos/#control)
+[![In Room, 270 calls under a cap recover 78 placements compared with 405 under a quota. At 3,498 switches, factored gain adds 339 correct centers and direct regression adds 304.](docs/assets/overview.svg)](https://knowin-29.github.io/Kairos/#control)
 
 | Experiment | What stays fixed | What changes | Paired result |
 |:--|:--|:--|:--|
 | [Room control](https://knowin-29.github.io/Kairos/#control) | Replanning scores, 50% allowance | Allow the selector to stop at zero gain | **135 fewer calls, 78 more successes** across 816 start–deadline pairs |
+| [Shared quota](docs/results.md#sharing-the-same-number-of-calls) | Same 405 Room calls and scores | Allocate calls across the three deadlines | **80 more successes**, including 34 from a higher attainable maximum |
 | [Bowl control](docs/results.md#robot-control) | Replanning scores, 50% allowance | Skip requests with nonpositive predicted gain | **240 fewer calls, 9 more successes** across 1,440 pairs |
-| [3D localization](https://knowin-29.github.io/Kairos/#localization) | Same predicted depth, 3,498 switches | Rank by expected improvement over the original estimate instead of failure risk | **102 more correct estimates** across 35,000 targets |
+| [3D localization](https://knowin-29.github.io/Kairos/#localization) | Same predicted depth, 3,498 switches | Fit separate models for the incidence and direction of a change | **35 more correct centers** than direct gain regression with identical inputs |
 | [Camera intrinsics](https://knowin-29.github.io/Kairos/#camera-study) | Spatial 9B checkpoint, image and target box | Supply camera intrinsics on 1,002 matched scenes | **77 → 158 correct centers**, an increase of 8.08 pp [6.29, 9.98] |
 
 ### [Watch the robot decide ↗](https://knowin-29.github.io/Kairos/#replay)
@@ -24,15 +25,48 @@ A robot holds a bowl over a plate. Waiting eight steps gives it a fresh view, bu
 
 **Left pair** · The robot replans after eight steps and settles the bowl on the plate. **Right pair** · The robot acts immediately and settles the can in the basket. The interactive replay synchronizes the main and wrist cameras for both simulated placements. The [results report](docs/results.md) covers every start at all three deadlines.
 
+**The same 405 calls can also be moved.** At a 50% quota in Room, each deadline receives 135 calls. A single threshold reallocates them to 0, 262 and 143. The same scores now yield **636 successful start–deadline pairs**, up from 556. This offline comparison holds volume fixed. The optional cap answers a different question, reaching 634 successes in 270 calls.
+
+### [From a first estimate to a switch ↗](https://knowin-29.github.io/Kairos/#localization)
+
+Only **1,019 of 35,000** paired 3D estimates disagree on correctness. Predict the probability $q$ that a switch changes the outcome and the conditional probability $p$ that the change fixes an error. The signed gain is $q(2p-1)$. At the same number of switches, a rescue-only score fixes one more error but loses 25 more correct answers.
+
+| Ranking at 3,498 switches | Corrected | Lost | Net | Total correct |
+| :-- | --: | --: | --: | --: |
+| Factored gain | 406 | 67 | **339** | **6,599** |
+| Rescue probability | 407 | 92 | 315 | 6,575 |
+| Direct gain regression, same inputs | 352 | 48 | 304 | 6,564 |
+| Gain regression, box and camera metadata | 256 | 44 | 212 | 6,472 |
+| Failure risk, box and camera metadata | 137 | 27 | 110 | 6,370 |
+
+**Where the difference comes from.** Omitting the change rate, the explicit depth input or the direction term costs 151, 131 or 65 correct centers, respectively. At a 20% switch rate, same-input gain regression leads by 11. [All 15 comparisons and paired intervals](docs/results.md#factoring-a-change-in-correctness) · [Estimator](kairos/discordance.py) · [Ablations](kairos/feature_ablation.py)
+
+### [4B Full K · A single letter on every question ↗](https://knowin-29.github.io/Kairos/#format-study)
+
+[![Under the same aligned prompt, 4B strict accuracy rises from 2.74% to 64.13%. Comparing listed options changes the mean by 0.02 percentage points.](docs/assets/training.svg)](https://knowin-29.github.io/Kairos/#format-study)
+
+We aligned the prompt and supervised target for **1,486 multiple-choice examples** in a 200,064-example mixture. Both checkpoints start from the same weights and share all 521 updates, example order and learning rates. With the aligned prompt, all **5,180** responses from the new checkpoint contain exactly one listed letter.
+
+| Training | Test layout | Strict | Format | Option | Valid letters | Strict hits |
+| :-- | :-- | --: | --: | --: | --: | --: |
+| Prefixed | Original | 0.00% | 53.51% | 64.09% | 0 | 0 |
+| Letter | Original | 59.90% | 59.90% | 64.08% | 4,778 | 3,382 |
+| Prefixed | Aligned | 2.74% | 63.13% | 64.39% | 130 | 92 |
+| Letter | Aligned | **64.13%** | **64.13%** | **64.40%** | **5,180** | **3,805** |
+
+The four benchmarks contribute equally to percentages. Counts pool questions. The earlier 2.84% result came from a separate pass on the original weights. **The strict gain is primarily format compliance.** Comparing listed options at a fixed prefix yields a difference of +0.02 pp [−1.27, 1.32]. On the separate localization panel the new checkpoint gains 23 correct centers with intrinsics and loses 74 without them.
+
+[Matched training and paired intervals](docs/results.md#matched-4b-training) · [Spatial replay](docs/results.md#three-spatial-runs) · [Reproduce both stages](docs/reproduction.md#matched-training-formats)
+
 ### [Try 100 requests for camera intrinsics ↗](https://knowin-29.github.io/Kairos/#camera-study)
 
 A ranking learned on 96 separate scenes selects 100 of 1,002 scenes for a second answer. On the spatial 9B parent, it preserves all 77 original successes and corrects **15 more**. Ranking by failure risk corrects nine. [Inspect the paired interval, both parent models and the output-format analysis](docs/results.md#camera-intrinsics).
 
 ### [Compare camera exposure and output formats ↗](docs/results.md#camera-exposure-and-representation)
 
-**4B after one training pass.** The full-exposure model returns valid locations for all 2,004 prompts. Supplying camera intrinsics raises the pass count from **761 to 809** on 1,002 scenes. With 100 requests, signed gain reaches 780 correct answers and risk ranking reaches 768. [Explore all four request counts ↗](https://knowin-29.github.io/Kairos/?checkpoint=4b-control#camera-study)
+**Original 4B run.** The full-exposure model returns valid locations for all 2,004 prompts. Supplying camera intrinsics raises the pass count from **761 to 809** on 1,002 scenes. With 100 requests, signed gain reaches 780 correct answers and risk ranking reaches 768. [Explore all four request counts ↗](https://knowin-29.github.io/Kairos/?checkpoint=4b-control#camera-study)
 
-**Where do the extra answers come from?** On the 9B model trained with full camera exposure, the same 100 requests yield **710 correct estimates with gain ranking and 692 with risk ranking**. Seven extra rescues and 11 avoided losses account for the difference. [Compare both rankings ↗](https://knowin-29.github.io/Kairos/?checkpoint=9b-control#camera-study)
+**Sources of the difference.** On the 9B model trained with full camera exposure, the same 100 requests yield **710 correct estimates with gain ranking and 692 with risk ranking**. Seven extra rescues and 11 avoided losses account for the difference. [Compare both rankings ↗](https://knowin-29.github.io/Kairos/?checkpoint=9b-control#camera-study)
 
 Full K supplies camera intrinsics on all 35,000 center examples. XYZ supplies them on half, and Ray + depth receives those same inputs while changing the target. The 4B exposure comparison also changes the grouping of examples within microbatches. The two representation arms share a grouping.
 
@@ -51,7 +85,7 @@ Correct responses for each checkpoint on 1,002 matched scenes per condition and 
 | 9B | XYZ | 797 | 834 | 630 |
 | 9B | Ray + depth | 756 | 807 | 627 |
 
-### [Answer format and option selection ↗](https://knowin-29.github.io/Kairos/?panel=4b-control#external)
+### [Eight reference checkpoints · prior aligned evaluation ↗](https://knowin-29.github.io/Kairos/?panel=4b-control#external)
 
 [![4B Full K produces 131 bare letters and 5,010 prefixed letters. A separate pass selects 3,767 correct options.](docs/assets/answers.svg)](https://knowin-29.github.io/Kairos/?panel=4b-control#external)
 
@@ -131,7 +165,10 @@ The third request would disrupt a success. The cap selects the first two. [`audi
 | Deadline-dependent control | `python -m kairos room` and `python -m kairos bowl` | `metrics.json`, `calibration.json`, `paired.npz` |
 | Request volume and selection | `python -m kairos transfer` and `python -m kairos caps` | `by_budget` and `summary` in the respective metrics files |
 | Coordinates at shared depth | `python -m kairos geometry` | `metrics.json`, `intervals.json` |
+| Factored gain | `bash scripts/run_geometry_factor_001.sh` then `bash scripts/run_geometry_features_001.sh` | `allocation/metrics.json` and `allocation/features.json` |
+| Matched training formats | [Prepare an isolated data tree and launch both stages](docs/reproduction.md#matched-training-formats) | `changes.json`, `matched.json` |
 | Question-only screening | `python -m kairos audit` | `groups` in `metrics.json` |
+| Shared deadline quota | `bash scripts/run_window_pool_001.sh` after transfer | `windows.json`, `window-intervals.json` |
 | Transfer to new camera prompts | `python -m kairos s4 --model LABEL` and `python -m kairos.vlm.routing` | `models.json`, `assignment.json`, `routing.json` |
 | Fine-tuning by target | `bash scripts/run_sft_4b_xyz.sh` and `bash scripts/run_eval_4b_xyz.sh` | `complete.json`, `weights.json`, `metrics.json` |
 | External transfer | `bash scripts/run_external_4b_public.sh` and `bash scripts/run_external_9b_public.sh` | `metrics.json` for each of four checkpoints per size |

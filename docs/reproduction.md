@@ -201,3 +201,38 @@ done
 In each `format_sensitivity.json`, `recovered` counts newly readable answers and `recovered_right` counts how many match the key. The change in invalid responses must equal `recovered`. The change in correct responses must equal `recovered_right`. Compute accuracy on every question, then average the four dataset accuracies with equal weights. The 148 spatial prompts follow separate task-specific criteria and do not enter the four-dataset mean.
 
 Run `python -m unittest discover -s tests -v` to verify the reported aggregates, direction of each paired comparison, training layouts and scoring code on CPU.
+
+## Factored gain
+
+Start with the coordinate panel from the geometry replay. The transfer step reads paired location rows and their targets from the data directory when both files are present. The two scripts run on CPU.
+
+```bash
+export KAIROS_DATA="$PWD/data"
+export KAIROS_OUT="$PWD/runs"
+bash scripts/run_geometry_factor_001.sh
+bash scripts/run_geometry_features_001.sh
+```
+
+Each rotation fits the shared-depth regressions on three folds and fits selectors on a fourth. The fifth fold supplies the test outcomes. Rotate all five test folds at calibration offsets 1 to 4. The first offset matches the original split. Fit a logistic model to all calibration pairs for change probability and a second to discordant pairs for the conditional rescue rate. The score is $q(2p-1)$. A sum of binary cross-entropies with penalty $10\lVert\beta\rVert_2^2$ leaves the intercept free.
+
+Inspect `runs/allocation/metrics.json` and `features.json` under `rotations → 1 → quotas → 10 → methods` in the first file and `1 → quotas → 10 → methods` in the second. The output archives contain per-example predictions and stay local. Each additional variant shares the assigned folds and coordinate predictions. The aggregate tables contain 240 combinations of ranking, fraction and offset, plus 72 transfer comparisons.
+
+## Matched training formats
+
+The control checkpoint and the original packed mixture are inputs to the comparison. The converter checks the original manifest and creates a separate tree. It rewrites enumerated training questions, preserves unmodified rows byte for byte and links immutable packs. In the reported mixture all 1,486 edits occur in the general shard. The held-out open questions and spatial JSON targets retain their protocols. Point `KAIROS_DATA` at the original tree for every command.
+
+```bash
+export KAIROS_FORMAT_DATA="$PWD/data-letters"
+python -m kairos.vlm.normalize --out "$KAIROS_FORMAT_DATA"
+cat "$KAIROS_FORMAT_DATA/changes.json"
+bash scripts/run_sft_4b_format_001.sh
+bash scripts/run_eval_4b_format_001.sh
+```
+
+Wait for each predecessor to finish when submitting through a scheduler. Both stages reserve one node of eight GPUs. Each worker receives four examples per microbatch. Twelve gradient accumulations give a batch of 384 across eight ranks for 521 updates. The evaluator divides the node into four disjoint pairs. Each pair answers the same 5,180 questions from the four multiple-choice suites with one checkpoint and prompt layout. A 32-token cap applies in every cell. The original and normalized layouts share the order of images, options, answer keys and both readout rules. The original control is regenerated. Supplied internal prompts are evaluated on both models as well.
+
+Inspect `matched.json` in the evaluation run. Each response string has two readings and the separate option pass has its own score. Paired contrasts resample connected components of shared image identifiers 5,000 times. The full and filtered analyses retain invalid answers. The filtered set drops prompts with missing options or unresolved numbered image references. The private spatial replay uses a separate image panel with native task-specific scoring, outside the public multiple-choice input file.
+
+## Pooling across deadlines
+
+Run `python -m kairos transfer`, then `bash scripts/run_window_pool_001.sh`. Compare `allocation/windows.json` with `allocation/window-intervals.json`. Choose a suite, fraction and method. Both exact rules spend the sum of the per-window quotas. Scores and assignments stay fixed in 2,000 paired resamples of tasks. The results separate the maximum gain available under each constraint from the actual gain. Windows share trajectories. Each pooled rule operates within one evaluation fold.

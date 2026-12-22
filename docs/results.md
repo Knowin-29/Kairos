@@ -59,6 +59,36 @@ A separate controller comparison gives the policy access to all three branches. 
 | Room | 77.94% | 77.94% | 59.36% | +18.58 [14.61, 22.50] |
 | Bowl | 78.19% | 78.19% | 76.625% | +1.57 [0.89, 2.25] |
 
+### Sharing the same number of calls
+
+At 50%, Room starts with 635 successes across 816 start–deadline pairs. Separate quotas produce 556, separate caps produce 634 in 135 fewer calls, and one shared quota produces 636 in the original 405 calls. Pooling moves 135 calls out of the earliest deadline, with 127 moving into the middle window and eight into the final one.
+
+The four score columns give net successes relative to immediate execution. For signed ridge, **Bound** is the increase in the hindsight maximum and **Gap** is the decrease in assignment loss. Their sum is the measured count difference. Paired intervals hold fitted assignments fixed over 2,000 task resamples. The counterfactual comparison pools offline windows within each fold.
+
+| Suite | Rate | Calls | Ridge separate | Ridge pooled | Factored separate | Factored pooled | Bound | Gap | Sum | Change (pp) |
+| :-- | :-- | --: | --: | --: | --: | --: | --: | --: | --: | --: |
+| Room | 5% | 39 | -4 | 0 | -2 | 0 | 0 | +4 | +4 | +0.49 [-0.25, 1.47] |
+| Room | 10% | 81 | -8 | 0 | -8 | 0 | 0 | +8 | +8 | +0.98 [0.00, 2.70] |
+| Room | 20% | 162 | -20 | 0 | -26 | 0 | 0 | +20 | +20 | +2.45 [0.98, 4.29] |
+| Room | 50% | 405 | -79 | +1 | -72 | +1 | +34 | +46 | +80 | +9.80 [5.64, 13.97] |
+| Bowl | 5% | 69 | -4 | -2 | +1 | -7 | +7 | -5 | +2 | +0.14 [-0.07, 0.28] |
+| Bowl | 10% | 141 | -5 | -7 | -7 | -8 | +1 | -3 | -2 | -0.14 [-0.35, 0.07] |
+| Bowl | 20% | 285 | -9 | -8 | -13 | -9 | 0 | +1 | +1 | +0.07 [-0.35, 0.42] |
+| Bowl | 50% | 717 | -17 | -3 | -24 | -7 | 0 | +14 | +14 | +0.97 [0.28, 1.53] |
+
+For the same scores, a larger feasible set raises or preserves the best attainable outcome. The assignment gap can move in either direction. At 10% on Bowl the maximum gains one settlement while the learned allocation loses two. At 50% both suites gain from pooling. The decomposition also clarifies why changing the estimator alone cannot recover forced losses.
+
+### Price and fallback
+
+Each entry subtracts the ablated policy from the full policy. Intervals pair starts and resample tasks. The full policy selects the deadline rule on every evaluated decision. This explains the exact tie in the last row.
+
+| Removed from the controller | Room (pp) | Bowl (pp) |
+| :-- | --: | --: |
+| Price term | +0.000 [0.000, 0.000] | +0.222 [-0.167, 0.694] |
+| Task-level fallback | +0.417 [-0.441, 1.250] | +0.458 [0.125, 0.972] |
+| Price and fallback | +0.147 [-1.029, 1.250] | +0.792 [0.097, 1.500] |
+| All learned overrides | +0.000 [0.000, 0.000] | +0.000 [0.000, 0.000] |
+
 ## Shared-depth localization
 
 Two quadratic regressors share the same box and camera metadata. One predicts XYZ directly. The other predicts a ray and multiplies it by the same fitted depth. A case passes when the Euclidean center error is at most 10% of the reference depth. Direct prediction passes **6,260 of 35,000** cases. Reconstructing every ray passes **6,813**, with 786 rescues and 233 harms.
@@ -73,6 +103,45 @@ For a fixed number of switches, the signed score estimates the change in correct
 | 50% | 17,499 | 673 − 161 = 512 | 475 − 85 = 390 | 276.5 | +122 |
 
 At 10%, the signed score finds 119 additional rescues and introduces 17 additional harms. The result is **6,472 correct estimates vs. 6,370** at the same cost in switches, a difference of **0.29 pp [0.20, 0.38]**. The five fold differences are +20, −1, +23, +28 and +32. The interval comes from 5,000 bootstrap draws of 17,247 components within folds, holding predictions and assignments fixed.
+
+### Factoring a change in correctness
+
+The original paired regressions show that **the target matters**. The comparisons below separate that effect from the predictors and the estimator. At 3,498 switches, direct gain regression increases from 212 to 304 net correct centers when the first prediction and shape cues enter the model. Estimating change frequency and direction separately adds another 35. The combined difference of 229 relative to the original risk model spans changes in inputs, target and estimator.
+
+All quota columns give net gains over the same direct XYZ prediction. The last four columns describe the 10% quota. The difference is the variant minus the full score in correct centers. The paired intervals give the corresponding accuracy difference across all 35,000 examples, resampling connected components 5,000 times within folds. Each removal starts with the full score.
+
+| Estimator | 5% | 10% | 20% | 50% | Fixed | Lost | Difference | 95% interval (pp) |
+| :-- | --: | --: | --: | --: | --: | --: | --: | --: |
+| Factored gain | 224 | 339 | 462 | 574 | 406 | 67 | 0 | Reference |
+| Change rate alone | 162 | 274 | 429 | 552 | 383 | 109 | -65 | [-0.260, -0.109] |
+| Direction alone | 120 | 188 | 283 | 452 | 201 | 13 | -151 | [-0.534, -0.326] |
+| Corrections alone | 198 | 315 | 445 | 556 | 407 | 92 | -24 | [-0.128, -0.009] |
+| Factored, metadata only | 106 | 203 | 303 | 488 | 280 | 77 | -136 | [-0.475, -0.300] |
+| Direct gain regression, same inputs | 190 | 304 | 473 | 561 | 352 | 48 | -35 | [-0.180, -0.026] |
+| Failure risk, same inputs | 25 | 41 | 72 | 243 | 54 | 13 | -298 | [-0.973, -0.727] |
+| Direct gain regression, metadata | 97 | 212 | 348 | 512 | 256 | 44 | -127 | [-0.460, -0.265] |
+| Failure risk, metadata | 53 | 110 | 189 | 390 | 137 | 27 | -229 | [-0.774, -0.534] |
+| Two unconditional events | 208 | 329 | 452 | 571 | 400 | 71 | -10 | [-0.066, 0.009] |
+| Omit explicit depth | 123 | 208 | 326 | 495 | 270 | 62 | -131 | [-0.457, -0.292] |
+| Omit absolute ray | 168 | 305 | 421 | 550 | 358 | 53 | -34 | [-0.163, -0.031] |
+| Omit projection discrepancy | 173 | 285 | 410 | 535 | 359 | 74 | -54 | [-0.211, -0.097] |
+| Omit log aspect ratio | 231 | 337 | 475 | 568 | 404 | 67 | -2 | [-0.046, 0.034] |
+| Omit all first-estimate features | 115 | 198 | 320 | 488 | 261 | 63 | -141 | [-0.488, -0.317] |
+
+Removing the explicit depth input leaves the first estimate's ray and projection discrepancy intact. Removing all first-estimate cues retains the aspect ratio. A second control estimates the unconditional probabilities of a rescue and a harm with two logistic regressions. Its gap of ten correct centers has an interval spanning zero.
+
+**Changing the calibration split.** For each test fold, the offset chooses the next calibration fold modulo five. All rows fix the count at 3,498 switches. Each row revisits the same 35,000 targets. Offset one is the primary comparison. The projection and individual feature removals are follow-up analyses.
+
+| Calibration offset | Factored | Two events | Single regression | Metadata regression | Metadata risk |
+| :-- | --: | --: | --: | --: | --: |
+| 1 | 339 | 329 | 304 | 212 | 110 |
+| 2 | 359 | 343 | 331 | 238 | 95 |
+| 3 | 354 | 339 | 351 | 215 | 86 |
+| 4 | 335 | 333 | 296 | 196 | 96 |
+
+**Transfer.** With 100 switches on 1,002 new scenes, the five frozen fits average their coordinates, rays and scores separately. When intrinsics are visible, direct regression passes 190, switching by factored gain reaches 208, and the same-input ridge ranker reaches 207. With intrinsics hidden, the corresponding counts are 152, 165 and 164. The gain over ridge is 0.10 pp [−0.30, 0.50] under either condition. These estimates come from metadata. The camera study below measures an image model's response to the camera matrix itself.
+
+[Explore the switches](https://knowin-29.github.io/Kairos/#localization) · [Full aggregate tables](data/comparison.json) · [Compute the comparisons](reproduction.md#factored-gain)
 
 ## Reproduce the counts
 
@@ -225,7 +294,95 @@ Each run contains 521 optimizer updates on 200,064 examples. Four examples per r
 | 9B | XYZ | 4 | 24 | 126,083,526 | 4,765,198 | 0.4291 | 1.454 | 49.66 | 28.23 |
 | 9B | Ray + depth | 4 | 24 | 127,300,732 | 5,037,404 | 0.4682 | 1.487 | 49.66 | 28.19 |
 
+## Matched 4B training
+
+The 4B Full K training pair shares the initial model, 200,064 examples, ordering, trainable weights, learning rates and 521 updates. The new training run changes both the instruction and the response for 1,486 explicit option lists. It supplies the question, one enumerated option per line, an instruction naming the available letters and a single uppercase target. Two open questions with one-character answers retain their original form. Of the changed rows, 552 have two choices, 120 have three, 179 have four and 635 have five.
+
+The number of supervised tokens drops by 2,972 from 4,765,198 to 4,762,226. Overall token count increases by 15,170 to 127,081,728. The final step losses are 0.433317 and 0.428448 on the respective targets. Each model trains on one eight-GPU node, with microbatch four, twelve accumulation steps and global batch 384.
+
+### Two training formats and two test layouts
+
+Both test layouts allow 32 generated tokens. Strict accepts one listed letter after trimming and case normalization. Format additionally accepts a parenthesized letter or the fixed Answer prefix. Option takes the top listed score in a separate pass. All three include invalid answers in the denominator. Percentages average four benchmarks equally. Hit counts pool all 5,180 prompts.
+
+| Training | Prompt | Valid | Strict hits | Format hits | Option hits | Strict % | Format % | Option % | Strict %, filtered |
+| :-- | :-- | --: | --: | --: | --: | --: | --: | --: | --: |
+| Prefix | Original | 0 | 0 | 2,685 | 3,740 | 0.00 | 53.51 | 64.09 | 0.00 |
+| Letter | Original | 4,778 | 3,382 | 3,382 | 3,763 | 59.90 | 59.90 | 64.08 | 59.42 |
+| Prefix | Aligned | 130 | 92 | 3,728 | 3,765 | 2.74 | 63.13 | 64.39 | 2.72 |
+| Letter | Aligned | 5,180 | 3,805 | 3,805 | 3,802 | 64.13 | 64.13 | 64.40 | 63.67 |
+
+**Aligned test layout.** The control pass produces 130 bare letters, 5,012 prefixed letters and 38 other responses. Every output from the letter checkpoint contains exactly one listed uppercase letter and a stop token. In the earlier pass on the control weights the strict rule counted 93 correct responses (2.84%). The new control pass counts 92 (2.74%). Two became correct and three became incorrect.
+
+| Benchmark | Items | Prefix hits | Letter hits | Prefix strict % | Letter strict % | Prefix option % | Letter option % |
+| :-- | --: | --: | --: | --: | --: | --: | --: |
+| CV-Bench | 2,638 | 24 | 2234 | 0.91 | 84.69 | 82.83 | 84.46 |
+| BLINK | 642 | 62 | 422 | 9.66 | 65.73 | 67.13 | 65.42 |
+| ERQA | 400 | 0 | 161 | 0.00 | 40.25 | 42.25 | 42.00 |
+| MMStar | 1,500 | 6 | 988 | 0.40 | 65.87 | 65.33 | 65.73 |
+
+**What changed.** Training with the aligned instruction and letter target adds 3,721 strict successes and removes eight. The forced option pass gains 222 and loses 185. The strict result measures a change in response convention. The option interval spans zero. Splitting tied top scores uniformly gives 64.05% and 64.36% for the two checkpoints on the aligned prompt.
+
+| Change | Strict (pp) | Format (pp) | Option (pp) |
+| :-- | --: | --: | --: |
+| Training, aligned prompt | +61.392 [59.601, 63.185] | +1.008 [-0.357, 2.377] | +0.017 [-1.273, 1.315] |
+| Training, original prompt | +59.901 [58.117, 61.685] | +6.391 [4.959, 7.814] | -0.013 [-1.342, 1.271] |
+| Prompt, letter training | +4.232 [3.212, 5.268] | +4.232 [3.212, 5.268] | +0.322 [-0.627, 1.324] |
+| Prompt, prefix training | +2.742 [2.150, 3.344] | +9.615 [8.625, 10.637] | +0.293 [-0.559, 1.170] |
+| Interaction | +1.491 [0.350, 2.649] | -5.383 [-6.695, -4.031] | +0.030 [-1.099, 1.201] |
+
+Intervals come from 5,000 paired bootstrap draws over 4,998 connected components of questions sharing images. The filtered panel has 4,998 questions in 4,827 components and a strict training difference of +60.95 pp [59.08, 62.79]. Interaction subtracts the training difference on original prompts from the training difference on aligned prompts. All estimates condition on one training pair.
+
+### Localization after changing the answer convention
+
+| Condition | N | Prefix | Letter | Gains | Losses | Change (pp) |
+| :-- | --: | --: | --: | --: | --: | --: |
+| With K | 1002 | 814 | 837 | 70 | 47 | +2.295 [0.197, 4.391] |
+| Without K | 1002 | 763 | 689 | 108 | 182 | -7.385 [-10.679, -3.992] |
+| Combined | 2004 | 1577 | 1526 | 178 | 229 | -2.545 [-4.641, -0.449] |
+| General | 642 | 616 | 613 | 13 | 16 | -0.467 [-2.181, 1.090] |
+
+All 2,004 center outputs per checkpoint are numeric. Supplying intrinsics gives 51 additional passes for the control and 148 for the letter checkpoint. For the frozen 100-request selector trained on 96 separate scenes, signed and risk ranking gain 21 and eight passes on the control. On the letter checkpoint they gain ten and 28. The new checkpoint improves single-letter compliance while changing the ranking of the camera interventions.
+
+## Three spatial runs
+
+The first two passes share 1,172 verdicts on 1,184 responses. Of the other 12, five become correct and seven become incorrect. Both answers in every changed case are numeric and satisfy the output schema. A second implementation reproduces all 3,552 decisions across three runs. Each third-run response below matches the first string exactly. Size reports the largest relative axis error. Camera pose also requires the center to be within 20 mm, and motion requires the correct movement state. Limits supply the units.
+
+| Case | Checkpoint | Measure | Limit | First | Second | Third | Top gap |
+| :-- | :-- | :-- | --: | --: | --: | --: | --: |
+| S01 | 4B Ray + depth | Depth | 25% | 19.580 | 32.621 | Pass | 0.000 |
+| S02 | 9B Parent | Size X | 25% | 26.582 | 24.747 | Fail | 0.000 |
+| S03 | 9B Parent | Size Z | 25% | 23.046 | 1296.741 | Pass | 0.000 |
+| S04 | 9B Parent | Size Y | 25% | 23.628 | 26.250 | Pass | 0.125 |
+| S05 | 9B Parent | Rotation | 2° | 0.000 | 2.003 | Pass | 0.125 |
+| S06 | 9B Full K | Distance | 10mm | 0.628 | 16.918 | Pass | 0.000 |
+| S07 | 9B XYZ | Depth | 25% | 26.105 | 24.404 | Fail | 0.000 |
+| S08 | 9B XYZ | Depth | 25% | 22.273 | 27.433 | Pass | 0.125 |
+| S09 | 9B Ray + depth | Size Z | 25% | 25.141 | 22.277 | Fail | 0.000 |
+| S10 | 9B Ray + depth | Size X/Y | 25% | 25.456 | 23.994 | Fail | 0.000 |
+| S11 | 9B Ray + depth | Size X/Y | 25% | 23.994 | 25.456 | Pass | 0.000 |
+| S12 | 9B Ray + depth | Size X/Y | 25% | 25.456 | 23.994 | Fail | 0.000 |
+
+**Token sensitivity.** Top gap is the difference between the two highest logits in the third pass at the first token where the older strings differ. Nine rows show a tied maximum. In six, both historical token choices are among the top ties. The earlier passes have no step logits for attributing a change to a specific numerical kernel. S10 through S12 concern three conditions for one object. A one-millimeter difference in each of two axes changes those verdicts. S03 instead contains a large third-axis error.
+
+**All cases.** Runs one and three share 846 strings and 1,180 decisions. The four other changes are one size loss, two depth gains and one pose gain. Runs two and three share 420 strings and 1,168 decisions, with ten gains and six losses. The table adds the letter-trained checkpoint in its own row.
+
+| Checkpoint | Size | Focal | Depth | Pose | Sim. motion | Real motion | Passes |
+| :-- | --: | --: | --: | --: | --: | --: | --: |
+| 4B · Parent | 5 / 48 | 1 / 12 | 33 / 48 | 0 / 24 | 2 / 12 | 0 / 4 | 41 |
+| 4B · Full K | 12 / 48 | 0 / 12 | 0 / 48 | 1 / 24 | 4 / 12 | 1 / 4 | 18 |
+| 4B · XYZ | 12 / 48 | 0 / 12 | 1 / 48 | 0 / 24 | 3 / 12 | 0 / 4 | 16 |
+| 4B · Ray + depth | 12 / 48 | 3 / 12 | 26 / 48 | 1 / 24 | 4 / 12 | 0 / 4 | 46 |
+| 4B · Full K, letter | 3 / 48 | 0 / 12 | 3 / 48 | 0 / 24 | 4 / 12 | 0 / 4 | 10 |
+| 9B · Parent | 5 / 48 | 0 / 12 | 5 / 48 | 4 / 24 | 5 / 12 | 2 / 4 | 21 |
+| 9B · Full K | 12 / 48 | 3 / 12 | 8 / 48 | 0 / 24 | 4 / 12 | 1 / 4 | 28 |
+| 9B · XYZ | 10 / 48 | 4 / 12 | 8 / 48 | 0 / 24 | 4 / 12 | 0 / 4 | 26 |
+| 9B · Ray + depth | 7 / 48 | 2 / 12 | 24 / 48 | 0 / 24 | 3 / 12 | 1 / 4 | 37 |
+
+On these 148 prompts the letter checkpoint passes 10 vs. 18 for the repeated Full K control. The changes comprise three extra depth passes, nine fewer size passes, one fewer pose pass and one fewer real motion pass. This separate task measures physical quantities in structured outputs.
+
 ## External evaluation
+
+The following tables retain the earlier eight-checkpoint evaluation. The matched retraining comparison above has its own control pass.
 
 **Four benchmarks, three measurements.** Each checkpoint answers the same 5,180 questions. Strict scoring requires one listed letter. Format rescoring also reads a letter in parentheses or after `Answer:` in those same strings. A separate pass scores the listed options after a fixed prefix. The three percentages give each benchmark equal weight. Invalid counts cover all questions.
 

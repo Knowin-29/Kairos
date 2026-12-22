@@ -6,7 +6,7 @@
     <title>Kairos · Signed Gains for Selective Replanning and 3D Localization</title>
     <meta
       name="description"
-      content="Explore paired robot trajectories, 35,000 localization targets and eight checkpoints on four benchmarks."
+      content="Explore paired robot trajectories, 35,000 localization targets and matched training on four benchmarks."
     />
     <meta property="og:title" content="Kairos · Signed Gains for Selective Replanning and 3D Localization" />
     <meta
@@ -57,7 +57,7 @@
             <a class="button" href="#control"
               ><span data-zh="比较两种规则">Compare policies</span><span aria-hidden="true">↓</span></a
             >
-            <a class="textlink" href="#external"
+            <a class="textlink" href="#format-study"
               ><span data-zh="外部评测">External results</span> <span aria-hidden="true">↘</span></a
             >
           </div>
@@ -119,10 +119,10 @@
             <small data-zh="Room · 816 个起点与截止时间组合">Room · 816 start–deadline pairs</small>
           </div>
           <div>
-            <strong>+102</strong>
+            <strong>+35</strong>
             <p data-zh="个额外定位正确的样本">more correct 3D estimates</p>
-            <small data-zh="3,498 次切换 · 收益排序与风险排序对比"
-              >3,498 switches · gain vs. risk</small
+            <small data-zh="3,498 次切换 · 收益分解与直接回归对比"
+              >3,498 switches · factored vs. direct gain</small
             >
           </div>
         </div>
@@ -158,6 +158,12 @@
           </div>
         </div>
         <p class="note" id="controlFoot"></p>
+        <section id="pool" class="pool-block">
+          <h3 data-zh="调用总数不变，重新分配给三个时间窗">One total across three deadlines</h3>
+          <p class="note" data-zh="在同一组离线轨迹上，固定评分与总调用次数，只改变名额是否可以跨时间窗分配。下方随任务和调用比例同步更新。">The same offline scores allocate the same number of calls. The second rule lets deadlines share the total.</p>
+          <div class="tablewrap"><table id="poolRows"></table></div>
+          <p class="note" id="poolDetail" aria-live="polite"></p>
+        </section>
         <details id="bound">
           <summary data-zh="强制定额下的最优结果">
             The best attainable result under a quota
@@ -188,14 +194,19 @@
         <div class="wrap chapter">
           <div class="chapterhead">
             <div class="index" data-zh="02  /  三维定位">02 &nbsp; / &nbsp; 3D localization</div>
-            <h2 data-zh="优先纠正能通过切换修复的误差">Find the errors a switch can fix.</h2>
-            <p
-              data-zh="35,000 个目标各有两种坐标估计。直接回归和射线重建共用相同的预测深度。切换次数固定时，Kairos 按预计能增加的正确数排序，风险基线按原估计出错的可能性排序。"
-            >
-              For 35,000 targets, direct XYZ regression and ray reconstruction share exactly the same
-              predicted depth. Kairos ranks switches by expected gain. The risk baseline ranks them by
-              the chance that the original estimate is wrong.
+            <h2 data-zh="识别能纠正的误差">Find the errors a switch can fix.</h2>
+            <p data-zh="对 35,000 个目标分别做两次定位，只有 1,019 个目标的对错发生变化。Kairos 分别估计切换后改变对错的概率，以及发生变化时改对的概率。">
+              Direct and ray estimates share a depth prediction. Only 1,019 of 35,000 targets change correctness. Kairos estimates how often a switch changes the outcome and how often that change corrects an error.
             </p>
+          </div>
+          <div class="gain-model">
+            <div><b>q</b><span data-zh="对错发生变化的概率">Chance of a change</span></div>
+            <div><b>p</b><span data-zh="变化时改对的条件概率">Chance of a rescue given a change</span></div>
+            <div><b>q(2p − 1)</b><span data-zh="预期净收益">Expected gain</span></div>
+          </div>
+          <div class="rank-row">
+            <label for="rankChoice" data-zh="比较方法">Compare against</label>
+            <select id="rankChoice" class="model-picker"></select>
           </div>
           <div class="switchrow">
             <strong class="subline" id="kCount"></strong>
@@ -207,30 +218,21 @@
           <div class="controlPanel">
             <div class="chart" id="gain"></div>
             <div class="finding purple" aria-live="polite">
-              <div class="kicker" data-zh="收益排序相对风险排序的提升">Gain over risk</div>
+              <div class="kicker" data-zh="分解收益与所选对照的差值">Factored minus selected</div>
               <strong id="geoValue"></strong>
               <div id="geoDetail"></div>
               <p id="geoCI"></p>
             </div>
           </div>
-          <p
-            class="note"
-            data-zh="每折分别向下取整。正确的标准是三维中心位置误差不超过参考深度的 10%。随机排序给出期望值。两个估计均仅使用框与相机元数据。"
-          >
-            Quotas round down within each fold. A correct center lies within 10% of the reference depth
-            in Euclidean distance. Random selection shows its expectation. Both regressors share box and
-            camera metadata.
+          <p class="note" data-zh="两种估计共享预测深度。切换次数在每折内向下取整。误差不超过真实深度的 10% 计为正确。输入包括框、已提供的内参和首次预测。">
+            Each fold rounds the switch count down. A correct estimate lies within 10% of the reference depth. Inputs comprise the box, available camera intrinsics and the first estimate.
           </p>
           <details>
-            <summary data-zh="查看全部请求比例的配对统计">See paired counts for all four quotas</summary>
+            <summary data-zh="四种切换比例和四次校准轮转">Four quotas and four calibration rotations</summary>
             <div class="tablewrap"><table id="breakdown"></table></div>
-            <p
-              class="note"
-              data-zh="10% 请求比例下，五折差值依次为 +20、−1、+23、+28、+32。对 17,247 个关联组按折重采样 5,000 次，保持预测与分配固定。"
-            >
-              At 10%, the five fold differences are +20, −1, +23, +28 and +32. The paired bootstrap
-              resamples 17,247 components within folds 5,000 times with predictions and assignments held
-              fixed.
+            <p class="note"><span data-zh="依次更换校准折后，分解收益相对所选对照多答对的数量为 ">Net differences across the four choices of calibration fold are </span><strong id="rotNet"></strong>.</p>
+            <p class="note" data-zh="四种划分共享 35,000 个目标。主划分的 10% 档区间按折对 17,247 个关联组重采样 5,000 次。">
+              The four rotations share 35,000 targets. At 10% the primary split has a paired interval from 5,000 draws of 17,247 components within folds.
             </p>
           </details>
         </div>
@@ -330,10 +332,45 @@
 </details>
 <a class="textlink" href="https://github.com/Knowin-29/Kairos/blob/main/docs/results.md#camera-exposure-and-representation"><span data-zh="逐项查看对照结果 ↗">Read the comparisons ↗</span></a>
 </section>
+      <section class="tinted" id="format-study">
+        <div class="wrap chapter">
+          <div class="chapterhead">
+            <div class="index" data-zh="05  /  4B 全量内参对照">05  /  4B Full K</div>
+            <h2 data-zh="单字母作答">One letter per answer</h2>
+            <p data-zh="在 200,064 个训练样本中，只修改 1,486 道选择题的提示和答案格式。固定原始权重、图片顺序和 521 次更新，交叉比较两种训练方式与两套评测题面。">We changed the prompt and target format of 1,486 multiple-choice items in a mixture of 200,064 examples. Both runs share the initial weights, image order and 521 updates. Each checkpoint answers both test layouts.</p>
+          </div>
+          <div class="format-head">
+            <span data-zh="评测题面">Test prompt</span>
+            <div class="seg">
+              <button id="alignedTest" aria-pressed="true" data-zh="统一题面">Aligned</button>
+              <button id="originalTest" aria-pressed="false" data-zh="原题面">Original</button>
+            </div>
+          </div>
+          <div id="letterDelta" aria-live="polite"></div>
+          <div class="format-columns">
+            <div id="letterCompare"></div>
+            <div id="letterTasks"></div>
+          </div>
+          <p class="note" id="letterInfo"></p>
+          <p class="note" data-zh="严格分按四个基准等权平均。复算允许固定前缀和括号，候选项分取另一次前向中得分最高的题内选项。严格分的主要变化来自输出格式。">The four benchmarks contribute equally. Format scoring accepts a fixed prefix and parentheses. Option scoring compares listed letters in a separate pass. The strict increase mainly reflects the response format.</p>
+          <details>
+            <summary data-zh="内参与空间定位 · 1,002 个配对场景">Camera intrinsics · 1,002 matched scenes</summary>
+            <div class="tablewrap"><table id="letterInternal"></table></div>
+            <p class="note" data-zh="两个模型都返回了 2,004 个有效位置。有内参时新模型多答对 23 个，无内参时少答对 74 个。这项对照测量训练格式的整体变化。">Both checkpoints return 2,004 valid positions. The new one gains 23 correct centers with intrinsics and loses 74 without them. The training change covers the instruction and target together.</p>
+          </details>
+          <details id="spatial-replay">
+            <summary data-zh="空间题复跑 · 12 个判定变化">Spatial replay · 12 changed decisions</summary>
+            <p class="note" data-zh="首两轮的 1,184 次测量中，12 题的有效数值跨过评分阈值，5 题转为通过，7 题转为失分。第三轮逐字复现了这 12 题的首轮回答。尺寸取三轴中最大的相对误差。">Among 1,184 measurements, 12 numerical answers cross a threshold, five toward success and seven away. The third run reproduces the first string in all twelve. Size reports the largest axis error.</p>
+            <div class="tablewrap"><table id="transitionRows"></table></div>
+            <p class="note" data-zh="首轮和第三轮的 1,184 个判定中，1,180 个相同。另有 4 题改变判定，2 道深度和 1 道位姿转为通过，1 道尺寸转为失分。">The first and third runs agree on 1,180 of 1,184 decisions. Four other judgments change, with two depth gains, one pose gain and one size loss.</p>
+          </details>
+          <a class="textlink" href="https://github.com/Knowin-29/Kairos/blob/main/docs/results.md#matched-4b-training" data-zh="查看四组计数和配对区间 ↗">Counts and paired intervals ↗</a>
+        </div>
+      </section>
       <section class="wrap chapter" id="external">
         <div class="chapterhead">
-          <div class="index" data-zh="05  /  外部评测">05  /  External evaluation</div>
-          <h2 data-zh="选项判断与回答格式">Option selection and answer format</h2>
+          <div class="index" data-zh="06  /  历史权重评测">06  /  Reference checkpoints</div>
+          <h2 data-zh="八组原始权重对照">Eight reference checkpoints</h2>
           <p data-zh="固定图像和选项，对照生成文本与候选项得分。四套题各占四分之一。">Each checkpoint sees the same images and choices. Compare its generated text with a separate score for each displayed option. The means below give each benchmark equal weight.</p>
         </div>
         <div class="readout-head">
@@ -365,7 +402,7 @@
       </section>
       <section id="reproduce" class="chapter wrap start">
         <div>
-          <div class="index" data-zh="06  /  开始复现">06 &nbsp; / &nbsp; Reproduce</div>
+          <div class="index" data-zh="07  /  开始复现">07 &nbsp; / &nbsp; Reproduce</div>
           <h2 data-zh="动手复现">Reproduction</h2>
           <p
             data-zh="在 CPU 上跑一组种子固定的合成示例，再读取实验汇总。复现指南列出了完整回放、4B 和 9B 训练与评测需要的数据和模型。"

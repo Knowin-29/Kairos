@@ -19,16 +19,16 @@
 <text x="44" y="269" font-size="18" font-weight="400" text-anchor="start" fill="#282237">556 → 634 successes across 816 start–deadline pairs</text>
 <text x="584" y="46" font-size="26" font-weight="700" text-anchor="start" fill="#282237" font-family="Georgia, serif">Assignment at a fixed count</text>
 <text x="584" y="76" font-size="19" font-weight="400" text-anchor="start" fill="#625d71">3D localization · Net gains at 3,498 switches</text>
-<text x="584" y="122" font-size="20" font-weight="600" text-anchor="start" fill="#282237">Failure risk</text>
+<text x="584" y="122" font-size="20" font-weight="600" text-anchor="start" fill="#282237">Single ridge</text>
 <rect x="725" y="104" width="262" height="20" fill="#e9e5eb" rx="3"/>
-<rect x="725" y="104" width="135.94" height="20" fill="#625d71" rx="3"/>
-<text x="1067" y="122" font-size="21" font-weight="700" text-anchor="end" fill="#625d71">+110</text>
-<text x="584" y="172" font-size="20" font-weight="600" text-anchor="start" fill="#282237">Signed gain</text>
+<rect x="725" y="104" width="234.95" height="20" fill="#625d71" rx="3"/>
+<text x="1067" y="122" font-size="21" font-weight="700" text-anchor="end" fill="#625d71">+304</text>
+<text x="584" y="172" font-size="20" font-weight="600" text-anchor="start" fill="#282237">Factored</text>
 <rect x="725" y="154" width="262" height="20" fill="#e9e5eb" rx="3"/>
 <rect x="725" y="154" width="262.00" height="20" fill="#674399" rx="3"/>
-<text x="1067" y="172" font-size="21" font-weight="700" text-anchor="end" fill="#674399">+212</text>
+<text x="1067" y="172" font-size="21" font-weight="700" text-anchor="end" fill="#674399">+339</text>
 <rect x="577" y="205" width="500" height="84" rx="10" fill="#eee8f7"/>
-<text x="595" y="239" font-size="24" font-weight="700" text-anchor="start" fill="#674399" font-family="Georgia, serif">102 more correct estimates</text>
-<text x="595" y="269" font-size="18" font-weight="400" text-anchor="start" fill="#282237">6,370 → 6,472 correct out of 35,000 targets</text>
+<text x="595" y="239" font-size="24" font-weight="700" text-anchor="start" fill="#674399" font-family="Georgia, serif">35 more correct estimates</text>
+<text x="595" y="269" font-size="18" font-weight="400" text-anchor="start" fill="#282237">6,564 → 6,599 correct on the same inputs</text>
 </g>
 </svg>

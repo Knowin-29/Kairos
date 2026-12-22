@@ -3455,5 +3455,6985 @@
         "world": 4
       }
     }
+  },
+  "factored": {
+    "rotations": {
+      "1": {
+        "n": 35000,
+        "direct": 6260,
+        "ray": 6813,
+        "rescues": 786,
+        "harms": 233,
+        "quotas": {
+          "5": {
+            "k": 1748,
+            "methods": {
+              "factored": {
+                "rescues": 259.0,
+                "harms": 35.0,
+                "net": 224.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 233.0,
+                "harms": 71.0,
+                "net": 162.0,
+                "relative": -62.0
+              },
+              "direction": {
+                "rescues": 126.0,
+                "harms": 6.0,
+                "net": 120.0,
+                "relative": -104.0
+              },
+              "rescue": {
+                "rescues": 254.0,
+                "harms": 56.0,
+                "net": 198.0,
+                "relative": -26.0
+              },
+              "metadata": {
+                "rescues": 163.0,
+                "harms": 57.0,
+                "net": 106.0,
+                "relative": -118.0
+              },
+              "augmented_ridge": {
+                "rescues": 205.0,
+                "harms": 15.0,
+                "net": 190.0,
+                "relative": -34.0
+              },
+              "augmented_risk": {
+                "rescues": 32.0,
+                "harms": 7.0,
+                "net": 25.0,
+                "relative": -199.0
+              },
+              "signed": {
+                "rescues": 123.0,
+                "harms": 26.0,
+                "net": 97.0,
+                "relative": -127.0
+              },
+              "risk": {
+                "rescues": 70.0,
+                "harms": 17.0,
+                "net": 53.0,
+                "relative": -171.0
+              },
+              "unconditional": {
+                "rescues": 249.0,
+                "harms": 41.0,
+                "net": 208.0,
+                "relative": -16.0
+              },
+              "no_depth": {
+                "rescues": 170.0,
+                "harms": 47.0,
+                "net": 123.0,
+                "relative": -101.0
+              },
+              "no_ray": {
+                "rescues": 192.0,
+                "harms": 24.0,
+                "net": 168.0,
+                "relative": -56.0
+              },
+              "no_residual": {
+                "rescues": 221.0,
+                "harms": 48.0,
+                "net": 173.0,
+                "relative": -51.0
+              },
+              "no_aspect": {
+                "rescues": 262.0,
+                "harms": 31.0,
+                "net": 231.0,
+                "relative": 7.0
+              },
+              "no_direct": {
+                "rescues": 161.0,
+                "harms": 46.0,
+                "net": 115.0,
+                "relative": -109.0
+              }
+            }
+          },
+          "10": {
+            "k": 3498,
+            "methods": {
+              "factored": {
+                "rescues": 406.0,
+                "harms": 67.0,
+                "net": 339.0,
+                "relative": 0.0,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ],
+                "relative_pp": 0.0,
+                "folds": [
+                  66.0,
+                  53.0,
+                  62.0,
+                  86.0,
+                  72.0
+                ]
+              },
+              "frequency": {
+                "rescues": 383.0,
+                "harms": 109.0,
+                "net": 274.0,
+                "relative": -65.0,
+                "ci95_pp": [
+                  -0.26031951028512995,
+                  -0.10850919081925654
+                ],
+                "relative_pp": -0.18571428571428572,
+                "folds": [
+                  59.0,
+                  47.0,
+                  48.0,
+                  64.0,
+                  56.0
+                ]
+              },
+              "direction": {
+                "rescues": 201.0,
+                "harms": 13.0,
+                "net": 188.0,
+                "relative": -151.0,
+                "ci95_pp": [
+                  -0.5336483863204017,
+                  -0.32618002419819386
+                ],
+                "relative_pp": -0.4314285714285714,
+                "folds": [
+                  39.0,
+                  42.0,
+                  15.0,
+                  51.0,
+                  41.0
+                ]
+              },
+              "rescue": {
+                "rescues": 407.0,
+                "harms": 92.0,
+                "net": 315.0,
+                "relative": -24.0,
+                "ci95_pp": [
+                  -0.12848699426091426,
+                  -0.008567976903459548
+                ],
+                "relative_pp": -0.06857142857142857,
+                "folds": [
+                  62.0,
+                  56.0,
+                  57.0,
+                  73.0,
+                  67.0
+                ]
+              },
+              "metadata": {
+                "rescues": 280.0,
+                "harms": 77.0,
+                "net": 203.0,
+                "relative": -136.0,
+                "ci95_pp": [
+                  -0.4752375890833559,
+                  -0.29987105547000364
+                ],
+                "relative_pp": -0.38857142857142857,
+                "folds": [
+                  43.0,
+                  19.0,
+                  39.0,
+                  56.0,
+                  46.0
+                ]
+              },
+              "augmented_ridge": {
+                "rescues": 352.0,
+                "harms": 48.0,
+                "net": 304.0,
+                "relative": -35.0,
+                "ci95_pp": [
+                  -0.17988243407002596,
+                  -0.025703178282163973
+                ],
+                "relative_pp": -0.1,
+                "folds": [
+                  61.0,
+                  43.0,
+                  63.0,
+                  73.0,
+                  64.0
+                ]
+              },
+              "augmented_risk": {
+                "rescues": 54.0,
+                "harms": 13.0,
+                "net": 41.0,
+                "relative": -298.0,
+                "ci95_pp": [
+                  -0.973424928604832,
+                  -0.7265202049077388
+                ],
+                "relative_pp": -0.8514285714285714,
+                "folds": [
+                  7.0,
+                  9.0,
+                  0.0,
+                  16.0,
+                  9.0
+                ]
+              },
+              "signed": {
+                "rescues": 256.0,
+                "harms": 44.0,
+                "net": 212.0,
+                "relative": -127.0,
+                "ci95_pp": [
+                  -0.45952865503999524,
+                  -0.2651162365500721
+                ],
+                "relative_pp": -0.3628571428571428,
+                "folds": [
+                  39.0,
+                  24.0,
+                  38.0,
+                  55.0,
+                  56.0
+                ]
+              },
+              "risk": {
+                "rescues": 137.0,
+                "harms": 27.0,
+                "net": 110.0,
+                "relative": -229.0,
+                "ci95_pp": [
+                  -0.773933574647795,
+                  -0.5341468362782741
+                ],
+                "relative_pp": -0.6542857142857142,
+                "folds": [
+                  19.0,
+                  25.0,
+                  15.0,
+                  27.0,
+                  24.0
+                ]
+              },
+              "unconditional": {
+                "rescues": 400.0,
+                "harms": 71.0,
+                "net": 329.0,
+                "relative": -10.0,
+                "ci95_pp": [
+                  -0.06579742556751451,
+                  0.008576831976256725
+                ],
+                "relative_pp": -0.028571428571428574,
+                "folds": [
+                  65.0,
+                  54.0,
+                  60.0,
+                  83.0,
+                  67.0
+                ]
+              },
+              "no_depth": {
+                "rescues": 270.0,
+                "harms": 62.0,
+                "net": 208.0,
+                "relative": -131.0,
+                "ci95_pp": [
+                  -0.4572869025262551,
+                  -0.29155289796657696
+                ],
+                "relative_pp": -0.3742857142857143,
+                "folds": [
+                  42.0,
+                  31.0,
+                  36.0,
+                  56.0,
+                  43.0
+                ]
+              },
+              "no_ray": {
+                "rescues": 358.0,
+                "harms": 53.0,
+                "net": 305.0,
+                "relative": -34.0,
+                "ci95_pp": [
+                  -0.16256962691150473,
+                  -0.031460008966729784
+                ],
+                "relative_pp": -0.09714285714285714,
+                "folds": [
+                  60.0,
+                  48.0,
+                  60.0,
+                  74.0,
+                  63.0
+                ]
+              },
+              "no_residual": {
+                "rescues": 359.0,
+                "harms": 74.0,
+                "net": 285.0,
+                "relative": -54.0,
+                "ci95_pp": [
+                  -0.21123619571247398,
+                  -0.09726513331044742
+                ],
+                "relative_pp": -0.1542857142857143,
+                "folds": [
+                  56.0,
+                  44.0,
+                  58.0,
+                  67.0,
+                  60.0
+                ]
+              },
+              "no_aspect": {
+                "rescues": 404.0,
+                "harms": 67.0,
+                "net": 337.0,
+                "relative": -2.0,
+                "ci95_pp": [
+                  -0.04575232551951169,
+                  0.03427893196031443
+                ],
+                "relative_pp": -0.005714285714285714,
+                "folds": [
+                  61.0,
+                  57.0,
+                  63.0,
+                  83.0,
+                  73.0
+                ]
+              },
+              "no_direct": {
+                "rescues": 261.0,
+                "harms": 63.0,
+                "net": 198.0,
+                "relative": -141.0,
+                "ci95_pp": [
+                  -0.4882791586567317,
+                  -0.3173783972597146
+                ],
+                "relative_pp": -0.4028571428571428,
+                "folds": [
+                  42.0,
+                  25.0,
+                  36.0,
+                  52.0,
+                  43.0
+                ]
+              }
+            }
+          },
+          "20": {
+            "k": 6997,
+            "methods": {
+              "factored": {
+                "rescues": 558.0,
+                "harms": 96.0,
+                "net": 462.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 569.0,
+                "harms": 140.0,
+                "net": 429.0,
+                "relative": -33.0
+              },
+              "direction": {
+                "rescues": 309.0,
+                "harms": 26.0,
+                "net": 283.0,
+                "relative": -179.0
+              },
+              "rescue": {
+                "rescues": 573.0,
+                "harms": 128.0,
+                "net": 445.0,
+                "relative": -17.0
+              },
+              "metadata": {
+                "rescues": 419.0,
+                "harms": 116.0,
+                "net": 303.0,
+                "relative": -159.0
+              },
+              "augmented_ridge": {
+                "rescues": 553.0,
+                "harms": 80.0,
+                "net": 473.0,
+                "relative": 11.0
+              },
+              "augmented_risk": {
+                "rescues": 90.0,
+                "harms": 18.0,
+                "net": 72.0,
+                "relative": -390.0
+              },
+              "signed": {
+                "rescues": 428.0,
+                "harms": 80.0,
+                "net": 348.0,
+                "relative": -114.0
+              },
+              "risk": {
+                "rescues": 227.0,
+                "harms": 38.0,
+                "net": 189.0,
+                "relative": -273.0
+              },
+              "unconditional": {
+                "rescues": 554.0,
+                "harms": 102.0,
+                "net": 452.0,
+                "relative": -10.0
+              },
+              "no_depth": {
+                "rescues": 418.0,
+                "harms": 92.0,
+                "net": 326.0,
+                "relative": -136.0
+              },
+              "no_ray": {
+                "rescues": 505.0,
+                "harms": 84.0,
+                "net": 421.0,
+                "relative": -41.0
+              },
+              "no_residual": {
+                "rescues": 518.0,
+                "harms": 108.0,
+                "net": 410.0,
+                "relative": -52.0
+              },
+              "no_aspect": {
+                "rescues": 573.0,
+                "harms": 98.0,
+                "net": 475.0,
+                "relative": 13.0
+              },
+              "no_direct": {
+                "rescues": 411.0,
+                "harms": 91.0,
+                "net": 320.0,
+                "relative": -142.0
+              }
+            }
+          },
+          "50": {
+            "k": 17499,
+            "methods": {
+              "factored": {
+                "rescues": 719.0,
+                "harms": 145.0,
+                "net": 574.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 742.0,
+                "harms": 190.0,
+                "net": 552.0,
+                "relative": -22.0
+              },
+              "direction": {
+                "rescues": 534.0,
+                "harms": 82.0,
+                "net": 452.0,
+                "relative": -122.0
+              },
+              "rescue": {
+                "rescues": 738.0,
+                "harms": 182.0,
+                "net": 556.0,
+                "relative": -18.0
+              },
+              "metadata": {
+                "rescues": 654.0,
+                "harms": 166.0,
+                "net": 488.0,
+                "relative": -86.0
+              },
+              "augmented_ridge": {
+                "rescues": 720.0,
+                "harms": 159.0,
+                "net": 561.0,
+                "relative": -13.0
+              },
+              "augmented_risk": {
+                "rescues": 293.0,
+                "harms": 50.0,
+                "net": 243.0,
+                "relative": -331.0
+              },
+              "signed": {
+                "rescues": 673.0,
+                "harms": 161.0,
+                "net": 512.0,
+                "relative": -62.0
+              },
+              "risk": {
+                "rescues": 475.0,
+                "harms": 85.0,
+                "net": 390.0,
+                "relative": -184.0
+              },
+              "unconditional": {
+                "rescues": 716.0,
+                "harms": 145.0,
+                "net": 571.0,
+                "relative": -3.0
+              },
+              "no_depth": {
+                "rescues": 640.0,
+                "harms": 145.0,
+                "net": 495.0,
+                "relative": -79.0
+              },
+              "no_ray": {
+                "rescues": 691.0,
+                "harms": 141.0,
+                "net": 550.0,
+                "relative": -24.0
+              },
+              "no_residual": {
+                "rescues": 693.0,
+                "harms": 158.0,
+                "net": 535.0,
+                "relative": -39.0
+              },
+              "no_aspect": {
+                "rescues": 723.0,
+                "harms": 155.0,
+                "net": 568.0,
+                "relative": -6.0
+              },
+              "no_direct": {
+                "rescues": 634.0,
+                "harms": 146.0,
+                "net": 488.0,
+                "relative": -86.0
+              }
+            }
+          }
+        }
+      },
+      "2": {
+        "n": 35000,
+        "direct": 6252,
+        "ray": 6806,
+        "rescues": 798,
+        "harms": 244,
+        "quotas": {
+          "5": {
+            "k": 1748,
+            "methods": {
+              "factored": {
+                "rescues": 267.0,
+                "harms": 35.0,
+                "net": 232.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 237.0,
+                "harms": 70.0,
+                "net": 167.0,
+                "relative": -65.0
+              },
+              "direction": {
+                "rescues": 106.0,
+                "harms": 5.0,
+                "net": 101.0,
+                "relative": -131.0
+              },
+              "rescue": {
+                "rescues": 263.0,
+                "harms": 53.0,
+                "net": 210.0,
+                "relative": -22.0
+              },
+              "metadata": {
+                "rescues": 147.0,
+                "harms": 42.0,
+                "net": 105.0,
+                "relative": -127.0
+              },
+              "augmented_ridge": {
+                "rescues": 241.0,
+                "harms": 15.0,
+                "net": 226.0,
+                "relative": -6.0
+              },
+              "augmented_risk": {
+                "rescues": 33.0,
+                "harms": 1.0,
+                "net": 32.0,
+                "relative": -200.0
+              },
+              "signed": {
+                "rescues": 132.0,
+                "harms": 15.0,
+                "net": 117.0,
+                "relative": -115.0
+              },
+              "risk": {
+                "rescues": 60.0,
+                "harms": 15.0,
+                "net": 45.0,
+                "relative": -187.0
+              },
+              "unconditional": {
+                "rescues": 270.0,
+                "harms": 34.0,
+                "net": 236.0,
+                "relative": 4.0
+              },
+              "no_depth": {
+                "rescues": 156.0,
+                "harms": 32.0,
+                "net": 124.0,
+                "relative": -108.0
+              },
+              "no_ray": {
+                "rescues": 224.0,
+                "harms": 23.0,
+                "net": 201.0,
+                "relative": -31.0
+              },
+              "no_residual": {
+                "rescues": 229.0,
+                "harms": 40.0,
+                "net": 189.0,
+                "relative": -43.0
+              },
+              "no_aspect": {
+                "rescues": 267.0,
+                "harms": 35.0,
+                "net": 232.0,
+                "relative": 0.0
+              },
+              "no_direct": {
+                "rescues": 147.0,
+                "harms": 31.0,
+                "net": 116.0,
+                "relative": -116.0
+              }
+            }
+          },
+          "10": {
+            "k": 3498,
+            "methods": {
+              "factored": {
+                "rescues": 421.0,
+                "harms": 62.0,
+                "net": 359.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 399.0,
+                "harms": 107.0,
+                "net": 292.0,
+                "relative": -67.0
+              },
+              "direction": {
+                "rescues": 179.0,
+                "harms": 7.0,
+                "net": 172.0,
+                "relative": -187.0
+              },
+              "rescue": {
+                "rescues": 414.0,
+                "harms": 90.0,
+                "net": 324.0,
+                "relative": -35.0
+              },
+              "metadata": {
+                "rescues": 284.0,
+                "harms": 65.0,
+                "net": 219.0,
+                "relative": -140.0
+              },
+              "augmented_ridge": {
+                "rescues": 372.0,
+                "harms": 41.0,
+                "net": 331.0,
+                "relative": -28.0
+              },
+              "augmented_risk": {
+                "rescues": 55.0,
+                "harms": 7.0,
+                "net": 48.0,
+                "relative": -311.0
+              },
+              "signed": {
+                "rescues": 283.0,
+                "harms": 45.0,
+                "net": 238.0,
+                "relative": -121.0
+              },
+              "risk": {
+                "rescues": 118.0,
+                "harms": 23.0,
+                "net": 95.0,
+                "relative": -264.0
+              },
+              "unconditional": {
+                "rescues": 415.0,
+                "harms": 72.0,
+                "net": 343.0,
+                "relative": -16.0
+              },
+              "no_depth": {
+                "rescues": 281.0,
+                "harms": 57.0,
+                "net": 224.0,
+                "relative": -135.0
+              },
+              "no_ray": {
+                "rescues": 361.0,
+                "harms": 45.0,
+                "net": 316.0,
+                "relative": -43.0
+              },
+              "no_residual": {
+                "rescues": 377.0,
+                "harms": 73.0,
+                "net": 304.0,
+                "relative": -55.0
+              },
+              "no_aspect": {
+                "rescues": 423.0,
+                "harms": 61.0,
+                "net": 362.0,
+                "relative": 3.0
+              },
+              "no_direct": {
+                "rescues": 274.0,
+                "harms": 56.0,
+                "net": 218.0,
+                "relative": -141.0
+              }
+            }
+          },
+          "20": {
+            "k": 6997,
+            "methods": {
+              "factored": {
+                "rescues": 571.0,
+                "harms": 93.0,
+                "net": 478.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 569.0,
+                "harms": 132.0,
+                "net": 437.0,
+                "relative": -41.0
+              },
+              "direction": {
+                "rescues": 295.0,
+                "harms": 22.0,
+                "net": 273.0,
+                "relative": -205.0
+              },
+              "rescue": {
+                "rescues": 582.0,
+                "harms": 125.0,
+                "net": 457.0,
+                "relative": -21.0
+              },
+              "metadata": {
+                "rescues": 454.0,
+                "harms": 114.0,
+                "net": 340.0,
+                "relative": -138.0
+              },
+              "augmented_ridge": {
+                "rescues": 565.0,
+                "harms": 79.0,
+                "net": 486.0,
+                "relative": 8.0
+              },
+              "augmented_risk": {
+                "rescues": 98.0,
+                "harms": 18.0,
+                "net": 80.0,
+                "relative": -398.0
+              },
+              "signed": {
+                "rescues": 446.0,
+                "harms": 82.0,
+                "net": 364.0,
+                "relative": -114.0
+              },
+              "risk": {
+                "rescues": 227.0,
+                "harms": 45.0,
+                "net": 182.0,
+                "relative": -296.0
+              },
+              "unconditional": {
+                "rescues": 571.0,
+                "harms": 95.0,
+                "net": 476.0,
+                "relative": -2.0
+              },
+              "no_depth": {
+                "rescues": 439.0,
+                "harms": 86.0,
+                "net": 353.0,
+                "relative": -125.0
+              },
+              "no_ray": {
+                "rescues": 527.0,
+                "harms": 77.0,
+                "net": 450.0,
+                "relative": -28.0
+              },
+              "no_residual": {
+                "rescues": 533.0,
+                "harms": 97.0,
+                "net": 436.0,
+                "relative": -42.0
+              },
+              "no_aspect": {
+                "rescues": 578.0,
+                "harms": 97.0,
+                "net": 481.0,
+                "relative": 3.0
+              },
+              "no_direct": {
+                "rescues": 426.0,
+                "harms": 87.0,
+                "net": 339.0,
+                "relative": -139.0
+              }
+            }
+          },
+          "50": {
+            "k": 17499,
+            "methods": {
+              "factored": {
+                "rescues": 715.0,
+                "harms": 146.0,
+                "net": 569.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 746.0,
+                "harms": 196.0,
+                "net": 550.0,
+                "relative": -19.0
+              },
+              "direction": {
+                "rescues": 584.0,
+                "harms": 78.0,
+                "net": 506.0,
+                "relative": -63.0
+              },
+              "rescue": {
+                "rescues": 743.0,
+                "harms": 187.0,
+                "net": 556.0,
+                "relative": -13.0
+              },
+              "metadata": {
+                "rescues": 680.0,
+                "harms": 171.0,
+                "net": 509.0,
+                "relative": -60.0
+              },
+              "augmented_ridge": {
+                "rescues": 729.0,
+                "harms": 158.0,
+                "net": 571.0,
+                "relative": 2.0
+              },
+              "augmented_risk": {
+                "rescues": 303.0,
+                "harms": 59.0,
+                "net": 244.0,
+                "relative": -325.0
+              },
+              "signed": {
+                "rescues": 676.0,
+                "harms": 151.0,
+                "net": 525.0,
+                "relative": -44.0
+              },
+              "risk": {
+                "rescues": 492.0,
+                "harms": 85.0,
+                "net": 407.0,
+                "relative": -162.0
+              },
+              "unconditional": {
+                "rescues": 713.0,
+                "harms": 148.0,
+                "net": 565.0,
+                "relative": -4.0
+              },
+              "no_depth": {
+                "rescues": 659.0,
+                "harms": 156.0,
+                "net": 503.0,
+                "relative": -66.0
+              },
+              "no_ray": {
+                "rescues": 699.0,
+                "harms": 136.0,
+                "net": 563.0,
+                "relative": -6.0
+              },
+              "no_residual": {
+                "rescues": 698.0,
+                "harms": 160.0,
+                "net": 538.0,
+                "relative": -31.0
+              },
+              "no_aspect": {
+                "rescues": 726.0,
+                "harms": 150.0,
+                "net": 576.0,
+                "relative": 7.0
+              },
+              "no_direct": {
+                "rescues": 654.0,
+                "harms": 153.0,
+                "net": 501.0,
+                "relative": -68.0
+              }
+            }
+          }
+        }
+      },
+      "3": {
+        "n": 35000,
+        "direct": 6241,
+        "ray": 6805,
+        "rescues": 806,
+        "harms": 242,
+        "quotas": {
+          "5": {
+            "k": 1748,
+            "methods": {
+              "factored": {
+                "rescues": 273.0,
+                "harms": 31.0,
+                "net": 242.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 250.0,
+                "harms": 71.0,
+                "net": 179.0,
+                "relative": -63.0
+              },
+              "direction": {
+                "rescues": 92.0,
+                "harms": 0.0,
+                "net": 92.0,
+                "relative": -150.0
+              },
+              "rescue": {
+                "rescues": 268.0,
+                "harms": 55.0,
+                "net": 213.0,
+                "relative": -29.0
+              },
+              "metadata": {
+                "rescues": 151.0,
+                "harms": 43.0,
+                "net": 108.0,
+                "relative": -134.0
+              },
+              "augmented_ridge": {
+                "rescues": 235.0,
+                "harms": 15.0,
+                "net": 220.0,
+                "relative": -22.0
+              },
+              "augmented_risk": {
+                "rescues": 26.0,
+                "harms": 6.0,
+                "net": 20.0,
+                "relative": -222.0
+              },
+              "signed": {
+                "rescues": 134.0,
+                "harms": 21.0,
+                "net": 113.0,
+                "relative": -129.0
+              },
+              "risk": {
+                "rescues": 66.0,
+                "harms": 22.0,
+                "net": 44.0,
+                "relative": -198.0
+              },
+              "unconditional": {
+                "rescues": 264.0,
+                "harms": 40.0,
+                "net": 224.0,
+                "relative": -18.0
+              },
+              "no_depth": {
+                "rescues": 164.0,
+                "harms": 32.0,
+                "net": 132.0,
+                "relative": -110.0
+              },
+              "no_ray": {
+                "rescues": 232.0,
+                "harms": 19.0,
+                "net": 213.0,
+                "relative": -29.0
+              },
+              "no_residual": {
+                "rescues": 230.0,
+                "harms": 38.0,
+                "net": 192.0,
+                "relative": -50.0
+              },
+              "no_aspect": {
+                "rescues": 275.0,
+                "harms": 34.0,
+                "net": 241.0,
+                "relative": -1.0
+              },
+              "no_direct": {
+                "rescues": 158.0,
+                "harms": 30.0,
+                "net": 128.0,
+                "relative": -114.0
+              }
+            }
+          },
+          "10": {
+            "k": 3498,
+            "methods": {
+              "factored": {
+                "rescues": 410.0,
+                "harms": 56.0,
+                "net": 354.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 403.0,
+                "harms": 110.0,
+                "net": 293.0,
+                "relative": -61.0
+              },
+              "direction": {
+                "rescues": 160.0,
+                "harms": 4.0,
+                "net": 156.0,
+                "relative": -198.0
+              },
+              "rescue": {
+                "rescues": 413.0,
+                "harms": 90.0,
+                "net": 323.0,
+                "relative": -31.0
+              },
+              "metadata": {
+                "rescues": 260.0,
+                "harms": 67.0,
+                "net": 193.0,
+                "relative": -161.0
+              },
+              "augmented_ridge": {
+                "rescues": 389.0,
+                "harms": 38.0,
+                "net": 351.0,
+                "relative": -3.0
+              },
+              "augmented_risk": {
+                "rescues": 48.0,
+                "harms": 10.0,
+                "net": 38.0,
+                "relative": -316.0
+              },
+              "signed": {
+                "rescues": 260.0,
+                "harms": 45.0,
+                "net": 215.0,
+                "relative": -139.0
+              },
+              "risk": {
+                "rescues": 117.0,
+                "harms": 31.0,
+                "net": 86.0,
+                "relative": -268.0
+              },
+              "unconditional": {
+                "rescues": 404.0,
+                "harms": 65.0,
+                "net": 339.0,
+                "relative": -15.0
+              },
+              "no_depth": {
+                "rescues": 268.0,
+                "harms": 54.0,
+                "net": 214.0,
+                "relative": -140.0
+              },
+              "no_ray": {
+                "rescues": 347.0,
+                "harms": 44.0,
+                "net": 303.0,
+                "relative": -51.0
+              },
+              "no_residual": {
+                "rescues": 364.0,
+                "harms": 64.0,
+                "net": 300.0,
+                "relative": -54.0
+              },
+              "no_aspect": {
+                "rescues": 409.0,
+                "harms": 57.0,
+                "net": 352.0,
+                "relative": -2.0
+              },
+              "no_direct": {
+                "rescues": 255.0,
+                "harms": 56.0,
+                "net": 199.0,
+                "relative": -155.0
+              }
+            }
+          },
+          "20": {
+            "k": 6997,
+            "methods": {
+              "factored": {
+                "rescues": 569.0,
+                "harms": 85.0,
+                "net": 484.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 569.0,
+                "harms": 137.0,
+                "net": 432.0,
+                "relative": -52.0
+              },
+              "direction": {
+                "rescues": 290.0,
+                "harms": 14.0,
+                "net": 276.0,
+                "relative": -208.0
+              },
+              "rescue": {
+                "rescues": 589.0,
+                "harms": 123.0,
+                "net": 466.0,
+                "relative": -18.0
+              },
+              "metadata": {
+                "rescues": 430.0,
+                "harms": 110.0,
+                "net": 320.0,
+                "relative": -164.0
+              },
+              "augmented_ridge": {
+                "rescues": 557.0,
+                "harms": 85.0,
+                "net": 472.0,
+                "relative": -12.0
+              },
+              "augmented_risk": {
+                "rescues": 99.0,
+                "harms": 19.0,
+                "net": 80.0,
+                "relative": -404.0
+              },
+              "signed": {
+                "rescues": 451.0,
+                "harms": 78.0,
+                "net": 373.0,
+                "relative": -111.0
+              },
+              "risk": {
+                "rescues": 232.0,
+                "harms": 44.0,
+                "net": 188.0,
+                "relative": -296.0
+              },
+              "unconditional": {
+                "rescues": 558.0,
+                "harms": 95.0,
+                "net": 463.0,
+                "relative": -21.0
+              },
+              "no_depth": {
+                "rescues": 415.0,
+                "harms": 84.0,
+                "net": 331.0,
+                "relative": -153.0
+              },
+              "no_ray": {
+                "rescues": 515.0,
+                "harms": 74.0,
+                "net": 441.0,
+                "relative": -43.0
+              },
+              "no_residual": {
+                "rescues": 529.0,
+                "harms": 94.0,
+                "net": 435.0,
+                "relative": -49.0
+              },
+              "no_aspect": {
+                "rescues": 590.0,
+                "harms": 90.0,
+                "net": 500.0,
+                "relative": 16.0
+              },
+              "no_direct": {
+                "rescues": 411.0,
+                "harms": 83.0,
+                "net": 328.0,
+                "relative": -156.0
+              }
+            }
+          },
+          "50": {
+            "k": 17499,
+            "methods": {
+              "factored": {
+                "rescues": 728.0,
+                "harms": 133.0,
+                "net": 595.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 751.0,
+                "harms": 187.0,
+                "net": 564.0,
+                "relative": -31.0
+              },
+              "direction": {
+                "rescues": 572.0,
+                "harms": 71.0,
+                "net": 501.0,
+                "relative": -94.0
+              },
+              "rescue": {
+                "rescues": 751.0,
+                "harms": 176.0,
+                "net": 575.0,
+                "relative": -20.0
+              },
+              "metadata": {
+                "rescues": 690.0,
+                "harms": 167.0,
+                "net": 523.0,
+                "relative": -72.0
+              },
+              "augmented_ridge": {
+                "rescues": 744.0,
+                "harms": 145.0,
+                "net": 599.0,
+                "relative": 4.0
+              },
+              "augmented_risk": {
+                "rescues": 287.0,
+                "harms": 66.0,
+                "net": 221.0,
+                "relative": -374.0
+              },
+              "signed": {
+                "rescues": 685.0,
+                "harms": 149.0,
+                "net": 536.0,
+                "relative": -59.0
+              },
+              "risk": {
+                "rescues": 492.0,
+                "harms": 86.0,
+                "net": 406.0,
+                "relative": -189.0
+              },
+              "unconditional": {
+                "rescues": 734.0,
+                "harms": 136.0,
+                "net": 598.0,
+                "relative": 3.0
+              },
+              "no_depth": {
+                "rescues": 668.0,
+                "harms": 141.0,
+                "net": 527.0,
+                "relative": -68.0
+              },
+              "no_ray": {
+                "rescues": 709.0,
+                "harms": 122.0,
+                "net": 587.0,
+                "relative": -8.0
+              },
+              "no_residual": {
+                "rescues": 714.0,
+                "harms": 144.0,
+                "net": 570.0,
+                "relative": -25.0
+              },
+              "no_aspect": {
+                "rescues": 742.0,
+                "harms": 137.0,
+                "net": 605.0,
+                "relative": 10.0
+              },
+              "no_direct": {
+                "rescues": 663.0,
+                "harms": 142.0,
+                "net": 521.0,
+                "relative": -74.0
+              }
+            }
+          }
+        }
+      },
+      "4": {
+        "n": 35000,
+        "direct": 6268,
+        "ray": 6777,
+        "rescues": 768,
+        "harms": 259,
+        "quotas": {
+          "5": {
+            "k": 1748,
+            "methods": {
+              "factored": {
+                "rescues": 259.0,
+                "harms": 33.0,
+                "net": 226.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 217.0,
+                "harms": 73.0,
+                "net": 144.0,
+                "relative": -82.0
+              },
+              "direction": {
+                "rescues": 98.0,
+                "harms": 10.0,
+                "net": 88.0,
+                "relative": -138.0
+              },
+              "rescue": {
+                "rescues": 242.0,
+                "harms": 53.0,
+                "net": 189.0,
+                "relative": -37.0
+              },
+              "metadata": {
+                "rescues": 148.0,
+                "harms": 48.0,
+                "net": 100.0,
+                "relative": -126.0
+              },
+              "augmented_ridge": {
+                "rescues": 204.0,
+                "harms": 19.0,
+                "net": 185.0,
+                "relative": -41.0
+              },
+              "augmented_risk": {
+                "rescues": 35.0,
+                "harms": 8.0,
+                "net": 27.0,
+                "relative": -199.0
+              },
+              "signed": {
+                "rescues": 121.0,
+                "harms": 22.0,
+                "net": 99.0,
+                "relative": -127.0
+              },
+              "risk": {
+                "rescues": 72.0,
+                "harms": 26.0,
+                "net": 46.0,
+                "relative": -180.0
+              },
+              "unconditional": {
+                "rescues": 251.0,
+                "harms": 38.0,
+                "net": 213.0,
+                "relative": -13.0
+              },
+              "no_depth": {
+                "rescues": 153.0,
+                "harms": 32.0,
+                "net": 121.0,
+                "relative": -105.0
+              },
+              "no_ray": {
+                "rescues": 198.0,
+                "harms": 23.0,
+                "net": 175.0,
+                "relative": -51.0
+              },
+              "no_residual": {
+                "rescues": 221.0,
+                "harms": 42.0,
+                "net": 179.0,
+                "relative": -47.0
+              },
+              "no_aspect": {
+                "rescues": 259.0,
+                "harms": 35.0,
+                "net": 224.0,
+                "relative": -2.0
+              },
+              "no_direct": {
+                "rescues": 150.0,
+                "harms": 31.0,
+                "net": 119.0,
+                "relative": -107.0
+              }
+            }
+          },
+          "10": {
+            "k": 3498,
+            "methods": {
+              "factored": {
+                "rescues": 396.0,
+                "harms": 61.0,
+                "net": 335.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 380.0,
+                "harms": 110.0,
+                "net": 270.0,
+                "relative": -65.0
+              },
+              "direction": {
+                "rescues": 157.0,
+                "harms": 17.0,
+                "net": 140.0,
+                "relative": -195.0
+              },
+              "rescue": {
+                "rescues": 402.0,
+                "harms": 93.0,
+                "net": 309.0,
+                "relative": -26.0
+              },
+              "metadata": {
+                "rescues": 270.0,
+                "harms": 75.0,
+                "net": 195.0,
+                "relative": -140.0
+              },
+              "augmented_ridge": {
+                "rescues": 337.0,
+                "harms": 41.0,
+                "net": 296.0,
+                "relative": -39.0
+              },
+              "augmented_risk": {
+                "rescues": 62.0,
+                "harms": 14.0,
+                "net": 48.0,
+                "relative": -287.0
+              },
+              "signed": {
+                "rescues": 246.0,
+                "harms": 50.0,
+                "net": 196.0,
+                "relative": -139.0
+              },
+              "risk": {
+                "rescues": 132.0,
+                "harms": 36.0,
+                "net": 96.0,
+                "relative": -239.0
+              },
+              "unconditional": {
+                "rescues": 396.0,
+                "harms": 63.0,
+                "net": 333.0,
+                "relative": -2.0
+              },
+              "no_depth": {
+                "rescues": 245.0,
+                "harms": 56.0,
+                "net": 189.0,
+                "relative": -146.0
+              },
+              "no_ray": {
+                "rescues": 346.0,
+                "harms": 46.0,
+                "net": 300.0,
+                "relative": -35.0
+              },
+              "no_residual": {
+                "rescues": 352.0,
+                "harms": 65.0,
+                "net": 287.0,
+                "relative": -48.0
+              },
+              "no_aspect": {
+                "rescues": 399.0,
+                "harms": 63.0,
+                "net": 336.0,
+                "relative": 1.0
+              },
+              "no_direct": {
+                "rescues": 237.0,
+                "harms": 56.0,
+                "net": 181.0,
+                "relative": -154.0
+              }
+            }
+          },
+          "20": {
+            "k": 6997,
+            "methods": {
+              "factored": {
+                "rescues": 533.0,
+                "harms": 102.0,
+                "net": 431.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 543.0,
+                "harms": 144.0,
+                "net": 399.0,
+                "relative": -32.0
+              },
+              "direction": {
+                "rescues": 256.0,
+                "harms": 29.0,
+                "net": 227.0,
+                "relative": -204.0
+              },
+              "rescue": {
+                "rescues": 552.0,
+                "harms": 138.0,
+                "net": 414.0,
+                "relative": -17.0
+              },
+              "metadata": {
+                "rescues": 404.0,
+                "harms": 110.0,
+                "net": 294.0,
+                "relative": -137.0
+              },
+              "augmented_ridge": {
+                "rescues": 515.0,
+                "harms": 97.0,
+                "net": 418.0,
+                "relative": -13.0
+              },
+              "augmented_risk": {
+                "rescues": 103.0,
+                "harms": 28.0,
+                "net": 75.0,
+                "relative": -356.0
+              },
+              "signed": {
+                "rescues": 416.0,
+                "harms": 94.0,
+                "net": 322.0,
+                "relative": -109.0
+              },
+              "risk": {
+                "rescues": 227.0,
+                "harms": 49.0,
+                "net": 178.0,
+                "relative": -253.0
+              },
+              "unconditional": {
+                "rescues": 535.0,
+                "harms": 112.0,
+                "net": 423.0,
+                "relative": -8.0
+              },
+              "no_depth": {
+                "rescues": 396.0,
+                "harms": 93.0,
+                "net": 303.0,
+                "relative": -128.0
+              },
+              "no_ray": {
+                "rescues": 470.0,
+                "harms": 84.0,
+                "net": 386.0,
+                "relative": -45.0
+              },
+              "no_residual": {
+                "rescues": 509.0,
+                "harms": 111.0,
+                "net": 398.0,
+                "relative": -33.0
+              },
+              "no_aspect": {
+                "rescues": 542.0,
+                "harms": 105.0,
+                "net": 437.0,
+                "relative": 6.0
+              },
+              "no_direct": {
+                "rescues": 386.0,
+                "harms": 93.0,
+                "net": 293.0,
+                "relative": -138.0
+              }
+            }
+          },
+          "50": {
+            "k": 17499,
+            "methods": {
+              "factored": {
+                "rescues": 705.0,
+                "harms": 159.0,
+                "net": 546.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 720.0,
+                "harms": 211.0,
+                "net": 509.0,
+                "relative": -37.0
+              },
+              "direction": {
+                "rescues": 507.0,
+                "harms": 86.0,
+                "net": 421.0,
+                "relative": -125.0
+              },
+              "rescue": {
+                "rescues": 721.0,
+                "harms": 203.0,
+                "net": 518.0,
+                "relative": -28.0
+              },
+              "metadata": {
+                "rescues": 636.0,
+                "harms": 186.0,
+                "net": 450.0,
+                "relative": -96.0
+              },
+              "augmented_ridge": {
+                "rescues": 706.0,
+                "harms": 169.0,
+                "net": 537.0,
+                "relative": -9.0
+              },
+              "augmented_risk": {
+                "rescues": 300.0,
+                "harms": 70.0,
+                "net": 230.0,
+                "relative": -316.0
+              },
+              "signed": {
+                "rescues": 658.0,
+                "harms": 175.0,
+                "net": 483.0,
+                "relative": -63.0
+              },
+              "risk": {
+                "rescues": 460.0,
+                "harms": 106.0,
+                "net": 354.0,
+                "relative": -192.0
+              },
+              "unconditional": {
+                "rescues": 700.0,
+                "harms": 164.0,
+                "net": 536.0,
+                "relative": -10.0
+              },
+              "no_depth": {
+                "rescues": 627.0,
+                "harms": 163.0,
+                "net": 464.0,
+                "relative": -82.0
+              },
+              "no_ray": {
+                "rescues": 676.0,
+                "harms": 146.0,
+                "net": 530.0,
+                "relative": -16.0
+              },
+              "no_residual": {
+                "rescues": 683.0,
+                "harms": 168.0,
+                "net": 515.0,
+                "relative": -31.0
+              },
+              "no_aspect": {
+                "rescues": 706.0,
+                "harms": 165.0,
+                "net": 541.0,
+                "relative": -5.0
+              },
+              "no_direct": {
+                "rescues": 623.0,
+                "harms": 161.0,
+                "net": 462.0,
+                "relative": -84.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": 17247,
+    "transfer": {
+      "with_k": {
+        "n": 1002,
+        "direct": 190,
+        "ray": 213,
+        "rescues": 29,
+        "harms": 6,
+        "quotas": {
+          "5": {
+            "k": 50,
+            "methods": {
+              "factored": {
+                "rescues": 12.0,
+                "harms": 2.0,
+                "net": 10.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 12.0,
+                "harms": 2.0,
+                "net": 10.0,
+                "relative": 0.0
+              },
+              "direction": {
+                "rescues": 9.0,
+                "harms": 0.0,
+                "net": 9.0,
+                "relative": -1.0
+              },
+              "rescue": {
+                "rescues": 13.0,
+                "harms": 2.0,
+                "net": 11.0,
+                "relative": 1.0
+              },
+              "metadata": {
+                "rescues": 6.0,
+                "harms": 2.0,
+                "net": 4.0,
+                "relative": -6.0
+              },
+              "augmented_ridge": {
+                "rescues": 10.0,
+                "harms": 2.0,
+                "net": 8.0,
+                "relative": -2.0
+              },
+              "augmented_risk": {
+                "rescues": 3.0,
+                "harms": 0.0,
+                "net": 3.0,
+                "relative": -7.0
+              },
+              "signed": {
+                "rescues": 6.0,
+                "harms": 0.0,
+                "net": 6.0,
+                "relative": -4.0
+              },
+              "risk": {
+                "rescues": 5.0,
+                "harms": 0.0,
+                "net": 5.0,
+                "relative": -5.0
+              }
+            }
+          },
+          "10": {
+            "k": 100,
+            "methods": {
+              "factored": {
+                "rescues": 20.0,
+                "harms": 2.0,
+                "net": 18.0,
+                "relative": 0.0,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ],
+                "relative_pp": 0.0,
+                "folds": [
+                  18.0
+                ]
+              },
+              "frequency": {
+                "rescues": 19.0,
+                "harms": 2.0,
+                "net": 17.0,
+                "relative": -1.0,
+                "ci95_pp": [
+                  -0.29940119760479045,
+                  0.0
+                ],
+                "relative_pp": -0.09980039920159679,
+                "folds": [
+                  17.0
+                ]
+              },
+              "direction": {
+                "rescues": 14.0,
+                "harms": 0.0,
+                "net": 14.0,
+                "relative": -4.0,
+                "ci95_pp": [
+                  -1.097804391217565,
+                  0.29940119760479045
+                ],
+                "relative_pp": -0.39920159680638717,
+                "folds": [
+                  14.0
+                ]
+              },
+              "rescue": {
+                "rescues": 20.0,
+                "harms": 2.0,
+                "net": 18.0,
+                "relative": 0.0,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ],
+                "relative_pp": 0.0,
+                "folds": [
+                  18.0
+                ]
+              },
+              "metadata": {
+                "rescues": 10.0,
+                "harms": 2.0,
+                "net": 8.0,
+                "relative": -10.0,
+                "ci95_pp": [
+                  -1.6966067864271457,
+                  -0.39920159680638717
+                ],
+                "relative_pp": -0.998003992015968,
+                "folds": [
+                  8.0
+                ]
+              },
+              "augmented_ridge": {
+                "rescues": 19.0,
+                "harms": 2.0,
+                "net": 17.0,
+                "relative": -1.0,
+                "ci95_pp": [
+                  -0.499001996007984,
+                  0.29940119760479045
+                ],
+                "relative_pp": -0.09980039920159679,
+                "folds": [
+                  17.0
+                ]
+              },
+              "augmented_risk": {
+                "rescues": 4.0,
+                "harms": 0.0,
+                "net": 4.0,
+                "relative": -14.0,
+                "ci95_pp": [
+                  -2.2954091816367264,
+                  -0.5988023952095809
+                ],
+                "relative_pp": -1.3972055888223553,
+                "folds": [
+                  4.0
+                ]
+              },
+              "signed": {
+                "rescues": 9.0,
+                "harms": 0.0,
+                "net": 9.0,
+                "relative": -9.0,
+                "ci95_pp": [
+                  -1.6991017964071848,
+                  -0.09980039920159679
+                ],
+                "relative_pp": -0.8982035928143712,
+                "folds": [
+                  9.0
+                ]
+              },
+              "risk": {
+                "rescues": 7.0,
+                "harms": 0.0,
+                "net": 7.0,
+                "relative": -11.0,
+                "ci95_pp": [
+                  -1.996007984031936,
+                  -0.29940119760479045
+                ],
+                "relative_pp": -1.097804391217565,
+                "folds": [
+                  7.0
+                ]
+              }
+            }
+          },
+          "20": {
+            "k": 200,
+            "methods": {
+              "factored": {
+                "rescues": 24.0,
+                "harms": 2.0,
+                "net": 22.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 24.0,
+                "harms": 3.0,
+                "net": 21.0,
+                "relative": -1.0
+              },
+              "direction": {
+                "rescues": 19.0,
+                "harms": 2.0,
+                "net": 17.0,
+                "relative": -5.0
+              },
+              "rescue": {
+                "rescues": 25.0,
+                "harms": 2.0,
+                "net": 23.0,
+                "relative": 1.0
+              },
+              "metadata": {
+                "rescues": 18.0,
+                "harms": 3.0,
+                "net": 15.0,
+                "relative": -7.0
+              },
+              "augmented_ridge": {
+                "rescues": 24.0,
+                "harms": 2.0,
+                "net": 22.0,
+                "relative": 0.0
+              },
+              "augmented_risk": {
+                "rescues": 9.0,
+                "harms": 0.0,
+                "net": 9.0,
+                "relative": -13.0
+              },
+              "signed": {
+                "rescues": 14.0,
+                "harms": 2.0,
+                "net": 12.0,
+                "relative": -10.0
+              },
+              "risk": {
+                "rescues": 10.0,
+                "harms": 0.0,
+                "net": 10.0,
+                "relative": -12.0
+              }
+            }
+          },
+          "50": {
+            "k": 501,
+            "methods": {
+              "factored": {
+                "rescues": 27.0,
+                "harms": 2.0,
+                "net": 25.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 26.0,
+                "harms": 4.0,
+                "net": 22.0,
+                "relative": -3.0
+              },
+              "direction": {
+                "rescues": 24.0,
+                "harms": 3.0,
+                "net": 21.0,
+                "relative": -4.0
+              },
+              "rescue": {
+                "rescues": 27.0,
+                "harms": 3.0,
+                "net": 24.0,
+                "relative": -1.0
+              },
+              "metadata": {
+                "rescues": 25.0,
+                "harms": 4.0,
+                "net": 21.0,
+                "relative": -4.0
+              },
+              "augmented_ridge": {
+                "rescues": 26.0,
+                "harms": 2.0,
+                "net": 24.0,
+                "relative": -1.0
+              },
+              "augmented_risk": {
+                "rescues": 12.0,
+                "harms": 1.0,
+                "net": 11.0,
+                "relative": -14.0
+              },
+              "signed": {
+                "rescues": 25.0,
+                "harms": 2.0,
+                "net": 23.0,
+                "relative": -2.0
+              },
+              "risk": {
+                "rescues": 18.0,
+                "harms": 0.0,
+                "net": 18.0,
+                "relative": -7.0
+              }
+            }
+          }
+        }
+      },
+      "no_k": {
+        "n": 1002,
+        "direct": 152,
+        "ray": 174,
+        "rescues": 25,
+        "harms": 3,
+        "quotas": {
+          "5": {
+            "k": 50,
+            "methods": {
+              "factored": {
+                "rescues": 10.0,
+                "harms": 2.0,
+                "net": 8.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 9.0,
+                "harms": 2.0,
+                "net": 7.0,
+                "relative": -1.0
+              },
+              "direction": {
+                "rescues": 2.0,
+                "harms": 0.0,
+                "net": 2.0,
+                "relative": -6.0
+              },
+              "rescue": {
+                "rescues": 9.0,
+                "harms": 2.0,
+                "net": 7.0,
+                "relative": -1.0
+              },
+              "metadata": {
+                "rescues": 8.0,
+                "harms": 2.0,
+                "net": 6.0,
+                "relative": -2.0
+              },
+              "augmented_ridge": {
+                "rescues": 8.0,
+                "harms": 2.0,
+                "net": 6.0,
+                "relative": -2.0
+              },
+              "augmented_risk": {
+                "rescues": 0.0,
+                "harms": 0.0,
+                "net": 0.0,
+                "relative": -8.0
+              },
+              "signed": {
+                "rescues": 6.0,
+                "harms": 2.0,
+                "net": 4.0,
+                "relative": -4.0
+              },
+              "risk": {
+                "rescues": 2.0,
+                "harms": 0.0,
+                "net": 2.0,
+                "relative": -6.0
+              }
+            }
+          },
+          "10": {
+            "k": 100,
+            "methods": {
+              "factored": {
+                "rescues": 15.0,
+                "harms": 2.0,
+                "net": 13.0,
+                "relative": 0.0,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ],
+                "relative_pp": 0.0,
+                "folds": [
+                  13.0
+                ]
+              },
+              "frequency": {
+                "rescues": 15.0,
+                "harms": 2.0,
+                "net": 13.0,
+                "relative": 0.0,
+                "ci95_pp": [
+                  -0.29940119760479045,
+                  0.29940119760479045
+                ],
+                "relative_pp": 0.0,
+                "folds": [
+                  13.0
+                ]
+              },
+              "direction": {
+                "rescues": 4.0,
+                "harms": 0.0,
+                "net": 4.0,
+                "relative": -9.0,
+                "ci95_pp": [
+                  -1.6966067864271457,
+                  -0.09980039920159679
+                ],
+                "relative_pp": -0.8982035928143712,
+                "folds": [
+                  4.0
+                ]
+              },
+              "rescue": {
+                "rescues": 16.0,
+                "harms": 2.0,
+                "net": 14.0,
+                "relative": 1.0,
+                "ci95_pp": [
+                  0.0,
+                  0.29940119760479045
+                ],
+                "relative_pp": 0.09980039920159679,
+                "folds": [
+                  14.0
+                ]
+              },
+              "metadata": {
+                "rescues": 12.0,
+                "harms": 2.0,
+                "net": 10.0,
+                "relative": -3.0,
+                "ci95_pp": [
+                  -0.6986027944111777,
+                  0.0
+                ],
+                "relative_pp": -0.29940119760479045,
+                "folds": [
+                  10.0
+                ]
+              },
+              "augmented_ridge": {
+                "rescues": 14.0,
+                "harms": 2.0,
+                "net": 12.0,
+                "relative": -1.0,
+                "ci95_pp": [
+                  -0.499001996007984,
+                  0.29940119760479045
+                ],
+                "relative_pp": -0.09980039920159679,
+                "folds": [
+                  12.0
+                ]
+              },
+              "augmented_risk": {
+                "rescues": 0.0,
+                "harms": 0.0,
+                "net": 0.0,
+                "relative": -13.0,
+                "ci95_pp": [
+                  -2.095808383233533,
+                  -0.499001996007984
+                ],
+                "relative_pp": -1.2974051896207583,
+                "folds": [
+                  0.0
+                ]
+              },
+              "signed": {
+                "rescues": 13.0,
+                "harms": 2.0,
+                "net": 11.0,
+                "relative": -2.0,
+                "ci95_pp": [
+                  -0.499001996007984,
+                  0.0
+                ],
+                "relative_pp": -0.19960079840319359,
+                "folds": [
+                  11.0
+                ]
+              },
+              "risk": {
+                "rescues": 3.0,
+                "harms": 0.0,
+                "net": 3.0,
+                "relative": -10.0,
+                "ci95_pp": [
+                  -1.7964071856287425,
+                  -0.29940119760479045
+                ],
+                "relative_pp": -0.998003992015968,
+                "folds": [
+                  3.0
+                ]
+              }
+            }
+          },
+          "20": {
+            "k": 200,
+            "methods": {
+              "factored": {
+                "rescues": 22.0,
+                "harms": 2.0,
+                "net": 20.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 21.0,
+                "harms": 2.0,
+                "net": 19.0,
+                "relative": -1.0
+              },
+              "direction": {
+                "rescues": 6.0,
+                "harms": 0.0,
+                "net": 6.0,
+                "relative": -14.0
+              },
+              "rescue": {
+                "rescues": 22.0,
+                "harms": 2.0,
+                "net": 20.0,
+                "relative": 0.0
+              },
+              "metadata": {
+                "rescues": 18.0,
+                "harms": 2.0,
+                "net": 16.0,
+                "relative": -4.0
+              },
+              "augmented_ridge": {
+                "rescues": 21.0,
+                "harms": 2.0,
+                "net": 19.0,
+                "relative": -1.0
+              },
+              "augmented_risk": {
+                "rescues": 0.0,
+                "harms": 0.0,
+                "net": 0.0,
+                "relative": -20.0
+              },
+              "signed": {
+                "rescues": 18.0,
+                "harms": 2.0,
+                "net": 16.0,
+                "relative": -4.0
+              },
+              "risk": {
+                "rescues": 8.0,
+                "harms": 1.0,
+                "net": 7.0,
+                "relative": -13.0
+              }
+            }
+          },
+          "50": {
+            "k": 501,
+            "methods": {
+              "factored": {
+                "rescues": 23.0,
+                "harms": 2.0,
+                "net": 21.0,
+                "relative": 0.0
+              },
+              "frequency": {
+                "rescues": 24.0,
+                "harms": 2.0,
+                "net": 22.0,
+                "relative": 1.0
+              },
+              "direction": {
+                "rescues": 16.0,
+                "harms": 2.0,
+                "net": 14.0,
+                "relative": -7.0
+              },
+              "rescue": {
+                "rescues": 24.0,
+                "harms": 2.0,
+                "net": 22.0,
+                "relative": 1.0
+              },
+              "metadata": {
+                "rescues": 23.0,
+                "harms": 2.0,
+                "net": 21.0,
+                "relative": 0.0
+              },
+              "augmented_ridge": {
+                "rescues": 23.0,
+                "harms": 2.0,
+                "net": 21.0,
+                "relative": 0.0
+              },
+              "augmented_risk": {
+                "rescues": 4.0,
+                "harms": 0.0,
+                "net": 4.0,
+                "relative": -17.0
+              },
+              "signed": {
+                "rescues": 23.0,
+                "harms": 2.0,
+                "net": 21.0,
+                "relative": 0.0
+              },
+              "risk": {
+                "rescues": 16.0,
+                "harms": 2.0,
+                "net": 14.0,
+                "relative": -7.0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "window_pool": {
+    "room": {
+      "5": {
+        "signed": {
+          "separate_quota": {
+            "calls": 39,
+            "rescues": 0.0,
+            "harms": 4.0,
+            "gain": -4.0,
+            "allocation": [
+              13.0,
+              13.0,
+              13.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 26,
+            "rescues": 0.0,
+            "harms": 0.0,
+            "gain": 0.0,
+            "allocation": [
+              0.0,
+              13.0,
+              13.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 39,
+            "rescues": 1.0,
+            "harms": 1.0,
+            "gain": 0.0,
+            "allocation": [
+              0.0,
+              39.0,
+              0.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 39,
+            "rescues": 1.0,
+            "harms": 1.0,
+            "gain": 0.0,
+            "allocation": [
+              0.0,
+              39.0,
+              0.0
+            ]
+          }
+        },
+        "factored": {
+          "separate_quota": {
+            "calls": 39,
+            "rescues": 0.0,
+            "harms": 2.0,
+            "gain": -2.0,
+            "allocation": [
+              13.0,
+              13.0,
+              13.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 26,
+            "rescues": 0.0,
+            "harms": 1.0,
+            "gain": -1.0,
+            "allocation": [
+              0.0,
+              13.0,
+              13.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 39,
+            "rescues": 0.0,
+            "harms": 0.0,
+            "gain": 0.0,
+            "allocation": [
+              0.0,
+              0.0,
+              39.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 39,
+            "rescues": 0.0,
+            "harms": 0.0,
+            "gain": 0.0,
+            "allocation": [
+              0.0,
+              0.0,
+              39.0
+            ]
+          }
+        },
+        "frequency": {
+          "separate_quota": {
+            "calls": 39,
+            "rescues": 0.0,
+            "harms": 13.0,
+            "gain": -13.0,
+            "allocation": [
+              13.0,
+              13.0,
+              13.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 39,
+            "rescues": 0.0,
+            "harms": 13.0,
+            "gain": -13.0,
+            "allocation": [
+              13.0,
+              13.0,
+              13.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 39,
+            "rescues": 0.0,
+            "harms": 25.0,
+            "gain": -25.0,
+            "allocation": [
+              35.0,
+              0.0,
+              4.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 39,
+            "rescues": 0.0,
+            "harms": 25.0,
+            "gain": -25.0,
+            "allocation": [
+              35.0,
+              0.0,
+              4.0
+            ]
+          }
+        },
+        "direction": {
+          "separate_quota": {
+            "calls": 39,
+            "rescues": 0.0,
+            "harms": 7.0,
+            "gain": -7.0,
+            "allocation": [
+              13.0,
+              13.0,
+              13.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 26,
+            "rescues": 0.0,
+            "harms": 0.0,
+            "gain": 0.0,
+            "allocation": [
+              0.0,
+              13.0,
+              13.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 39,
+            "rescues": 0.0,
+            "harms": 0.0,
+            "gain": 0.0,
+            "allocation": [
+              0.0,
+              7.0,
+              32.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 39,
+            "rescues": 0.0,
+            "harms": 0.0,
+            "gain": 0.0,
+            "allocation": [
+              0.0,
+              7.0,
+              32.0
+            ]
+          }
+        },
+        "oracle": {
+          "separate_quota": {
+            "calls": 39,
+            "rescues": 11.0,
+            "harms": 0.0,
+            "gain": 11.0,
+            "allocation": [
+              12.99999999999998,
+              12.999999999999982,
+              13.00000000000008
+            ]
+          },
+          "separate_cap": {
+            "calls": 11,
+            "rescues": 11.0,
+            "harms": 0.0,
+            "gain": 11.0,
+            "allocation": [
+              1.0,
+              7.0,
+              3.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 39,
+            "rescues": 11.0,
+            "harms": 0.0,
+            "gain": 11.0,
+            "allocation": [
+              5.5016077170418,
+              18.569131832797503,
+              14.92926045016077
+            ]
+          },
+          "pooled_cap": {
+            "calls": 11,
+            "rescues": 11.0,
+            "harms": 0.0,
+            "gain": 11.0,
+            "allocation": [
+              1.0,
+              7.0,
+              3.0
+            ]
+          }
+        }
+      },
+      "10": {
+        "signed": {
+          "separate_quota": {
+            "calls": 81,
+            "rescues": 0.0,
+            "harms": 8.0,
+            "gain": -8.0,
+            "allocation": [
+              27.0,
+              27.0,
+              27.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 54,
+            "rescues": 0.0,
+            "harms": 1.0,
+            "gain": -1.0,
+            "allocation": [
+              0.0,
+              27.0,
+              27.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 81,
+            "rescues": 2.0,
+            "harms": 2.0,
+            "gain": 0.0,
+            "allocation": [
+              0.0,
+              81.0,
+              0.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 81,
+            "rescues": 2.0,
+            "harms": 2.0,
+            "gain": 0.0,
+            "allocation": [
+              0.0,
+              81.0,
+              0.0
+            ]
+          }
+        },
+        "factored": {
+          "separate_quota": {
+            "calls": 81,
+            "rescues": 0.0,
+            "harms": 8.0,
+            "gain": -8.0,
+            "allocation": [
+              27.0,
+              27.0,
+              27.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 54,
+            "rescues": 0.0,
+            "harms": 1.0,
+            "gain": -1.0,
+            "allocation": [
+              0.0,
+              27.0,
+              27.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 81,
+            "rescues": 0.0,
+            "harms": 0.0,
+            "gain": 0.0,
+            "allocation": [
+              0.0,
+              3.0,
+              78.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 81,
+            "rescues": 0.0,
+            "harms": 0.0,
+            "gain": 0.0,
+            "allocation": [
+              0.0,
+              3.0,
+              78.0
+            ]
+          }
+        },
+        "frequency": {
+          "separate_quota": {
+            "calls": 81,
+            "rescues": 0.0,
+            "harms": 21.0,
+            "gain": -21.0,
+            "allocation": [
+              27.0,
+              27.0,
+              27.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 81,
+            "rescues": 0.0,
+            "harms": 21.0,
+            "gain": -21.0,
+            "allocation": [
+              27.0,
+              27.0,
+              27.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 81,
+            "rescues": 0.0,
+            "harms": 55.0,
+            "gain": -55.0,
+            "allocation": [
+              76.0,
+              0.0,
+              5.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 81,
+            "rescues": 0.0,
+            "harms": 55.0,
+            "gain": -55.0,
+            "allocation": [
+              76.0,
+              0.0,
+              5.0
+            ]
+          }
+        },
+        "direction": {
+          "separate_quota": {
+            "calls": 81,
+            "rescues": 1.0,
+            "harms": 18.0,
+            "gain": -17.0,
+            "allocation": [
+              27.0,
+              27.0,
+              27.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 54,
+            "rescues": 1.0,
+            "harms": 1.0,
+            "gain": 0.0,
+            "allocation": [
+              0.0,
+              27.0,
+              27.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 81,
+            "rescues": 0.0,
+            "harms": 1.0,
+            "gain": -1.0,
+            "allocation": [
+              0.0,
+              18.0,
+              63.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 81,
+            "rescues": 0.0,
+            "harms": 1.0,
+            "gain": -1.0,
+            "allocation": [
+              0.0,
+              18.0,
+              63.0
+            ]
+          }
+        },
+        "oracle": {
+          "separate_quota": {
+            "calls": 81,
+            "rescues": 11.0,
+            "harms": 0.0,
+            "gain": 11.0,
+            "allocation": [
+              27.00000000000005,
+              26.999999999999947,
+              27.000000000000192
+            ]
+          },
+          "separate_cap": {
+            "calls": 11,
+            "rescues": 11.0,
+            "harms": 0.0,
+            "gain": 11.0,
+            "allocation": [
+              1.0,
+              7.0,
+              3.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 81,
+            "rescues": 11.0,
+            "harms": 0.0,
+            "gain": 11.0,
+            "allocation": [
+              12.254019292604527,
+              35.922829581993575,
+              32.82315112540188
+            ]
+          },
+          "pooled_cap": {
+            "calls": 11,
+            "rescues": 11.0,
+            "harms": 0.0,
+            "gain": 11.0,
+            "allocation": [
+              1.0,
+              7.0,
+              3.0
+            ]
+          }
+        }
+      },
+      "20": {
+        "signed": {
+          "separate_quota": {
+            "calls": 162,
+            "rescues": 2.0,
+            "harms": 22.0,
+            "gain": -20.0,
+            "allocation": [
+              54.0,
+              54.0,
+              54.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 108,
+            "rescues": 2.0,
+            "harms": 1.0,
+            "gain": 1.0,
+            "allocation": [
+              0.0,
+              54.0,
+              54.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 162,
+            "rescues": 4.0,
+            "harms": 4.0,
+            "gain": 0.0,
+            "allocation": [
+              0.0,
+              162.0,
+              0.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 162,
+            "rescues": 4.0,
+            "harms": 4.0,
+            "gain": 0.0,
+            "allocation": [
+              0.0,
+              162.0,
+              0.0
+            ]
+          }
+        },
+        "factored": {
+          "separate_quota": {
+            "calls": 162,
+            "rescues": 1.0,
+            "harms": 27.0,
+            "gain": -26.0,
+            "allocation": [
+              54.0,
+              54.0,
+              54.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 108,
+            "rescues": 1.0,
+            "harms": 2.0,
+            "gain": -1.0,
+            "allocation": [
+              0.0,
+              54.0,
+              54.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 162,
+            "rescues": 2.0,
+            "harms": 2.0,
+            "gain": 0.0,
+            "allocation": [
+              0.0,
+              45.0,
+              117.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 162,
+            "rescues": 2.0,
+            "harms": 2.0,
+            "gain": 0.0,
+            "allocation": [
+              0.0,
+              45.0,
+              117.0
+            ]
+          }
+        },
+        "frequency": {
+          "separate_quota": {
+            "calls": 162,
+            "rescues": 0.0,
+            "harms": 42.0,
+            "gain": -42.0,
+            "allocation": [
+              54.0,
+              54.0,
+              54.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 162,
+            "rescues": 0.0,
+            "harms": 42.0,
+            "gain": -42.0,
+            "allocation": [
+              54.0,
+              54.0,
+              54.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 162,
+            "rescues": 1.0,
+            "harms": 109.0,
+            "gain": -108.0,
+            "allocation": [
+              156.0,
+              0.0,
+              6.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 162,
+            "rescues": 1.0,
+            "harms": 109.0,
+            "gain": -108.0,
+            "allocation": [
+              156.0,
+              0.0,
+              6.0
+            ]
+          }
+        },
+        "direction": {
+          "separate_quota": {
+            "calls": 162,
+            "rescues": 2.0,
+            "harms": 41.0,
+            "gain": -39.0,
+            "allocation": [
+              54.0,
+              54.0,
+              54.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 108,
+            "rescues": 2.0,
+            "harms": 2.0,
+            "gain": 0.0,
+            "allocation": [
+              0.0,
+              54.0,
+              54.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 162,
+            "rescues": 2.0,
+            "harms": 2.0,
+            "gain": 0.0,
+            "allocation": [
+              0.0,
+              65.0,
+              97.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 162,
+            "rescues": 2.0,
+            "harms": 2.0,
+            "gain": 0.0,
+            "allocation": [
+              0.0,
+              65.0,
+              97.0
+            ]
+          }
+        },
+        "oracle": {
+          "separate_quota": {
+            "calls": 162,
+            "rescues": 11.0,
+            "harms": 0.0,
+            "gain": 11.0,
+            "allocation": [
+              54.00000000000007,
+              54.00000000000027,
+              53.9999999999998
+            ]
+          },
+          "separate_cap": {
+            "calls": 11,
+            "rescues": 11.0,
+            "harms": 0.0,
+            "gain": 11.0,
+            "allocation": [
+              1.0,
+              7.0,
+              3.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 162,
+            "rescues": 11.0,
+            "harms": 0.0,
+            "gain": 11.0,
+            "allocation": [
+              25.2765273311897,
+              69.39067524115755,
+              67.33279742765266
+            ]
+          },
+          "pooled_cap": {
+            "calls": 11,
+            "rescues": 11.0,
+            "harms": 0.0,
+            "gain": 11.0,
+            "allocation": [
+              1.0,
+              7.0,
+              3.0
+            ]
+          }
+        }
+      },
+      "50": {
+        "signed": {
+          "separate_quota": {
+            "calls": 405,
+            "rescues": 5.0,
+            "harms": 84.0,
+            "gain": -79.0,
+            "allocation": [
+              135.0,
+              135.0,
+              135.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 270,
+            "rescues": 4.0,
+            "harms": 5.0,
+            "gain": -1.0,
+            "allocation": [
+              0.0,
+              135.0,
+              135.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 405,
+            "rescues": 8.0,
+            "harms": 7.0,
+            "gain": 1.0,
+            "allocation": [
+              0.0,
+              262.0,
+              143.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 405,
+            "rescues": 8.0,
+            "harms": 7.0,
+            "gain": 1.0,
+            "allocation": [
+              0.0,
+              262.0,
+              143.0
+            ]
+          }
+        },
+        "factored": {
+          "separate_quota": {
+            "calls": 405,
+            "rescues": 8.0,
+            "harms": 80.0,
+            "gain": -72.0,
+            "allocation": [
+              135.0,
+              135.0,
+              135.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 270,
+            "rescues": 7.0,
+            "harms": 4.0,
+            "gain": 3.0,
+            "allocation": [
+              0.0,
+              135.0,
+              135.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 405,
+            "rescues": 8.0,
+            "harms": 7.0,
+            "gain": 1.0,
+            "allocation": [
+              0.0,
+              198.0,
+              207.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 405,
+            "rescues": 8.0,
+            "harms": 7.0,
+            "gain": 1.0,
+            "allocation": [
+              0.0,
+              198.0,
+              207.0
+            ]
+          }
+        },
+        "frequency": {
+          "separate_quota": {
+            "calls": 405,
+            "rescues": 7.0,
+            "harms": 99.0,
+            "gain": -92.0,
+            "allocation": [
+              135.0,
+              135.0,
+              135.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 405,
+            "rescues": 7.0,
+            "harms": 99.0,
+            "gain": -92.0,
+            "allocation": [
+              135.0,
+              135.0,
+              135.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 405,
+            "rescues": 2.0,
+            "harms": 171.0,
+            "gain": -169.0,
+            "allocation": [
+              266.0,
+              11.0,
+              128.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 405,
+            "rescues": 2.0,
+            "harms": 171.0,
+            "gain": -169.0,
+            "allocation": [
+              266.0,
+              11.0,
+              128.0
+            ]
+          }
+        },
+        "direction": {
+          "separate_quota": {
+            "calls": 405,
+            "rescues": 7.0,
+            "harms": 88.0,
+            "gain": -81.0,
+            "allocation": [
+              135.0,
+              135.0,
+              135.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 270,
+            "rescues": 7.0,
+            "harms": 3.0,
+            "gain": 4.0,
+            "allocation": [
+              0.0,
+              135.0,
+              135.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 405,
+            "rescues": 8.0,
+            "harms": 7.0,
+            "gain": 1.0,
+            "allocation": [
+              0.0,
+              209.0,
+              196.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 405,
+            "rescues": 8.0,
+            "harms": 7.0,
+            "gain": 1.0,
+            "allocation": [
+              0.0,
+              209.0,
+              196.0
+            ]
+          }
+        },
+        "oracle": {
+          "separate_quota": {
+            "calls": 405,
+            "rescues": 11.0,
+            "harms": 34.0,
+            "gain": -23.0,
+            "allocation": [
+              134.9999999999997,
+              134.9999999999996,
+              134.9999999999992
+            ]
+          },
+          "separate_cap": {
+            "calls": 11,
+            "rescues": 11.0,
+            "harms": 0.0,
+            "gain": 11.0,
+            "allocation": [
+              1.0,
+              7.0,
+              3.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 405,
+            "rescues": 11.0,
+            "harms": 0.0,
+            "gain": 11.0,
+            "allocation": [
+              64.34405144694543,
+              169.79421221864905,
+              170.86173633440467
+            ]
+          },
+          "pooled_cap": {
+            "calls": 11,
+            "rescues": 11.0,
+            "harms": 0.0,
+            "gain": 11.0,
+            "allocation": [
+              1.0,
+              7.0,
+              3.0
+            ]
+          }
+        }
+      }
+    },
+    "bowl": {
+      "5": {
+        "signed": {
+          "separate_quota": {
+            "calls": 69,
+            "rescues": 1.0,
+            "harms": 5.0,
+            "gain": -4.0,
+            "allocation": [
+              23.0,
+              23.0,
+              23.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 69,
+            "rescues": 1.0,
+            "harms": 5.0,
+            "gain": -4.0,
+            "allocation": [
+              23.0,
+              23.0,
+              23.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 69,
+            "rescues": 4.0,
+            "harms": 6.0,
+            "gain": -2.0,
+            "allocation": [
+              5.0,
+              15.0,
+              49.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 69,
+            "rescues": 4.0,
+            "harms": 6.0,
+            "gain": -2.0,
+            "allocation": [
+              5.0,
+              15.0,
+              49.0
+            ]
+          }
+        },
+        "factored": {
+          "separate_quota": {
+            "calls": 69,
+            "rescues": 3.0,
+            "harms": 2.0,
+            "gain": 1.0,
+            "allocation": [
+              23.0,
+              23.0,
+              23.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 39,
+            "rescues": 3.0,
+            "harms": 2.0,
+            "gain": 1.0,
+            "allocation": [
+              0.0,
+              16.0,
+              23.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 69,
+            "rescues": 3.0,
+            "harms": 10.0,
+            "gain": -7.0,
+            "allocation": [
+              0.0,
+              5.0,
+              64.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 69,
+            "rescues": 3.0,
+            "harms": 10.0,
+            "gain": -7.0,
+            "allocation": [
+              0.0,
+              5.0,
+              64.0
+            ]
+          }
+        },
+        "frequency": {
+          "separate_quota": {
+            "calls": 69,
+            "rescues": 5.0,
+            "harms": 10.0,
+            "gain": -5.0,
+            "allocation": [
+              23.0,
+              23.0,
+              23.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 69,
+            "rescues": 5.0,
+            "harms": 10.0,
+            "gain": -5.0,
+            "allocation": [
+              23.0,
+              23.0,
+              23.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 69,
+            "rescues": 6.0,
+            "harms": 10.0,
+            "gain": -4.0,
+            "allocation": [
+              24.0,
+              11.0,
+              34.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 69,
+            "rescues": 6.0,
+            "harms": 10.0,
+            "gain": -4.0,
+            "allocation": [
+              24.0,
+              11.0,
+              34.0
+            ]
+          }
+        },
+        "direction": {
+          "separate_quota": {
+            "calls": 69,
+            "rescues": 3.0,
+            "harms": 5.0,
+            "gain": -2.0,
+            "allocation": [
+              23.0,
+              23.0,
+              23.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 39,
+            "rescues": 1.0,
+            "harms": 3.0,
+            "gain": -2.0,
+            "allocation": [
+              0.0,
+              16.0,
+              23.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 69,
+            "rescues": 4.0,
+            "harms": 7.0,
+            "gain": -3.0,
+            "allocation": [
+              0.0,
+              6.0,
+              63.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 69,
+            "rescues": 4.0,
+            "harms": 7.0,
+            "gain": -3.0,
+            "allocation": [
+              0.0,
+              6.0,
+              63.0
+            ]
+          }
+        },
+        "oracle": {
+          "separate_quota": {
+            "calls": 69,
+            "rescues": 40.0,
+            "harms": 0.0,
+            "gain": 40.0,
+            "allocation": [
+              22.99999999999995,
+              23.00000000000005,
+              22.99999999999995
+            ]
+          },
+          "separate_cap": {
+            "calls": 40,
+            "rescues": 40.0,
+            "harms": 0.0,
+            "gain": 40.0,
+            "allocation": [
+              7.0,
+              13.000000000000002,
+              20.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 69,
+            "rescues": 47.0,
+            "harms": 0.0,
+            "gain": 47.0,
+            "allocation": [
+              12.681952662721837,
+              23.430473372781016,
+              32.88757396449699
+            ]
+          },
+          "pooled_cap": {
+            "calls": 47,
+            "rescues": 47.0,
+            "harms": 0.0,
+            "gain": 47.0,
+            "allocation": [
+              5.75,
+              15.75,
+              25.5
+            ]
+          }
+        }
+      },
+      "10": {
+        "signed": {
+          "separate_quota": {
+            "calls": 141,
+            "rescues": 4.0,
+            "harms": 9.0,
+            "gain": -5.0,
+            "allocation": [
+              47.0,
+              47.0,
+              47.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 131,
+            "rescues": 4.0,
+            "harms": 9.0,
+            "gain": -5.0,
+            "allocation": [
+              37.0,
+              47.0,
+              47.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 141,
+            "rescues": 5.0,
+            "harms": 12.0,
+            "gain": -7.0,
+            "allocation": [
+              10.0,
+              30.0,
+              101.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 141,
+            "rescues": 5.0,
+            "harms": 12.0,
+            "gain": -7.0,
+            "allocation": [
+              10.0,
+              30.0,
+              101.0
+            ]
+          }
+        },
+        "factored": {
+          "separate_quota": {
+            "calls": 141,
+            "rescues": 3.0,
+            "harms": 10.0,
+            "gain": -7.0,
+            "allocation": [
+              47.0,
+              47.0,
+              47.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 75,
+            "rescues": 3.0,
+            "harms": 8.0,
+            "gain": -5.0,
+            "allocation": [
+              0.0,
+              28.0,
+              47.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 141,
+            "rescues": 7.0,
+            "harms": 15.0,
+            "gain": -8.0,
+            "allocation": [
+              0.0,
+              13.0,
+              128.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 136,
+            "rescues": 7.0,
+            "harms": 14.0,
+            "gain": -7.0,
+            "allocation": [
+              0.0,
+              13.0,
+              123.0
+            ]
+          }
+        },
+        "frequency": {
+          "separate_quota": {
+            "calls": 141,
+            "rescues": 12.0,
+            "harms": 14.0,
+            "gain": -2.0,
+            "allocation": [
+              47.0,
+              47.0,
+              47.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 141,
+            "rescues": 12.0,
+            "harms": 14.0,
+            "gain": -2.0,
+            "allocation": [
+              47.0,
+              47.0,
+              47.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 141,
+            "rescues": 12.0,
+            "harms": 16.0,
+            "gain": -4.0,
+            "allocation": [
+              56.0,
+              31.0,
+              54.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 141,
+            "rescues": 12.0,
+            "harms": 16.0,
+            "gain": -4.0,
+            "allocation": [
+              56.0,
+              31.0,
+              54.0
+            ]
+          }
+        },
+        "direction": {
+          "separate_quota": {
+            "calls": 141,
+            "rescues": 10.0,
+            "harms": 12.0,
+            "gain": -2.0,
+            "allocation": [
+              47.0,
+              47.0,
+              47.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 75,
+            "rescues": 4.0,
+            "harms": 6.0,
+            "gain": -2.0,
+            "allocation": [
+              0.0,
+              28.0,
+              47.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 141,
+            "rescues": 7.0,
+            "harms": 15.0,
+            "gain": -8.0,
+            "allocation": [
+              0.0,
+              10.0,
+              131.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 136,
+            "rescues": 7.0,
+            "harms": 14.0,
+            "gain": -7.0,
+            "allocation": [
+              0.0,
+              10.0,
+              126.0
+            ]
+          }
+        },
+        "oracle": {
+          "separate_quota": {
+            "calls": 141,
+            "rescues": 61.0,
+            "harms": 0.0,
+            "gain": 61.0,
+            "allocation": [
+              47.00000000000003,
+              47.00000000000024,
+              47.00000000000013
+            ]
+          },
+          "separate_cap": {
+            "calls": 61,
+            "rescues": 61.0,
+            "harms": 0.0,
+            "gain": 61.0,
+            "allocation": [
+              7.0,
+              22.0,
+              31.999999999999996
+            ]
+          },
+          "pooled_quota": {
+            "calls": 141,
+            "rescues": 62.0,
+            "harms": 0.0,
+            "gain": 62.0,
+            "allocation": [
+              32.56016421563908,
+              49.43093113351179,
+              59.00890465084889
+            ]
+          },
+          "pooled_cap": {
+            "calls": 62,
+            "rescues": 62.0,
+            "harms": 0.0,
+            "gain": 62.0,
+            "allocation": [
+              7.0,
+              22.0,
+              33.0
+            ]
+          }
+        }
+      },
+      "20": {
+        "signed": {
+          "separate_quota": {
+            "calls": 285,
+            "rescues": 7.0,
+            "harms": 16.0,
+            "gain": -9.0,
+            "allocation": [
+              95.0,
+              95.0,
+              95.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 251,
+            "rescues": 7.0,
+            "harms": 15.0,
+            "gain": -8.0,
+            "allocation": [
+              61.0,
+              95.0,
+              95.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 285,
+            "rescues": 10.0,
+            "harms": 18.0,
+            "gain": -8.0,
+            "allocation": [
+              28.0,
+              66.0,
+              191.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 285,
+            "rescues": 10.0,
+            "harms": 18.0,
+            "gain": -8.0,
+            "allocation": [
+              28.0,
+              66.0,
+              191.0
+            ]
+          }
+        },
+        "factored": {
+          "separate_quota": {
+            "calls": 285,
+            "rescues": 5.0,
+            "harms": 18.0,
+            "gain": -13.0,
+            "allocation": [
+              95.0,
+              95.0,
+              95.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 128,
+            "rescues": 5.0,
+            "harms": 13.0,
+            "gain": -8.0,
+            "allocation": [
+              0.0,
+              33.0,
+              95.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 285,
+            "rescues": 10.0,
+            "harms": 19.0,
+            "gain": -9.0,
+            "allocation": [
+              0.0,
+              48.0,
+              237.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 208,
+            "rescues": 7.0,
+            "harms": 15.0,
+            "gain": -8.0,
+            "allocation": [
+              0.0,
+              20.0,
+              188.0
+            ]
+          }
+        },
+        "frequency": {
+          "separate_quota": {
+            "calls": 285,
+            "rescues": 20.0,
+            "harms": 28.0,
+            "gain": -8.0,
+            "allocation": [
+              95.0,
+              95.0,
+              95.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 285,
+            "rescues": 20.0,
+            "harms": 28.0,
+            "gain": -8.0,
+            "allocation": [
+              95.0,
+              95.0,
+              95.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 285,
+            "rescues": 19.0,
+            "harms": 30.0,
+            "gain": -11.0,
+            "allocation": [
+              142.0,
+              61.0,
+              82.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 285,
+            "rescues": 19.0,
+            "harms": 30.0,
+            "gain": -11.0,
+            "allocation": [
+              142.0,
+              61.0,
+              82.0
+            ]
+          }
+        },
+        "direction": {
+          "separate_quota": {
+            "calls": 285,
+            "rescues": 14.0,
+            "harms": 21.0,
+            "gain": -7.0,
+            "allocation": [
+              95.0,
+              95.0,
+              95.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 128,
+            "rescues": 5.0,
+            "harms": 12.0,
+            "gain": -7.0,
+            "allocation": [
+              0.0,
+              33.0,
+              95.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 285,
+            "rescues": 18.0,
+            "harms": 21.0,
+            "gain": -3.0,
+            "allocation": [
+              0.0,
+              25.0,
+              260.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 208,
+            "rescues": 7.0,
+            "harms": 15.0,
+            "gain": -8.0,
+            "allocation": [
+              0.0,
+              20.0,
+              188.0
+            ]
+          }
+        },
+        "oracle": {
+          "separate_quota": {
+            "calls": 285,
+            "rescues": 62.0,
+            "harms": 0.0,
+            "gain": 62.0,
+            "allocation": [
+              95.00000000000006,
+              94.99999999999969,
+              94.99999999999989
+            ]
+          },
+          "separate_cap": {
+            "calls": 62,
+            "rescues": 62.0,
+            "harms": 0.0,
+            "gain": 62.0,
+            "allocation": [
+              7.0,
+              22.0,
+              33.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 285,
+            "rescues": 62.0,
+            "harms": 0.0,
+            "gain": 62.0,
+            "allocation": [
+              80.2237534452519,
+              99.19243297419175,
+              105.58381358055614
+            ]
+          },
+          "pooled_cap": {
+            "calls": 62,
+            "rescues": 62.0,
+            "harms": 0.0,
+            "gain": 62.0,
+            "allocation": [
+              7.0,
+              22.0,
+              33.0
+            ]
+          }
+        }
+      },
+      "50": {
+        "signed": {
+          "separate_quota": {
+            "calls": 717,
+            "rescues": 17.0,
+            "harms": 34.0,
+            "gain": -17.0,
+            "allocation": [
+              239.0,
+              239.0,
+              239.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 477,
+            "rescues": 14.0,
+            "harms": 22.0,
+            "gain": -8.0,
+            "allocation": [
+              67.0,
+              171.0,
+              239.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 717,
+            "rescues": 29.0,
+            "harms": 32.0,
+            "gain": -3.0,
+            "allocation": [
+              93.0,
+              255.0,
+              369.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 533,
+            "rescues": 21.0,
+            "harms": 28.0,
+            "gain": -7.0,
+            "allocation": [
+              67.0,
+              171.0,
+              295.0
+            ]
+          }
+        },
+        "factored": {
+          "separate_quota": {
+            "calls": 717,
+            "rescues": 13.0,
+            "harms": 37.0,
+            "gain": -24.0,
+            "allocation": [
+              239.0,
+              239.0,
+              239.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 213,
+            "rescues": 7.0,
+            "harms": 15.0,
+            "gain": -8.0,
+            "allocation": [
+              0.0,
+              33.0,
+              180.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 717,
+            "rescues": 24.0,
+            "harms": 31.0,
+            "gain": -7.0,
+            "allocation": [
+              0.0,
+              308.0,
+              409.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 263,
+            "rescues": 10.0,
+            "harms": 15.0,
+            "gain": -5.0,
+            "allocation": [
+              0.0,
+              33.0,
+              230.0
+            ]
+          }
+        },
+        "frequency": {
+          "separate_quota": {
+            "calls": 717,
+            "rescues": 48.0,
+            "harms": 61.0,
+            "gain": -13.0,
+            "allocation": [
+              239.0,
+              239.0,
+              239.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 717,
+            "rescues": 48.0,
+            "harms": 61.0,
+            "gain": -13.0,
+            "allocation": [
+              239.0,
+              239.0,
+              239.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 717,
+            "rescues": 41.0,
+            "harms": 67.0,
+            "gain": -26.0,
+            "allocation": [
+              367.0,
+              107.0,
+              243.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 717,
+            "rescues": 41.0,
+            "harms": 67.0,
+            "gain": -26.0,
+            "allocation": [
+              367.0,
+              107.0,
+              243.0
+            ]
+          }
+        },
+        "direction": {
+          "separate_quota": {
+            "calls": 717,
+            "rescues": 32.0,
+            "harms": 51.0,
+            "gain": -19.0,
+            "allocation": [
+              239.0,
+              239.0,
+              239.0
+            ]
+          },
+          "separate_cap": {
+            "calls": 213,
+            "rescues": 7.0,
+            "harms": 15.0,
+            "gain": -8.0,
+            "allocation": [
+              0.0,
+              33.0,
+              180.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 717,
+            "rescues": 47.0,
+            "harms": 30.0,
+            "gain": 17.0,
+            "allocation": [
+              0.0,
+              241.0,
+              476.0
+            ]
+          },
+          "pooled_cap": {
+            "calls": 263,
+            "rescues": 10.0,
+            "harms": 15.0,
+            "gain": -5.0,
+            "allocation": [
+              0.0,
+              33.0,
+              230.0
+            ]
+          }
+        },
+        "oracle": {
+          "separate_quota": {
+            "calls": 717,
+            "rescues": 62.0,
+            "harms": 0.0,
+            "gain": 62.0,
+            "allocation": [
+              238.99999999999994,
+              239.00000000000023,
+              238.999999999999
+            ]
+          },
+          "separate_cap": {
+            "calls": 62,
+            "rescues": 62.0,
+            "harms": 0.0,
+            "gain": 62.0,
+            "allocation": [
+              7.0,
+              22.0,
+              33.0
+            ]
+          },
+          "pooled_quota": {
+            "calls": 717,
+            "rescues": 62.0,
+            "harms": 0.0,
+            "gain": 62.0,
+            "allocation": [
+              223.21452113409055,
+              248.47693849623238,
+              245.30854036967833
+            ]
+          },
+          "pooled_cap": {
+            "calls": 62,
+            "rescues": 62.0,
+            "harms": 0.0,
+            "gain": 62.0,
+            "allocation": [
+              7.0,
+              22.0,
+              33.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "window_intervals": {
+    "room": {
+      "5": {
+        "n": 816,
+        "extra": 4.0,
+        "constraint": 0.0,
+        "assignment": 4.0,
+        "pp": 0.49019607843137253,
+        "ci95": [
+          -0.24509803921568624,
+          1.4705882352941175
+        ]
+      },
+      "10": {
+        "n": 816,
+        "extra": 8.0,
+        "constraint": 0.0,
+        "assignment": 8.0,
+        "pp": 0.9803921568627451,
+        "ci95": [
+          0.0,
+          2.6960784313725488
+        ]
+      },
+      "20": {
+        "n": 816,
+        "extra": 20.0,
+        "constraint": 0.0,
+        "assignment": 20.0,
+        "pp": 2.450980392156863,
+        "ci95": [
+          0.980392156862745,
+          4.28921568627451
+        ]
+      },
+      "50": {
+        "n": 816,
+        "extra": 80.0,
+        "constraint": 34.0,
+        "assignment": 46.0,
+        "pp": 9.803921568627452,
+        "ci95": [
+          5.637254901960783,
+          13.970588235294114
+        ]
+      }
+    },
+    "bowl": {
+      "5": {
+        "n": 1440,
+        "extra": 2.0,
+        "constraint": 7.0,
+        "assignment": -5.0,
+        "pp": 0.1388888888888889,
+        "ci95": [
+          -0.06944444444444445,
+          0.27777777777777773
+        ]
+      },
+      "10": {
+        "n": 1440,
+        "extra": -2.0,
+        "constraint": 1.0,
+        "assignment": -3.0,
+        "pp": -0.1388888888888889,
+        "ci95": [
+          -0.34722222222222215,
+          0.06944444444444445
+        ]
+      },
+      "20": {
+        "n": 1440,
+        "extra": 1.0,
+        "constraint": 0.0,
+        "assignment": 1.0,
+        "pp": 0.06944444444444445,
+        "ci95": [
+          -0.3472222222222222,
+          0.41666666666666663
+        ]
+      },
+      "50": {
+        "n": 1440,
+        "extra": 14.0,
+        "constraint": 0.0,
+        "assignment": 14.0,
+        "pp": 0.9722222222222222,
+        "ci95": [
+          0.2777777777777778,
+          1.5277777777777775
+        ]
+      }
+    }
+  },
+  "training_format": {
+    "training": {
+      "epochs": 1,
+      "examples": 200064,
+      "changed": 1486,
+      "steps": 521,
+      "workers": 8,
+      "micro": 4,
+      "accumulation": 12,
+      "full_batch": 384,
+      "token_deltas": {
+        "tokens": 15170,
+        "supervised": -2972
+      },
+      "last": {
+        "control": {
+          "tokens": 127066558,
+          "supervised": 4765198,
+          "grad_norm": 1.841769,
+          "loss": 0.433317,
+          "peak_GiB": 13.77,
+          "gpu_hours": 21.035555555555554
+        },
+        "format": {
+          "tokens": 127081728,
+          "supervised": 4762226,
+          "grad_norm": 2.2621,
+          "loss": 0.428448,
+          "peak_GiB": 13.77,
+          "gpu_hours": 21.182222222222222
+        }
+      }
+    },
+    "multiple_choice": {
+      "archived": {
+        "means": {
+          "strict": 2.83964392924877,
+          "valid": 3.8990050755906367,
+          "wrapped": 63.04494501640296,
+          "choice": 64.29259540055598,
+          "complete_strict": 2.8154015050063457,
+          "complete_valid": 3.881580833166396,
+          "complete_wrapped": 62.506320073506664,
+          "complete_choice": 63.78564016985703,
+          "uniform_choice": 64.05955540262653
+        },
+        "shapes": {
+          "prefix": 5010,
+          "bare": 131,
+          "other": 39
+        },
+        "tasks": {
+          "BLINK-spatial5-val": {
+            "n": 642,
+            "passes": 65,
+            "invalid": 554,
+            "truncated": 0,
+            "pct": 10.12461059190031,
+            "wrapped_right": 426,
+            "wrapped_invalid": 1,
+            "wrapped_pct": 66.35514018691589,
+            "choice_right": 428,
+            "choice_pct": 66.66666666666667,
+            "ties": 22,
+            "uniform_choice": 425.0,
+            "complete_n": 642,
+            "complete_choice": 428,
+            "complete_free": 65,
+            "complete_invalid": 554,
+            "complete_wrapped": 426,
+            "complete_wrapped_invalid": 1
+          },
+          "CV-Bench-local-all": {
+            "n": 2638,
+            "passes": 22,
+            "invalid": 2604,
+            "truncated": 0,
+            "pct": 0.8339651250947687,
+            "wrapped_right": 2177,
+            "wrapped_invalid": 18,
+            "wrapped_pct": 82.52463987869598,
+            "choice_right": 2187,
+            "choice_pct": 82.90371493555725,
+            "ties": 30,
+            "uniform_choice": 2188.0,
+            "complete_n": 2638,
+            "complete_choice": 2187,
+            "complete_free": 22,
+            "complete_invalid": 2604,
+            "complete_wrapped": 2177,
+            "complete_wrapped_invalid": 18
+          },
+          "ERQA-local-all": {
+            "n": 400,
+            "passes": 0,
+            "invalid": 400,
+            "truncated": 0,
+            "pct": 0.0,
+            "wrapped_right": 154,
+            "wrapped_invalid": 14,
+            "wrapped_pct": 38.5,
+            "choice_right": 168,
+            "choice_pct": 42.0,
+            "ties": 22,
+            "uniform_choice": 166.83333333333331,
+            "complete_n": 398,
+            "complete_choice": 166,
+            "complete_free": 0,
+            "complete_invalid": 398,
+            "complete_wrapped": 152,
+            "complete_wrapped_invalid": 14
+          },
+          "MMStar-local-all": {
+            "n": 1500,
+            "passes": 6,
+            "invalid": 1491,
+            "truncated": 0,
+            "pct": 0.4,
+            "wrapped_right": 972,
+            "wrapped_invalid": 7,
+            "wrapped_pct": 64.8,
+            "choice_right": 984,
+            "choice_pct": 65.6,
+            "ties": 39,
+            "uniform_choice": 980.8333333333334,
+            "complete_n": 1320,
+            "complete_choice": 843,
+            "complete_free": 4,
+            "complete_invalid": 1313,
+            "complete_wrapped": 831,
+            "complete_wrapped_invalid": 7
+          }
+        }
+      },
+      "repeat": {
+        "strict": {
+          "gained": 2,
+          "lost": 3
+        },
+        "valid": {
+          "gained": 2,
+          "lost": 3
+        },
+        "wrapped": {
+          "gained": 5,
+          "lost": 6
+        },
+        "choice": {
+          "gained": 9,
+          "lost": 11
+        }
+      },
+      "cells": {
+        "control-current": {
+          "means": {
+            "strict": 2.741775252185291,
+            "valid": 3.8011363985271487,
+            "wrapped": 63.12514498735236,
+            "choice": 64.38629741095279,
+            "complete_strict": 2.7175328279428665,
+            "complete_valid": 3.783712156102922,
+            "complete_wrapped": 62.58910684208054,
+            "complete_choice": 63.87056534151469,
+            "uniform_choice": 64.04656151270237
+          },
+          "shapes": {
+            "prefix": 5012,
+            "bare": 130,
+            "other": 38
+          },
+          "tasks": {
+            "BLINK-spatial5-val": {
+              "n": 642,
+              "passes": 62,
+              "invalid": 557,
+              "truncated": 0,
+              "pct": 9.657320872274143,
+              "wrapped_right": 427,
+              "wrapped_invalid": 1,
+              "wrapped_pct": 66.51090342679127,
+              "choice_right": 431,
+              "choice_pct": 67.13395638629284,
+              "ties": 21,
+              "uniform_choice": 426.5,
+              "complete_n": 642,
+              "complete_choice": 431,
+              "complete_free": 62,
+              "complete_invalid": 557,
+              "complete_wrapped": 427,
+              "complete_wrapped_invalid": 1
+            },
+            "CV-Bench-local-all": {
+              "n": 2638,
+              "passes": 24,
+              "invalid": 2602,
+              "truncated": 0,
+              "pct": 0.9097801364670205,
+              "wrapped_right": 2173,
+              "wrapped_invalid": 17,
+              "wrapped_pct": 82.37300985595148,
+              "choice_right": 2185,
+              "choice_pct": 82.82789992418499,
+              "ties": 37,
+              "uniform_choice": 2187.5,
+              "complete_n": 2638,
+              "complete_choice": 2185,
+              "complete_free": 24,
+              "complete_invalid": 2602,
+              "complete_wrapped": 2173,
+              "complete_wrapped_invalid": 17
+            },
+            "ERQA-local-all": {
+              "n": 400,
+              "passes": 0,
+              "invalid": 400,
+              "truncated": 0,
+              "pct": 0.0,
+              "wrapped_right": 155,
+              "wrapped_invalid": 14,
+              "wrapped_pct": 38.75,
+              "choice_right": 169,
+              "choice_pct": 42.25,
+              "ties": 21,
+              "uniform_choice": 166.83333333333331,
+              "complete_n": 398,
+              "complete_choice": 167,
+              "complete_free": 0,
+              "complete_invalid": 398,
+              "complete_wrapped": 153,
+              "complete_wrapped_invalid": 14
+            },
+            "MMStar-local-all": {
+              "n": 1500,
+              "passes": 6,
+              "invalid": 1491,
+              "truncated": 0,
+              "pct": 0.4,
+              "wrapped_right": 973,
+              "wrapped_invalid": 7,
+              "wrapped_pct": 64.86666666666666,
+              "choice_right": 980,
+              "choice_pct": 65.33333333333333,
+              "ties": 35,
+              "uniform_choice": 976.8333333333334,
+              "complete_n": 1320,
+              "complete_choice": 839,
+              "complete_free": 4,
+              "complete_invalid": 1313,
+              "complete_wrapped": 832,
+              "complete_wrapped_invalid": 7
+            }
+          }
+        },
+        "format-current": {
+          "means": {
+            "strict": 64.13353039922154,
+            "valid": 100.0,
+            "wrapped": 64.13353039922154,
+            "choice": 64.40295418742133,
+            "complete_strict": 63.67134637302997,
+            "complete_valid": 100.0,
+            "complete_wrapped": 63.67134637302997,
+            "complete_choice": 63.95736259308601,
+            "uniform_choice": 64.36482766059123
+          },
+          "shapes": {
+            "bare": 5180
+          },
+          "tasks": {
+            "BLINK-spatial5-val": {
+              "n": 642,
+              "passes": 422,
+              "invalid": 0,
+              "truncated": 0,
+              "pct": 65.73208722741433,
+              "wrapped_right": 422,
+              "wrapped_invalid": 0,
+              "wrapped_pct": 65.73208722741433,
+              "choice_right": 420,
+              "choice_pct": 65.42056074766356,
+              "ties": 12,
+              "uniform_choice": 420.0,
+              "complete_n": 642,
+              "complete_choice": 420,
+              "complete_free": 422,
+              "complete_invalid": 0,
+              "complete_wrapped": 422,
+              "complete_wrapped_invalid": 0
+            },
+            "CV-Bench-local-all": {
+              "n": 2638,
+              "passes": 2234,
+              "invalid": 0,
+              "truncated": 0,
+              "pct": 84.68536770280515,
+              "wrapped_right": 2234,
+              "wrapped_invalid": 0,
+              "wrapped_pct": 84.68536770280515,
+              "choice_right": 2228,
+              "choice_pct": 84.4579226686884,
+              "ties": 32,
+              "uniform_choice": 2228.6666666666665,
+              "complete_n": 2638,
+              "complete_choice": 2228,
+              "complete_free": 2234,
+              "complete_invalid": 0,
+              "complete_wrapped": 2234,
+              "complete_wrapped_invalid": 0
+            },
+            "ERQA-local-all": {
+              "n": 400,
+              "passes": 161,
+              "invalid": 0,
+              "truncated": 0,
+              "pct": 40.25,
+              "wrapped_right": 161,
+              "wrapped_invalid": 0,
+              "wrapped_pct": 40.25,
+              "choice_right": 168,
+              "choice_pct": 42.0,
+              "ties": 9,
+              "uniform_choice": 168.0,
+              "complete_n": 398,
+              "complete_choice": 166,
+              "complete_free": 159,
+              "complete_invalid": 0,
+              "complete_wrapped": 159,
+              "complete_wrapped_invalid": 0
+            },
+            "MMStar-local-all": {
+              "n": 1500,
+              "passes": 988,
+              "invalid": 0,
+              "truncated": 0,
+              "pct": 65.86666666666666,
+              "wrapped_right": 988,
+              "wrapped_invalid": 0,
+              "wrapped_pct": 65.86666666666666,
+              "choice_right": 986,
+              "choice_pct": 65.73333333333333,
+              "ties": 30,
+              "uniform_choice": 983.3333333333334,
+              "complete_n": 1320,
+              "complete_choice": 848,
+              "complete_free": 849,
+              "complete_invalid": 0,
+              "complete_wrapped": 849,
+              "complete_wrapped_invalid": 0
+            }
+          }
+        },
+        "control-original": {
+          "means": {
+            "strict": 0.0,
+            "valid": 0.0,
+            "wrapped": 53.509798352145374,
+            "choice": 64.09378721371567,
+            "complete_strict": 0.0,
+            "complete_valid": 0.0,
+            "complete_wrapped": 52.982832081397696,
+            "complete_choice": 63.57387896032752,
+            "uniform_choice": 63.95479448266686
+          },
+          "shapes": {
+            "prefix": 3880,
+            "prefix_parens": 72,
+            "prefix_long": 1220,
+            "other": 8
+          },
+          "tasks": {
+            "BLINK-spatial5-val": {
+              "n": 642,
+              "passes": 0,
+              "invalid": 642,
+              "truncated": 0,
+              "pct": 0.0,
+              "wrapped_right": 416,
+              "wrapped_invalid": 2,
+              "wrapped_pct": 64.797507788162,
+              "choice_right": 421,
+              "choice_pct": 65.57632398753894,
+              "ties": 16,
+              "uniform_choice": 419.0,
+              "complete_n": 642,
+              "complete_choice": 421,
+              "complete_free": 0,
+              "complete_invalid": 642,
+              "complete_wrapped": 416,
+              "complete_wrapped_invalid": 2
+            },
+            "CV-Bench-local-all": {
+              "n": 2638,
+              "passes": 0,
+              "invalid": 2638,
+              "truncated": 0,
+              "pct": 0.0,
+              "wrapped_right": 1135,
+              "wrapped_invalid": 1218,
+              "wrapped_pct": 43.02501895375284,
+              "choice_right": 2175,
+              "choice_pct": 82.44882486732374,
+              "ties": 29,
+              "uniform_choice": 2175.0,
+              "complete_n": 2638,
+              "complete_choice": 2175,
+              "complete_free": 0,
+              "complete_invalid": 2638,
+              "complete_wrapped": 1135,
+              "complete_wrapped_invalid": 1218
+            },
+            "ERQA-local-all": {
+              "n": 400,
+              "passes": 0,
+              "invalid": 400,
+              "truncated": 0,
+              "pct": 0.0,
+              "wrapped_right": 167,
+              "wrapped_invalid": 8,
+              "wrapped_pct": 41.75,
+              "choice_right": 175,
+              "choice_pct": 43.75,
+              "ties": 19,
+              "uniform_choice": 174.33333333333331,
+              "complete_n": 398,
+              "complete_choice": 173,
+              "complete_free": 0,
+              "complete_invalid": 398,
+              "complete_wrapped": 165,
+              "complete_wrapped_invalid": 8
+            },
+            "MMStar-local-all": {
+              "n": 1500,
+              "passes": 0,
+              "invalid": 1500,
+              "truncated": 0,
+              "pct": 0.0,
+              "wrapped_right": 967,
+              "wrapped_invalid": 6,
+              "wrapped_pct": 64.46666666666667,
+              "choice_right": 969,
+              "choice_pct": 64.6,
+              "ties": 32,
+              "uniform_choice": 967.8333333333334,
+              "complete_n": 1320,
+              "complete_choice": 829,
+              "complete_free": 0,
+              "complete_invalid": 1320,
+              "complete_wrapped": 827,
+              "complete_wrapped_invalid": 6
+            }
+          }
+        },
+        "format-original": {
+          "means": {
+            "strict": 59.90122340274776,
+            "valid": 94.8359584281021,
+            "wrapped": 59.90122340274776,
+            "choice": 64.08066359981956,
+            "complete_strict": 59.41555452807135,
+            "complete_valid": 94.81901576021721,
+            "complete_wrapped": 59.41555452807135,
+            "complete_choice": 63.557854478455155,
+            "uniform_choice": 64.0786062270262
+          },
+          "shapes": {
+            "bare": 4778,
+            "other": 399,
+            "off_list": 3
+          },
+          "tasks": {
+            "BLINK-spatial5-val": {
+              "n": 642,
+              "passes": 421,
+              "invalid": 0,
+              "truncated": 0,
+              "pct": 65.57632398753894,
+              "wrapped_right": 421,
+              "wrapped_invalid": 0,
+              "wrapped_pct": 65.57632398753894,
+              "choice_right": 417,
+              "choice_pct": 64.95327102803738,
+              "ties": 3,
+              "uniform_choice": 417.5,
+              "complete_n": 642,
+              "complete_choice": 417,
+              "complete_free": 421,
+              "complete_invalid": 0,
+              "complete_wrapped": 421,
+              "complete_wrapped_invalid": 0
+            },
+            "CV-Bench-local-all": {
+              "n": 2638,
+              "passes": 1839,
+              "invalid": 373,
+              "truncated": 0,
+              "pct": 69.71190295678544,
+              "wrapped_right": 1839,
+              "wrapped_invalid": 373,
+              "wrapped_pct": 69.71190295678544,
+              "choice_right": 2205,
+              "choice_pct": 83.58605003790751,
+              "ties": 18,
+              "uniform_choice": 2205.0,
+              "complete_n": 2638,
+              "complete_choice": 2205,
+              "complete_free": 1839,
+              "complete_invalid": 373,
+              "complete_wrapped": 1839,
+              "complete_wrapped_invalid": 373
+            },
+            "ERQA-local-all": {
+              "n": 400,
+              "passes": 161,
+              "invalid": 25,
+              "truncated": 0,
+              "pct": 40.25,
+              "wrapped_right": 161,
+              "wrapped_invalid": 25,
+              "wrapped_pct": 40.25,
+              "choice_right": 173,
+              "choice_pct": 43.25,
+              "ties": 20,
+              "uniform_choice": 172.83333333333331,
+              "complete_n": 398,
+              "complete_choice": 171,
+              "complete_free": 159,
+              "complete_invalid": 25,
+              "complete_wrapped": 159,
+              "complete_wrapped_invalid": 25
+            },
+            "MMStar-local-all": {
+              "n": 1500,
+              "passes": 961,
+              "invalid": 4,
+              "truncated": 0,
+              "pct": 64.06666666666666,
+              "wrapped_right": 961,
+              "wrapped_invalid": 4,
+              "wrapped_pct": 64.06666666666666,
+              "choice_right": 968,
+              "choice_pct": 64.53333333333333,
+              "ties": 31,
+              "uniform_choice": 967.3333333333334,
+              "complete_n": 1320,
+              "complete_choice": 828,
+              "complete_free": 824,
+              "complete_invalid": 4,
+              "complete_wrapped": 824,
+              "complete_wrapped_invalid": 4
+            }
+          }
+        }
+      },
+      "full": {
+        "n": 5180,
+        "components": 4998,
+        "draws": 5000,
+        "seed": 20261222,
+        "tasks": [
+          "BLINK-spatial5-val",
+          "CV-Bench-local-all",
+          "ERQA-local-all",
+          "MMStar-local-all"
+        ],
+        "contrasts": {
+          "training_current": {
+            "strict": {
+              "pp": 61.39175514703625,
+              "ci95": [
+                59.60057540353211,
+                63.1853915786019
+              ],
+              "gained": 3721,
+              "lost": 8
+            },
+            "valid": {
+              "pp": 96.19886360147285,
+              "ci95": [
+                95.52582663707965,
+                96.86007707586512
+              ],
+              "gained": 5050,
+              "lost": 0
+            },
+            "wrapped": {
+              "pp": 1.0083854118691826,
+              "ci95": [
+                -0.35703629460147185,
+                2.376842218059149
+              ],
+              "gained": 260,
+              "lost": 183
+            },
+            "choice": {
+              "pp": 0.01665677646853211,
+              "ci95": [
+                -1.272933237294737,
+                1.3151754515794918
+              ],
+              "gained": 222,
+              "lost": 185
+            }
+          },
+          "training_original": {
+            "strict": {
+              "pp": 59.901223402747775,
+              "ci95": [
+                58.117320121164674,
+                61.68451736219888
+              ],
+              "gained": 3382,
+              "lost": 0
+            },
+            "valid": {
+              "pp": 94.8359584281021,
+              "ci95": [
+                94.10780265918555,
+                95.49777809371788
+              ],
+              "gained": 4778,
+              "lost": 0
+            },
+            "wrapped": {
+              "pp": 6.391425050602387,
+              "ci95": [
+                4.958515940558794,
+                7.813666916645627
+              ],
+              "gained": 876,
+              "lost": 179
+            },
+            "choice": {
+              "pp": -0.013123613896112168,
+              "ci95": [
+                -1.3416772262946763,
+                1.2710389513630551
+              ],
+              "gained": 214,
+              "lost": 191
+            }
+          },
+          "prompt_control": {
+            "strict": {
+              "pp": 2.741775252185291,
+              "ci95": [
+                2.1497335627853515,
+                3.3439059079476015
+              ],
+              "gained": 92,
+              "lost": 0
+            },
+            "valid": {
+              "pp": 3.801136398527157,
+              "ci95": [
+                3.1399229241348823,
+                4.474173362920353
+              ],
+              "gained": 130,
+              "lost": 0
+            },
+            "wrapped": {
+              "pp": 9.615346635206981,
+              "ci95": [
+                8.625464440049766,
+                10.636517218961005
+              ],
+              "gained": 1131,
+              "lost": 88
+            },
+            "choice": {
+              "pp": 0.2925101972371215,
+              "ci95": [
+                -0.5587843173267534,
+                1.1704052013002828
+              ],
+              "gained": 105,
+              "lost": 80
+            }
+          },
+          "prompt_format": {
+            "strict": {
+              "pp": 4.232306996473775,
+              "ci95": [
+                3.2121903534741834,
+                5.26823665989659
+              ],
+              "gained": 521,
+              "lost": 98
+            },
+            "valid": {
+              "pp": 5.1640415718979025,
+              "ci95": [
+                4.502221906282108,
+                5.892197340814449
+              ],
+              "gained": 402,
+              "lost": 0
+            },
+            "wrapped": {
+              "pp": 4.232306996473775,
+              "ci95": [
+                3.2121903534741834,
+                5.26823665989659
+              ],
+              "gained": 521,
+              "lost": 98
+            },
+            "choice": {
+              "pp": 0.32229058760176565,
+              "ci95": [
+                -0.6272567043783541,
+                1.3240344491851974
+              ],
+              "gained": 143,
+              "lost": 104
+            }
+          },
+          "interaction": {
+            "strict": {
+              "pp": 1.490531744288484,
+              "ci95": [
+                0.34966812808341224,
+                2.649393984734717
+              ]
+            },
+            "valid": {
+              "pp": 1.3629051733707451,
+              "ci95": [
+                0.4192300369580224,
+                2.3289007870006455
+              ]
+            },
+            "wrapped": {
+              "pp": -5.383039638733203,
+              "ci95": [
+                -6.694953866476179,
+                -4.031032591766802
+              ]
+            },
+            "choice": {
+              "pp": 0.029780390364644242,
+              "ci95": [
+                -1.0991402439348392,
+                1.2007319477411615
+              ]
+            }
+          }
+        }
+      },
+      "filtered": {
+        "n": 4998,
+        "components": 4827,
+        "draws": 5000,
+        "seed": 20261222,
+        "tasks": [
+          "BLINK-spatial5-val",
+          "CV-Bench-local-all",
+          "ERQA-local-all",
+          "MMStar-local-all"
+        ],
+        "contrasts": {
+          "training_current": {
+            "strict": {
+              "pp": 60.95381354508711,
+              "ci95": [
+                59.07926151750205,
+                62.786804587672265
+              ],
+              "gained": 3581,
+              "lost": 7
+            },
+            "valid": {
+              "pp": 96.21628784389709,
+              "ci95": [
+                95.5397939263043,
+                96.87243329153483
+              ],
+              "gained": 4870,
+              "lost": 0
+            },
+            "wrapped": {
+              "pp": 1.0822395309494321,
+              "ci95": [
+                -0.2670529526344033,
+                2.500788933595491
+              ],
+              "gained": 252,
+              "lost": 173
+            },
+            "choice": {
+              "pp": 0.08679725157131876,
+              "ci95": [
+                -1.2329890649479276,
+                1.3875954050337842
+              ],
+              "gained": 215,
+              "lost": 175
+            }
+          },
+          "training_original": {
+            "strict": {
+              "pp": 59.41555452807135,
+              "ci95": [
+                57.56514320795575,
+                61.20442869062962
+              ],
+              "gained": 3243,
+              "lost": 0
+            },
+            "valid": {
+              "pp": 94.81901576021723,
+              "ci95": [
+                94.08060726550407,
+                95.52690128277023
+              ],
+              "gained": 4596,
+              "lost": 0
+            },
+            "wrapped": {
+              "pp": 6.432722446673653,
+              "ci95": [
+                5.03427626604557,
+                7.905187138211163
+              ],
+              "gained": 870,
+              "lost": 170
+            },
+            "choice": {
+              "pp": -0.016024481872357027,
+              "ci95": [
+                -1.2925729777003754,
+                1.2835436560840952
+              ],
+              "gained": 207,
+              "lost": 184
+            }
+          },
+          "prompt_control": {
+            "strict": {
+              "pp": 2.7175328279428665,
+              "ci95": [
+                2.1362486447516664,
+                3.3191061265492054
+              ],
+              "gained": 90,
+              "lost": 0
+            },
+            "valid": {
+              "pp": 3.783712156102915,
+              "ci95": [
+                3.1275667084651606,
+                4.4602060736957005
+              ],
+              "gained": 128,
+              "lost": 0
+            },
+            "wrapped": {
+              "pp": 9.606274760682844,
+              "ci95": [
+                8.560062690092938,
+                10.623925848838077
+              ],
+              "gained": 1125,
+              "lost": 83
+            },
+            "choice": {
+              "pp": 0.2966863811871748,
+              "ci95": [
+                -0.5854396517518764,
+                1.1694178587457538
+              ],
+              "gained": 98,
+              "lost": 74
+            }
+          },
+          "prompt_format": {
+            "strict": {
+              "pp": 4.255791844958624,
+              "ci95": [
+                3.24128477381938,
+                5.291070777369459
+              ],
+              "gained": 514,
+              "lost": 93
+            },
+            "valid": {
+              "pp": 5.180984239782781,
+              "ci95": [
+                4.473098717229778,
+                5.919392734495929
+              ],
+              "gained": 402,
+              "lost": 0
+            },
+            "wrapped": {
+              "pp": 4.255791844958624,
+              "ci95": [
+                3.24128477381938,
+                5.291070777369459
+              ],
+              "gained": 514,
+              "lost": 93
+            },
+            "choice": {
+              "pp": 0.39950811463085045,
+              "ci95": [
+                -0.5969827206926439,
+                1.3900525012706784
+              ],
+              "gained": 139,
+              "lost": 98
+            }
+          },
+          "interaction": {
+            "strict": {
+              "pp": 1.5382590170157568,
+              "ci95": [
+                0.3801659371555458,
+                2.75352209718047
+              ]
+            },
+            "valid": {
+              "pp": 1.3972720836798662,
+              "ci95": [
+                0.41351331326735824,
+                2.3886455437772525
+              ]
+            },
+            "wrapped": {
+              "pp": -5.3504829157242195,
+              "ci95": [
+                -6.63688844847387,
+                -4.009999261506359
+              ]
+            },
+            "choice": {
+              "pp": 0.10282173344367575,
+              "ci95": [
+                -1.1042989395021032,
+                1.2647212398492491
+              ]
+            }
+          }
+        }
+      }
+    },
+    "locations": {
+      "control": {
+        "metrics": {
+          "with_k": {
+            "n": 1002,
+            "passes": 814,
+            "invalid": 0,
+            "truncated": 0,
+            "pct": 81.2375249500998,
+            "median_valid_rel_xyz": 0.049808325897025385,
+            "median_valid_rel_z": 0.0454363709323129,
+            "median_valid_ray_l2": 0.009905416418056156,
+            "by_batch": {
+              "180": {
+                "n": 246,
+                "passes": 199,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 80.89430894308943,
+                "median_valid_rel_xyz": 0.05042141923651891,
+                "median_valid_rel_z": 0.04598107351913332,
+                "median_valid_ray_l2": 0.010119331912236525
+              },
+              "181": {
+                "n": 249,
+                "passes": 198,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 79.51807228915662,
+                "median_valid_rel_xyz": 0.047606968754064116,
+                "median_valid_rel_z": 0.045365923119373784,
+                "median_valid_ray_l2": 0.009897558114975068
+              },
+              "182": {
+                "n": 256,
+                "passes": 209,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 81.640625,
+                "median_valid_rel_xyz": 0.05087378425657935,
+                "median_valid_rel_z": 0.04568518543594651,
+                "median_valid_ray_l2": 0.009492892290848006
+              },
+              "183": {
+                "n": 251,
+                "passes": 208,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 82.86852589641434,
+                "median_valid_rel_xyz": 0.048252529471092015,
+                "median_valid_rel_z": 0.04538749326959081,
+                "median_valid_ray_l2": 0.009778139319391225
+              }
+            },
+            "by_band": {
+              "0": {
+                "n": 256,
+                "passes": 182,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 71.09375,
+                "median_valid_rel_xyz": 0.06346329583978275,
+                "median_valid_rel_z": 0.056455261519574085,
+                "median_valid_ray_l2": 0.0030143324251506584
+              },
+              "1": {
+                "n": 256,
+                "passes": 187,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 73.046875,
+                "median_valid_rel_xyz": 0.059446497683910776,
+                "median_valid_rel_z": 0.05683190034173726,
+                "median_valid_ray_l2": 0.005136765008172837
+              },
+              "2": {
+                "n": 256,
+                "passes": 230,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 89.84375,
+                "median_valid_rel_xyz": 0.04515823107964255,
+                "median_valid_rel_z": 0.03874150790797935,
+                "median_valid_ray_l2": 0.016409760138549813
+              },
+              "3": {
+                "n": 234,
+                "passes": 215,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 91.88034188034187,
+                "median_valid_rel_xyz": 0.04024028869349035,
+                "median_valid_rel_z": 0.03589045482287356,
+                "median_valid_ray_l2": 0.013496204155708739
+              }
+            }
+          },
+          "no_k": {
+            "n": 1002,
+            "passes": 763,
+            "invalid": 0,
+            "truncated": 0,
+            "pct": 76.14770459081836,
+            "median_valid_rel_xyz": 0.05666575586970926,
+            "median_valid_rel_z": 0.05204007778989034,
+            "median_valid_ray_l2": 0.010720547563536817,
+            "by_batch": {
+              "180": {
+                "n": 246,
+                "passes": 191,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 77.64227642276423,
+                "median_valid_rel_xyz": 0.059440996104102445,
+                "median_valid_rel_z": 0.053684276947562504,
+                "median_valid_ray_l2": 0.011283921967195841
+              },
+              "181": {
+                "n": 249,
+                "passes": 192,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 77.10843373493977,
+                "median_valid_rel_xyz": 0.05491405631469471,
+                "median_valid_rel_z": 0.0514715622193464,
+                "median_valid_ray_l2": 0.010431732543445798
+              },
+              "182": {
+                "n": 256,
+                "passes": 186,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 72.65625,
+                "median_valid_rel_xyz": 0.05481187191910214,
+                "median_valid_rel_z": 0.04903421289725286,
+                "median_valid_ray_l2": 0.011189535691719371
+              },
+              "183": {
+                "n": 251,
+                "passes": 194,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 77.29083665338645,
+                "median_valid_rel_xyz": 0.059320783216047245,
+                "median_valid_rel_z": 0.054176838229352285,
+                "median_valid_ray_l2": 0.010469144517050182
+              }
+            },
+            "by_band": {
+              "0": {
+                "n": 256,
+                "passes": 156,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 60.9375,
+                "median_valid_rel_xyz": 0.08023682748063647,
+                "median_valid_rel_z": 0.07575170793263514,
+                "median_valid_ray_l2": 0.0032951721688951976
+              },
+              "1": {
+                "n": 256,
+                "passes": 157,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 61.328125,
+                "median_valid_rel_xyz": 0.07943190736514658,
+                "median_valid_rel_z": 0.07516289753773395,
+                "median_valid_ray_l2": 0.007230832589245624
+              },
+              "2": {
+                "n": 256,
+                "passes": 233,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 91.015625,
+                "median_valid_rel_xyz": 0.04549514066812803,
+                "median_valid_rel_z": 0.03733224691658598,
+                "median_valid_ray_l2": 0.017170607691672193
+              },
+              "3": {
+                "n": 234,
+                "passes": 217,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 92.73504273504274,
+                "median_valid_rel_xyz": 0.04277978875214443,
+                "median_valid_rel_z": 0.035894183612778435,
+                "median_valid_ray_l2": 0.01412440481916502
+              }
+            }
+          },
+          "general": {
+            "n": 642,
+            "passes": 616,
+            "invalid": 0,
+            "truncated": 0,
+            "pct": 95.95015576323988
+          },
+          "paired": {
+            "n": 2004,
+            "passes": 1577,
+            "invalid": 0,
+            "truncated": 0,
+            "pct": 78.69261477045909,
+            "median_valid_rel_xyz": 0.05284242938734435,
+            "median_valid_rel_z": 0.04899758376252296,
+            "median_valid_ray_l2": 0.010352034322491594
+          },
+          "general_sources": {
+            "clevr": {
+              "n": 200,
+              "passes": 191,
+              "invalid": 0,
+              "truncated": 0,
+              "pct": 95.5
+            },
+            "dvqa": {
+              "n": 200,
+              "passes": 200,
+              "invalid": 0,
+              "truncated": 0,
+              "pct": 100.0
+            },
+            "iconqa": {
+              "n": 200,
+              "passes": 183,
+              "invalid": 0,
+              "truncated": 0,
+              "pct": 91.5
+            },
+            "vqa2/other": {
+              "n": 25,
+              "passes": 25,
+              "invalid": 0,
+              "truncated": 0,
+              "pct": 100.0
+            },
+            "vqa2/yes/no": {
+              "n": 17,
+              "passes": 17,
+              "invalid": 0,
+              "truncated": 0,
+              "pct": 100.0
+            }
+          },
+          "K_effect": {
+            "n": 1002,
+            "components": 1002,
+            "rescues": 113,
+            "harms": 62,
+            "delta_pp": 5.089820359281437,
+            "ci95": [
+              2.4950099800399204,
+              7.684630738522954
+            ],
+            "draws": 5000,
+            "seed": 20261221
+          }
+        },
+        "routing": {
+          "n": 1002,
+          "rescues": 113,
+          "harms": 62,
+          "first_invalid": 0,
+          "budgets": {
+            "5": {
+              "k": 50,
+              "uniform": 2.5449101796407185,
+              "best_exact": 50,
+              "best_cap": 50,
+              "signed": {
+                "used": 50,
+                "net": 9.0,
+                "rescued": 13.0,
+                "harmed": 4.0
+              },
+              "difficulty": {
+                "used": 50,
+                "net": 3.0,
+                "rescued": 8.0,
+                "harmed": 5.0
+              },
+              "cap": {
+                "used": 50,
+                "net": 9.0,
+                "rescued": 13.0,
+                "harmed": 4.0
+              }
+            },
+            "10": {
+              "k": 100,
+              "uniform": 5.089820359281437,
+              "best_exact": 100,
+              "best_cap": 100,
+              "signed": {
+                "used": 100,
+                "net": 21.0,
+                "rescued": 28.0,
+                "harmed": 7.0
+              },
+              "difficulty": {
+                "used": 100,
+                "net": 8.0,
+                "rescued": 22.0,
+                "harmed": 14.0
+              },
+              "cap": {
+                "used": 100,
+                "net": 21.0,
+                "rescued": 28.0,
+                "harmed": 7.0
+              },
+              "signed_minus_difficulty": {
+                "pp": 1.2974051896207583,
+                "ci95": [
+                  -0.09980039920159679,
+                  2.7944111776447107
+                ],
+                "draws": 5000,
+                "conditioning": "fixed transferred scores, fractional ties and assignments"
+              }
+            },
+            "20": {
+              "k": 200,
+              "uniform": 10.179640718562874,
+              "best_exact": 113,
+              "best_cap": 113,
+              "signed": {
+                "used": 200,
+                "net": 35.0,
+                "rescued": 49.0,
+                "harmed": 14.0
+              },
+              "difficulty": {
+                "used": 200,
+                "net": 22.0,
+                "rescued": 47.0,
+                "harmed": 25.0
+              },
+              "cap": {
+                "used": 200,
+                "net": 35.0,
+                "rescued": 49.0,
+                "harmed": 14.0
+              }
+            },
+            "50": {
+              "k": 501,
+              "uniform": 25.5,
+              "best_exact": 113,
+              "best_cap": 113,
+              "signed": {
+                "used": 501,
+                "net": 48.0,
+                "rescued": 85.0,
+                "harmed": 37.0
+              },
+              "difficulty": {
+                "used": 501,
+                "net": 49.0,
+                "rescued": 96.0,
+                "harmed": 47.0
+              },
+              "cap": {
+                "used": 501,
+                "net": 48.0,
+                "rescued": 85.0,
+                "harmed": 37.0
+              }
+            }
+          }
+        }
+      },
+      "format": {
+        "metrics": {
+          "with_k": {
+            "n": 1002,
+            "passes": 837,
+            "invalid": 0,
+            "truncated": 0,
+            "pct": 83.53293413173652,
+            "median_valid_rel_xyz": 0.04335890425197726,
+            "median_valid_rel_z": 0.04152517926302268,
+            "median_valid_ray_l2": 0.006437715731816172,
+            "by_batch": {
+              "180": {
+                "n": 246,
+                "passes": 208,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 84.55284552845528,
+                "median_valid_rel_xyz": 0.04645701322063203,
+                "median_valid_rel_z": 0.04551638397480619,
+                "median_valid_ray_l2": 0.0065027951652083
+              },
+              "181": {
+                "n": 249,
+                "passes": 209,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 83.93574297188755,
+                "median_valid_rel_xyz": 0.04060677028687348,
+                "median_valid_rel_z": 0.037508955243153605,
+                "median_valid_ray_l2": 0.0057125544641786425
+              },
+              "182": {
+                "n": 256,
+                "passes": 209,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 81.640625,
+                "median_valid_rel_xyz": 0.04309389930174181,
+                "median_valid_rel_z": 0.04221687421865147,
+                "median_valid_ray_l2": 0.007121340746101572
+              },
+              "183": {
+                "n": 251,
+                "passes": 211,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 84.06374501992032,
+                "median_valid_rel_xyz": 0.04319576752265153,
+                "median_valid_rel_z": 0.04140603032703607,
+                "median_valid_ray_l2": 0.0061896776387175036
+              }
+            },
+            "by_band": {
+              "0": {
+                "n": 256,
+                "passes": 180,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 70.3125,
+                "median_valid_rel_xyz": 0.06425239880537664,
+                "median_valid_rel_z": 0.06288009350947651,
+                "median_valid_ray_l2": 0.0028352293208712903
+              },
+              "1": {
+                "n": 256,
+                "passes": 188,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 73.4375,
+                "median_valid_rel_xyz": 0.05941991835369963,
+                "median_valid_rel_z": 0.05886048530049758,
+                "median_valid_ray_l2": 0.004267248447684939
+              },
+              "2": {
+                "n": 256,
+                "passes": 242,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 94.53125,
+                "median_valid_rel_xyz": 0.032994901727330925,
+                "median_valid_rel_z": 0.030906938725768964,
+                "median_valid_ray_l2": 0.009752735648149529
+              },
+              "3": {
+                "n": 234,
+                "passes": 227,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 97.00854700854701,
+                "median_valid_rel_xyz": 0.030600468842277122,
+                "median_valid_rel_z": 0.02740689972213782,
+                "median_valid_ray_l2": 0.009428939257988768
+              }
+            }
+          },
+          "no_k": {
+            "n": 1002,
+            "passes": 689,
+            "invalid": 0,
+            "truncated": 0,
+            "pct": 68.7624750499002,
+            "median_valid_rel_xyz": 0.06545119990674583,
+            "median_valid_rel_z": 0.056063476768405604,
+            "median_valid_ray_l2": 0.020835469299948957,
+            "by_batch": {
+              "180": {
+                "n": 246,
+                "passes": 158,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 64.22764227642277,
+                "median_valid_rel_xyz": 0.07600280601965465,
+                "median_valid_rel_z": 0.06576593996588531,
+                "median_valid_ray_l2": 0.021111328826423574
+              },
+              "181": {
+                "n": 249,
+                "passes": 170,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 68.27309236947791,
+                "median_valid_rel_xyz": 0.06100882786548072,
+                "median_valid_rel_z": 0.05337044055179678,
+                "median_valid_ray_l2": 0.021608653678085114
+              },
+              "182": {
+                "n": 256,
+                "passes": 183,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 71.484375,
+                "median_valid_rel_xyz": 0.062073594968860044,
+                "median_valid_rel_z": 0.04904246781066623,
+                "median_valid_ray_l2": 0.02198249632154057
+              },
+              "183": {
+                "n": 251,
+                "passes": 178,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 70.91633466135458,
+                "median_valid_rel_xyz": 0.06638593330387285,
+                "median_valid_rel_z": 0.05645803676366398,
+                "median_valid_ray_l2": 0.018353557928295443
+              }
+            },
+            "by_band": {
+              "0": {
+                "n": 256,
+                "passes": 130,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 50.78125,
+                "median_valid_rel_xyz": 0.09763282258854272,
+                "median_valid_rel_z": 0.09224175371271312,
+                "median_valid_ray_l2": 0.004055758707667645
+              },
+              "1": {
+                "n": 256,
+                "passes": 128,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 50.0,
+                "median_valid_rel_xyz": 0.10043972904188621,
+                "median_valid_rel_z": 0.09739108349916406,
+                "median_valid_ray_l2": 0.013763219882272538
+              },
+              "2": {
+                "n": 256,
+                "passes": 208,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 81.25,
+                "median_valid_rel_xyz": 0.058798822447617735,
+                "median_valid_rel_z": 0.04480374173707399,
+                "median_valid_ray_l2": 0.030206559648885585
+              },
+              "3": {
+                "n": 234,
+                "passes": 223,
+                "invalid": 0,
+                "truncated": 0,
+                "pct": 95.2991452991453,
+                "median_valid_rel_xyz": 0.04600629165469086,
+                "median_valid_rel_z": 0.029637487774528796,
+                "median_valid_ray_l2": 0.02736153264375744
+              }
+            }
+          },
+          "general": {
+            "n": 642,
+            "passes": 613,
+            "invalid": 0,
+            "truncated": 0,
+            "pct": 95.48286604361371
+          },
+          "paired": {
+            "n": 2004,
+            "passes": 1526,
+            "invalid": 0,
+            "truncated": 0,
+            "pct": 76.14770459081836,
+            "median_valid_rel_xyz": 0.05462422567095374,
+            "median_valid_rel_z": 0.04736284815971458,
+            "median_valid_ray_l2": 0.009782837730009706
+          },
+          "general_sources": {
+            "clevr": {
+              "n": 200,
+              "passes": 188,
+              "invalid": 0,
+              "truncated": 0,
+              "pct": 94.0
+            },
+            "dvqa": {
+              "n": 200,
+              "passes": 200,
+              "invalid": 0,
+              "truncated": 0,
+              "pct": 100.0
+            },
+            "iconqa": {
+              "n": 200,
+              "passes": 183,
+              "invalid": 0,
+              "truncated": 0,
+              "pct": 91.5
+            },
+            "vqa2/other": {
+              "n": 25,
+              "passes": 25,
+              "invalid": 0,
+              "truncated": 0,
+              "pct": 100.0
+            },
+            "vqa2/yes/no": {
+              "n": 17,
+              "passes": 17,
+              "invalid": 0,
+              "truncated": 0,
+              "pct": 100.0
+            }
+          },
+          "K_effect": {
+            "n": 1002,
+            "components": 1002,
+            "rescues": 200,
+            "harms": 52,
+            "delta_pp": 14.770459081836327,
+            "ci95": [
+              11.873752495009981,
+              17.764471057884233
+            ],
+            "draws": 5000,
+            "seed": 20261221
+          }
+        },
+        "routing": {
+          "n": 1002,
+          "rescues": 200,
+          "harms": 52,
+          "first_invalid": 0,
+          "budgets": {
+            "5": {
+              "k": 50,
+              "uniform": 7.385229540918163,
+              "best_exact": 50,
+              "best_cap": 50,
+              "signed": {
+                "used": 50,
+                "net": -1.0,
+                "rescued": 4.0,
+                "harmed": 5.0
+              },
+              "difficulty": {
+                "used": 50,
+                "net": 14.0,
+                "rescued": 20.0,
+                "harmed": 6.0
+              },
+              "cap": {
+                "used": 50,
+                "net": -1.0,
+                "rescued": 4.0,
+                "harmed": 5.0
+              }
+            },
+            "10": {
+              "k": 100,
+              "uniform": 14.770459081836327,
+              "best_exact": 100,
+              "best_cap": 100,
+              "signed": {
+                "used": 100,
+                "net": 10.0,
+                "rescued": 17.0,
+                "harmed": 7.0
+              },
+              "difficulty": {
+                "used": 100,
+                "net": 28.0,
+                "rescued": 38.0,
+                "harmed": 10.0
+              },
+              "cap": {
+                "used": 100,
+                "net": 10.0,
+                "rescued": 17.0,
+                "harmed": 7.0
+              },
+              "signed_minus_difficulty": {
+                "pp": -1.7964071856287425,
+                "ci95": [
+                  -3.1961077844311365,
+                  -0.39920159680638717
+                ],
+                "draws": 5000,
+                "conditioning": "fixed transferred scores, fractional ties and assignments"
+              }
+            },
+            "20": {
+              "k": 200,
+              "uniform": 29.540918163672654,
+              "best_exact": 200,
+              "best_cap": 200,
+              "signed": {
+                "used": 200,
+                "net": 26.0,
+                "rescued": 39.0,
+                "harmed": 13.0
+              },
+              "difficulty": {
+                "used": 200,
+                "net": 38.0,
+                "rescued": 58.0,
+                "harmed": 20.0
+              },
+              "cap": {
+                "used": 200,
+                "net": 26.0,
+                "rescued": 39.0,
+                "harmed": 13.0
+              }
+            },
+            "50": {
+              "k": 501,
+              "uniform": 74.0,
+              "best_exact": 200,
+              "best_cap": 200,
+              "signed": {
+                "used": 501,
+                "net": 72.0,
+                "rescued": 105.0,
+                "harmed": 33.0
+              },
+              "difficulty": {
+                "used": 501,
+                "net": 86.0,
+                "rescued": 128.0,
+                "harmed": 42.0
+              },
+              "cap": {
+                "used": 501,
+                "net": 72.0,
+                "rescued": 105.0,
+                "harmed": 33.0
+              }
+            }
+          }
+        }
+      },
+      "contrast": {
+        "with_k": {
+          "n": 1002,
+          "components": 1002,
+          "rescues": 70,
+          "harms": 47,
+          "delta_pp": 2.2954091816367264,
+          "ci95": [
+            0.19710578842315454,
+            4.391217564870259
+          ],
+          "draws": 5000,
+          "seed": 20261221
+        },
+        "no_k": {
+          "n": 1002,
+          "components": 1002,
+          "rescues": 108,
+          "harms": 182,
+          "delta_pp": -7.385229540918163,
+          "ci95": [
+            -10.678642714570858,
+            -3.992015968063872
+          ],
+          "draws": 5000,
+          "seed": 20261221
+        },
+        "general": {
+          "n": 642,
+          "components": 642,
+          "rescues": 13,
+          "harms": 16,
+          "delta_pp": -0.4672897196261682,
+          "ci95": [
+            -2.1806853582554515,
+            1.0903426791277258
+          ],
+          "draws": 5000,
+          "seed": 20261221
+        },
+        "paired": {
+          "n": 2004,
+          "components": 1002,
+          "rescues": 178,
+          "harms": 229,
+          "delta_pp": -2.5449101796407185,
+          "ci95": [
+            -4.640718562874252,
+            -0.4491017964071856
+          ],
+          "draws": 5000,
+          "seed": 20261221
+        }
+      }
+    },
+    "spatial": {
+      "4b-base": {
+        "groups": {
+          "size": {
+            "n": 48,
+            "truncated": 0,
+            "schema_valid": 48,
+            "numeric_valid": 48,
+            "primary_pass": 5,
+            "previous": 6,
+            "identical": 39,
+            "gained": 0,
+            "lost": 1
+          },
+          "focal": {
+            "n": 12,
+            "truncated": 0,
+            "schema_valid": 12,
+            "numeric_valid": 12,
+            "primary_pass": 1,
+            "previous": 1,
+            "identical": 10,
+            "gained": 0,
+            "lost": 0
+          },
+          "depth": {
+            "n": 48,
+            "truncated": 0,
+            "schema_valid": 48,
+            "numeric_valid": 48,
+            "primary_pass": 33,
+            "previous": 33,
+            "identical": 46,
+            "gained": 0,
+            "lost": 0
+          },
+          "camera_rt": {
+            "n": 24,
+            "truncated": 0,
+            "schema_valid": 0,
+            "numeric_valid": 0,
+            "primary_pass": 0,
+            "previous": 0,
+            "identical": 11,
+            "gained": 0,
+            "lost": 0
+          },
+          "object_motion/simulation": {
+            "n": 12,
+            "truncated": 0,
+            "schema_valid": 12,
+            "numeric_valid": 12,
+            "primary_pass": 2,
+            "previous": 2,
+            "identical": 11,
+            "gained": 0,
+            "lost": 0
+          },
+          "object_motion/real": {
+            "n": 4,
+            "truncated": 0,
+            "schema_valid": 0,
+            "numeric_valid": 0,
+            "primary_pass": 0,
+            "previous": 0,
+            "identical": 4,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "total": {
+          "n": 148,
+          "schema_valid": 120,
+          "numeric_valid": 120,
+          "primary_pass": 41,
+          "previous": 42,
+          "identical": 121,
+          "lost": 1
+        }
+      },
+      "4b-control": {
+        "groups": {
+          "size": {
+            "n": 48,
+            "truncated": 0,
+            "schema_valid": 48,
+            "numeric_valid": 48,
+            "primary_pass": 12,
+            "previous": 12,
+            "identical": 11,
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "n": 12,
+            "truncated": 0,
+            "schema_valid": 12,
+            "numeric_valid": 12,
+            "primary_pass": 0,
+            "previous": 0,
+            "identical": 2,
+            "gained": 0,
+            "lost": 0
+          },
+          "depth": {
+            "n": 48,
+            "truncated": 0,
+            "schema_valid": 48,
+            "numeric_valid": 48,
+            "primary_pass": 0,
+            "previous": 0,
+            "identical": 14,
+            "gained": 0,
+            "lost": 0
+          },
+          "camera_rt": {
+            "n": 24,
+            "truncated": 0,
+            "schema_valid": 24,
+            "numeric_valid": 24,
+            "primary_pass": 1,
+            "previous": 1,
+            "identical": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "object_motion/simulation": {
+            "n": 12,
+            "truncated": 0,
+            "schema_valid": 12,
+            "numeric_valid": 12,
+            "primary_pass": 4,
+            "previous": 4,
+            "identical": 7,
+            "gained": 0,
+            "lost": 0
+          },
+          "object_motion/real": {
+            "n": 4,
+            "truncated": 0,
+            "schema_valid": 4,
+            "numeric_valid": 4,
+            "primary_pass": 1,
+            "previous": 1,
+            "identical": 1,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "total": {
+          "n": 148,
+          "schema_valid": 148,
+          "numeric_valid": 148,
+          "primary_pass": 18,
+          "previous": 18,
+          "identical": 35
+        }
+      },
+      "4b-xyz": {
+        "groups": {
+          "size": {
+            "n": 48,
+            "truncated": 0,
+            "schema_valid": 48,
+            "numeric_valid": 48,
+            "primary_pass": 12,
+            "previous": 12,
+            "identical": 11,
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "n": 12,
+            "truncated": 0,
+            "schema_valid": 12,
+            "numeric_valid": 12,
+            "primary_pass": 0,
+            "previous": 0,
+            "identical": 3,
+            "gained": 0,
+            "lost": 0
+          },
+          "depth": {
+            "n": 48,
+            "truncated": 0,
+            "schema_valid": 39,
+            "numeric_valid": 39,
+            "primary_pass": 1,
+            "previous": 1,
+            "identical": 20,
+            "gained": 0,
+            "lost": 0
+          },
+          "camera_rt": {
+            "n": 24,
+            "truncated": 0,
+            "schema_valid": 24,
+            "numeric_valid": 24,
+            "primary_pass": 0,
+            "previous": 0,
+            "identical": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "object_motion/simulation": {
+            "n": 12,
+            "truncated": 0,
+            "schema_valid": 12,
+            "numeric_valid": 12,
+            "primary_pass": 3,
+            "previous": 3,
+            "identical": 11,
+            "gained": 0,
+            "lost": 0
+          },
+          "object_motion/real": {
+            "n": 4,
+            "truncated": 0,
+            "schema_valid": 4,
+            "numeric_valid": 4,
+            "primary_pass": 0,
+            "previous": 0,
+            "identical": 2,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "total": {
+          "n": 148,
+          "schema_valid": 139,
+          "numeric_valid": 139,
+          "primary_pass": 16,
+          "previous": 16,
+          "identical": 47
+        }
+      },
+      "4b-ray": {
+        "groups": {
+          "size": {
+            "n": 48,
+            "truncated": 0,
+            "schema_valid": 48,
+            "numeric_valid": 48,
+            "primary_pass": 12,
+            "previous": 12,
+            "identical": 13,
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "n": 12,
+            "truncated": 0,
+            "schema_valid": 12,
+            "numeric_valid": 12,
+            "primary_pass": 3,
+            "previous": 3,
+            "identical": 4,
+            "gained": 0,
+            "lost": 0
+          },
+          "depth": {
+            "n": 48,
+            "truncated": 0,
+            "schema_valid": 48,
+            "numeric_valid": 48,
+            "primary_pass": 26,
+            "previous": 23,
+            "identical": 18,
+            "gained": 3,
+            "lost": 0
+          },
+          "camera_rt": {
+            "n": 24,
+            "truncated": 0,
+            "schema_valid": 24,
+            "numeric_valid": 24,
+            "primary_pass": 1,
+            "previous": 0,
+            "identical": 0,
+            "gained": 1,
+            "lost": 0
+          },
+          "object_motion/simulation": {
+            "n": 12,
+            "truncated": 0,
+            "schema_valid": 12,
+            "numeric_valid": 12,
+            "primary_pass": 4,
+            "previous": 4,
+            "identical": 8,
+            "gained": 0,
+            "lost": 0
+          },
+          "object_motion/real": {
+            "n": 4,
+            "truncated": 0,
+            "schema_valid": 4,
+            "numeric_valid": 4,
+            "primary_pass": 0,
+            "previous": 0,
+            "identical": 2,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "total": {
+          "n": 148,
+          "schema_valid": 148,
+          "numeric_valid": 148,
+          "primary_pass": 46,
+          "previous": 42,
+          "identical": 45,
+          "gained": 4
+        }
+      },
+      "4b-format": {
+        "groups": {
+          "size": {
+            "n": 48,
+            "truncated": 0,
+            "schema_valid": 47,
+            "numeric_valid": 47,
+            "primary_pass": 3,
+            "previous": 12,
+            "identical": 1,
+            "gained": 3,
+            "lost": 12
+          },
+          "focal": {
+            "n": 12,
+            "truncated": 0,
+            "schema_valid": 12,
+            "numeric_valid": 12,
+            "primary_pass": 0,
+            "previous": 0,
+            "identical": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "depth": {
+            "n": 48,
+            "truncated": 0,
+            "schema_valid": 45,
+            "numeric_valid": 45,
+            "primary_pass": 3,
+            "previous": 0,
+            "identical": 3,
+            "gained": 3,
+            "lost": 0
+          },
+          "camera_rt": {
+            "n": 24,
+            "truncated": 0,
+            "schema_valid": 24,
+            "numeric_valid": 24,
+            "primary_pass": 0,
+            "previous": 1,
+            "identical": 0,
+            "gained": 0,
+            "lost": 1
+          },
+          "object_motion/simulation": {
+            "n": 12,
+            "truncated": 0,
+            "schema_valid": 12,
+            "numeric_valid": 12,
+            "primary_pass": 4,
+            "previous": 4,
+            "identical": 7,
+            "gained": 0,
+            "lost": 0
+          },
+          "object_motion/real": {
+            "n": 4,
+            "truncated": 0,
+            "schema_valid": 4,
+            "numeric_valid": 4,
+            "primary_pass": 0,
+            "previous": 1,
+            "identical": 1,
+            "gained": 0,
+            "lost": 1
+          }
+        },
+        "total": {
+          "n": 148,
+          "schema_valid": 144,
+          "numeric_valid": 144,
+          "primary_pass": 10,
+          "previous": 18,
+          "identical": 12,
+          "gained": 6,
+          "lost": 14
+        }
+      },
+      "sg9b-base": {
+        "groups": {
+          "size": {
+            "n": 48,
+            "truncated": 0,
+            "schema_valid": 48,
+            "numeric_valid": 48,
+            "primary_pass": 5,
+            "previous": 4,
+            "identical": 11,
+            "gained": 2,
+            "lost": 1
+          },
+          "focal": {
+            "n": 12,
+            "truncated": 0,
+            "schema_valid": 12,
+            "numeric_valid": 12,
+            "primary_pass": 0,
+            "previous": 0,
+            "identical": 5,
+            "gained": 0,
+            "lost": 0
+          },
+          "depth": {
+            "n": 48,
+            "truncated": 0,
+            "schema_valid": 48,
+            "numeric_valid": 48,
+            "primary_pass": 5,
+            "previous": 5,
+            "identical": 20,
+            "gained": 0,
+            "lost": 0
+          },
+          "camera_rt": {
+            "n": 24,
+            "truncated": 0,
+            "schema_valid": 24,
+            "numeric_valid": 24,
+            "primary_pass": 4,
+            "previous": 3,
+            "identical": 1,
+            "gained": 1,
+            "lost": 0
+          },
+          "object_motion/simulation": {
+            "n": 12,
+            "truncated": 0,
+            "schema_valid": 12,
+            "numeric_valid": 12,
+            "primary_pass": 5,
+            "previous": 5,
+            "identical": 5,
+            "gained": 0,
+            "lost": 0
+          },
+          "object_motion/real": {
+            "n": 4,
+            "truncated": 0,
+            "schema_valid": 4,
+            "numeric_valid": 4,
+            "primary_pass": 2,
+            "previous": 2,
+            "identical": 1,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "total": {
+          "n": 148,
+          "schema_valid": 148,
+          "numeric_valid": 148,
+          "primary_pass": 21,
+          "previous": 19,
+          "identical": 43,
+          "gained": 3,
+          "lost": 1
+        }
+      },
+      "sg9b-control": {
+        "groups": {
+          "size": {
+            "n": 48,
+            "truncated": 0,
+            "schema_valid": 48,
+            "numeric_valid": 48,
+            "primary_pass": 12,
+            "previous": 12,
+            "identical": 22,
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "n": 12,
+            "truncated": 0,
+            "schema_valid": 12,
+            "numeric_valid": 12,
+            "primary_pass": 3,
+            "previous": 3,
+            "identical": 2,
+            "gained": 0,
+            "lost": 0
+          },
+          "depth": {
+            "n": 48,
+            "truncated": 0,
+            "schema_valid": 48,
+            "numeric_valid": 48,
+            "primary_pass": 8,
+            "previous": 8,
+            "identical": 15,
+            "gained": 0,
+            "lost": 0
+          },
+          "camera_rt": {
+            "n": 24,
+            "truncated": 0,
+            "schema_valid": 24,
+            "numeric_valid": 24,
+            "primary_pass": 0,
+            "previous": 0,
+            "identical": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "object_motion/simulation": {
+            "n": 12,
+            "truncated": 0,
+            "schema_valid": 12,
+            "numeric_valid": 12,
+            "primary_pass": 4,
+            "previous": 4,
+            "identical": 4,
+            "gained": 0,
+            "lost": 0
+          },
+          "object_motion/real": {
+            "n": 4,
+            "truncated": 0,
+            "schema_valid": 4,
+            "numeric_valid": 4,
+            "primary_pass": 1,
+            "previous": 0,
+            "identical": 1,
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "total": {
+          "n": 148,
+          "schema_valid": 148,
+          "numeric_valid": 148,
+          "primary_pass": 28,
+          "previous": 27,
+          "identical": 44,
+          "gained": 1
+        }
+      },
+      "sg9b-xyz": {
+        "groups": {
+          "size": {
+            "n": 48,
+            "truncated": 0,
+            "schema_valid": 48,
+            "numeric_valid": 48,
+            "primary_pass": 10,
+            "previous": 10,
+            "identical": 11,
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "n": 12,
+            "truncated": 0,
+            "schema_valid": 12,
+            "numeric_valid": 12,
+            "primary_pass": 4,
+            "previous": 4,
+            "identical": 6,
+            "gained": 0,
+            "lost": 0
+          },
+          "depth": {
+            "n": 48,
+            "truncated": 0,
+            "schema_valid": 48,
+            "numeric_valid": 48,
+            "primary_pass": 8,
+            "previous": 8,
+            "identical": 15,
+            "gained": 1,
+            "lost": 1
+          },
+          "camera_rt": {
+            "n": 24,
+            "truncated": 0,
+            "schema_valid": 24,
+            "numeric_valid": 24,
+            "primary_pass": 0,
+            "previous": 0,
+            "identical": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "object_motion/simulation": {
+            "n": 12,
+            "truncated": 0,
+            "schema_valid": 12,
+            "numeric_valid": 12,
+            "primary_pass": 4,
+            "previous": 4,
+            "identical": 5,
+            "gained": 0,
+            "lost": 0
+          },
+          "object_motion/real": {
+            "n": 4,
+            "truncated": 0,
+            "schema_valid": 4,
+            "numeric_valid": 4,
+            "primary_pass": 0,
+            "previous": 0,
+            "identical": 3,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "total": {
+          "n": 148,
+          "schema_valid": 148,
+          "numeric_valid": 148,
+          "primary_pass": 26,
+          "previous": 26,
+          "identical": 40,
+          "gained": 1,
+          "lost": 1
+        }
+      },
+      "sg9b-ray": {
+        "groups": {
+          "size": {
+            "n": 48,
+            "truncated": 0,
+            "schema_valid": 48,
+            "numeric_valid": 48,
+            "primary_pass": 7,
+            "previous": 9,
+            "identical": 17,
+            "gained": 1,
+            "lost": 3
+          },
+          "focal": {
+            "n": 12,
+            "truncated": 0,
+            "schema_valid": 12,
+            "numeric_valid": 12,
+            "primary_pass": 2,
+            "previous": 2,
+            "identical": 5,
+            "gained": 0,
+            "lost": 0
+          },
+          "depth": {
+            "n": 48,
+            "truncated": 0,
+            "schema_valid": 48,
+            "numeric_valid": 48,
+            "primary_pass": 24,
+            "previous": 24,
+            "identical": 14,
+            "gained": 0,
+            "lost": 0
+          },
+          "camera_rt": {
+            "n": 24,
+            "truncated": 0,
+            "schema_valid": 24,
+            "numeric_valid": 24,
+            "primary_pass": 0,
+            "previous": 0,
+            "identical": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "object_motion/simulation": {
+            "n": 12,
+            "truncated": 0,
+            "schema_valid": 12,
+            "numeric_valid": 12,
+            "primary_pass": 3,
+            "previous": 3,
+            "identical": 6,
+            "gained": 0,
+            "lost": 0
+          },
+          "object_motion/real": {
+            "n": 4,
+            "truncated": 0,
+            "schema_valid": 4,
+            "numeric_valid": 4,
+            "primary_pass": 1,
+            "previous": 1,
+            "identical": 3,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "total": {
+          "n": 148,
+          "schema_valid": 148,
+          "numeric_valid": 148,
+          "primary_pass": 37,
+          "previous": 39,
+          "identical": 45,
+          "gained": 1,
+          "lost": 3
+        }
+      }
+    },
+    "flips": [
+      {
+        "case": "S01",
+        "model": "4B Ray + depth",
+        "criterion": "Depth",
+        "measure": "Depth",
+        "threshold": 25,
+        "unit": "%",
+        "first": 19.5796,
+        "second": 32.6207,
+        "transition": "loss",
+        "replay": true,
+        "repeat": "first",
+        "margin": 0.0
+      },
+      {
+        "case": "S02",
+        "model": "9B Parent",
+        "criterion": "Size X",
+        "measure": "max_axis",
+        "threshold": 25,
+        "unit": "%",
+        "first": 26.582,
+        "second": 24.7465,
+        "transition": "gain",
+        "replay": false,
+        "repeat": "first",
+        "margin": 0.0
+      },
+      {
+        "case": "S03",
+        "model": "9B Parent",
+        "criterion": "Size Z",
+        "measure": "max_axis",
+        "threshold": 25,
+        "unit": "%",
+        "first": 23.0462,
+        "second": 1296.7406,
+        "transition": "loss",
+        "replay": true,
+        "repeat": "first",
+        "margin": 0.0
+      },
+      {
+        "case": "S04",
+        "model": "9B Parent",
+        "criterion": "Size Y",
+        "measure": "max_axis",
+        "threshold": 25,
+        "unit": "%",
+        "first": 23.6285,
+        "second": 26.25,
+        "transition": "loss",
+        "replay": true,
+        "repeat": "first",
+        "margin": 0.125
+      },
+      {
+        "case": "S05",
+        "model": "9B Parent",
+        "criterion": "Rotation",
+        "measure": "Rotation",
+        "threshold": 2,
+        "unit": "°",
+        "first": 0.0,
+        "second": 2.003,
+        "transition": "loss",
+        "replay": true,
+        "repeat": "first",
+        "margin": 0.125
+      },
+      {
+        "case": "S06",
+        "model": "9B Full K",
+        "criterion": "Distance",
+        "measure": "Distance",
+        "threshold": 10,
+        "unit": "mm",
+        "first": 0.6284,
+        "second": 16.9178,
+        "transition": "loss",
+        "replay": true,
+        "repeat": "first",
+        "margin": 0.0
+      },
+      {
+        "case": "S07",
+        "model": "9B XYZ",
+        "criterion": "Depth",
+        "measure": "Depth",
+        "threshold": 25,
+        "unit": "%",
+        "first": 26.1054,
+        "second": 24.404,
+        "transition": "gain",
+        "replay": false,
+        "repeat": "first",
+        "margin": 0.0
+      },
+      {
+        "case": "S08",
+        "model": "9B XYZ",
+        "criterion": "Depth",
+        "measure": "Depth",
+        "threshold": 25,
+        "unit": "%",
+        "first": 22.2735,
+        "second": 27.4329,
+        "transition": "loss",
+        "replay": true,
+        "repeat": "first",
+        "margin": 0.125
+      },
+      {
+        "case": "S09",
+        "model": "9B Ray + depth",
+        "criterion": "Size Z",
+        "measure": "max_axis",
+        "threshold": 25,
+        "unit": "%",
+        "first": 25.1408,
+        "second": 22.2773,
+        "transition": "gain",
+        "replay": false,
+        "repeat": "first",
+        "margin": 0.0
+      },
+      {
+        "case": "S10",
+        "model": "9B Ray + depth",
+        "criterion": "Size X/Y",
+        "measure": "max_axis",
+        "threshold": 25,
+        "unit": "%",
+        "first": 25.4559,
+        "second": 23.9943,
+        "transition": "gain",
+        "replay": false,
+        "repeat": "first",
+        "margin": 0.0
+      },
+      {
+        "case": "S11",
+        "model": "9B Ray + depth",
+        "criterion": "Size X/Y",
+        "measure": "max_axis",
+        "threshold": 25,
+        "unit": "%",
+        "first": 23.9943,
+        "second": 25.4559,
+        "transition": "loss",
+        "replay": true,
+        "repeat": "first",
+        "margin": 0.0
+      },
+      {
+        "case": "S12",
+        "model": "9B Ray + depth",
+        "criterion": "Size X/Y",
+        "measure": "max_axis",
+        "threshold": 25,
+        "unit": "%",
+        "first": 25.4559,
+        "second": 23.9943,
+        "transition": "gain",
+        "replay": false,
+        "repeat": "first",
+        "margin": 0.0
+      }
+    ],
+    "replay": {
+      "n": 1184,
+      "12identical": 589,
+      "12same_verdict": 1172,
+      "12gain": 5,
+      "12loss": 7,
+      "23identical": 420,
+      "23same_verdict": 1168,
+      "23gain": 10,
+      "23loss": 6,
+      "13identical": 846,
+      "13same_verdict": 1180,
+      "13gain": 3,
+      "13loss": 1
+    }
   }
 }

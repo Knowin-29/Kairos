@@ -148,6 +148,18 @@ function bar(label, value, width, kind, note) {
 function control() {
   const s = data[suite],
     r = s.budgets.find((x) => x.pct === controlRate);
+  if (callsByWindow) {
+    const a=callsByWindow[suite][controlRate].signed, c=intervalsByWindow[suite][controlRate];
+    const headings=t(["Quota","20 steps","40 steps","Final","Calls","Successes"],["名额分配","20 步","40 步","最终","调用数","成功数"]);
+    const rows=[a.separate_quota,a.pooled_quota], initial=s.windows.reduce((v,w)=>v+w.passes[0],0);
+    $("poolRows").innerHTML="<thead><tr>"+headings.map(v=>'<th scope="col">'+v+"</th>").join("")+"</tr></thead><tbody>"+
+      rows.map((x,i)=>'<tr><th scope="row">'+t(["Separate","Pooled"],["分窗定额","共享总额"])[i]+"</th>"+
+       [...x.allocation,x.calls,fmt(initial+x.gain)+" / "+fmt(c.n)].map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("")+"</tbody>";
+    $("poolDetail").textContent=t("Success count · ", "成功数变化 ")+delta(c.extra)+
+      t("  /  change in attainable maximum ", "  /  理论上限变化 ")+delta(c.constraint)+
+      t("  /  reduction in assignment loss ", "  /  分配损失减少 ")+delta(c.assignment)+
+      t(". Success rate change ","。成功率变化 ")+c.pp.toFixed(2)+t(" pp, 95% CI ["," 个百分点，95% 区间 [")+c.ci95.map(v=>v.toFixed(2)).join(", ")+"]";
+  }
   pressed("suites", "suite", suite);
   pressed("controlRates", "rate", controlRate);
   const info = (n) =>
@@ -263,86 +275,74 @@ function bound() {
       " 次有害请求。",
   );
 }
+let factorResults, callsByWindow, intervalsByWindow;
+let selector = "augmented_ridge";
+const selectors = [
+  ["augmented_ridge", "Single ridge, same inputs", "同输入单回归"],
+  ["risk", "Failure risk, metadata", "元数据失败风险"],
+  ["signed", "Signed ridge, metadata", "元数据收益回归"],
+  ["metadata", "Factored, metadata", "仅元数据分解"],
+  ["frequency", "Change rate only", "仅估计变化率"],
+  ["direction", "Direction only", "仅估计变化方向"],
+  ["rescue", "Rescues only", "仅计算纠正"],
+  ["unconditional", "Two separate events", "独立估计两类变化"],
+  ["no_depth", "Omit depth input", "去掉显式深度"],
+  ["no_ray", "Omit absolute ray", "去掉射线绝对值"],
+  ["no_residual", "Omit projection error", "去掉投影偏差"],
+  ["no_aspect", "Omit log aspect ratio", "去掉框宽高比"],
+  ["no_direct", "Omit first estimate", "去掉首次预测"],
+  ["augmented_risk", "Failure risk, same inputs", "同输入失败风险"],
+];
 function locationChart() {
-  const g = data.geometry,
-    r = g.budgets.find((x) => x.pct === geoRate),
-    s = r.signed,
-    d = r.difficulty;
+  if (!factorResults) return;
+  const options = $("rankChoice");
+  options.replaceChildren(...selectors.map(([k,en,cn]) => new Option(t(en,cn), k)));
+  options.value = selector;
+  const g = data.geometry, r = factorResults.rotations["1"].quotas[geoRate],
+    s = r.methods.factored, d = r.methods[selector],
+    ref = g.budgets.find(row => row.pct === geoRate), gap = s.net - d.net;
   pressed("geoRates", "rate", geoRate);
   $("kCount").textContent = t(
     fmt(r.k) + " switches · " + fmt(g.n) + " targets",
     fmt(r.k) + " 次切换 · " + fmt(g.n) + " 个目标",
   );
-  const note = (metric) =>
-    t(
-      metric.rescues + " rescues − " + metric.harms + " harms",
-      metric.rescues + " 次纠正 − " + metric.harms + " 次受损",
-    );
-  const max = Math.max(s.net, d.net, r.random);
+  const note = m => t(m.rescues + " corrected − " + m.harms + " lost",
+                      "纠正 " + m.rescues + " 个，损失 " + m.harms + " 个");
+  const max = Math.max(s.net, d.net, ref.random);
   $("gain").innerHTML =
-    bar(t("Signed gain", "预期净收益"), delta(s.net), (s.net / max) * 100, "", note(s)) +
-    bar(t("Failure risk", "失败风险"), delta(d.net), (d.net / max) * 100, "risk", note(d)) +
-    bar(
-      t("Random", "随机排序"),
-      "+" + r.random.toFixed(1),
-      (r.random / max) * 100,
-      "random",
-      t("Expected net gain", "净增正确数的期望值"),
-    );
-  $("geoValue").textContent = delta(r.advantage);
+    bar(t("Factored gain", "分解收益"), delta(s.net), s.net / max * 100, "", note(s)) +
+    bar(options.selectedOptions[0].text, delta(d.net), d.net / max * 100, "risk", note(d)) +
+    bar(t("Random", "随机排序"), "+" + ref.random.toFixed(1), ref.random / max * 100,
+      "random", t("Expected net gain", "净增正确数的期望值"));
+  $("geoValue").textContent = delta(gap);
   $("geoDetail").textContent = t(
-    "more correct estimates at the same switch count. " +
-      (s.rescues - d.rescues) +
-      " extra rescues outweigh " +
-      (s.harms - d.harms) +
-      " extra harms.",
-    "个额外正确估计。相同的切换次数下，多纠正 " +
-      (s.rescues - d.rescues) +
-      " 例，同时多损失 " +
-      (s.harms - d.harms) +
-      " 例。",
-  );
-  const diff = "+" + g.comparison.pp.toFixed(2),
-    interval = "[" + g.comparison.ci.map((v) => v.toFixed(2)).join(", ") + "]";
-  $("geoCI").textContent =
-    geoRate === 10
-      ? t(
-          "Paired difference · " + diff + " pp, 95% CI " + interval,
-          "配对差值 " + diff + " 个百分点，95% 区间 " + interval,
-        )
-      : t(
-          "Total correct · " + fmt(g.direct + s.net) + " vs. " + fmt(g.direct + d.net),
-          "正确总数 · " + fmt(g.direct + s.net) + " 对 " + fmt(g.direct + d.net),
-        );
-  const cols = t(
-    ["Rate", "Switches", "Signed gain", "Failure risk", "Random", "Advantage"],
-    ["切换比例", "切换次数", "收益排序", "风险排序", "随机排序", "优势"],
-  );
-  $("breakdown").innerHTML =
-    "<thead><tr>" +
-    cols.map((x) => '<th scope="col">' + x + "</th>").join("") +
-    "</tr></thead><tbody>" +
-    g.budgets
-      .map(
-        (x) =>
-          '<tr><th scope="row">' +
-          x.pct +
-          "%</th>" +
-          [
-            fmt(x.k),
-            delta(x.signed.net),
-            delta(x.difficulty.net),
-            "+" + x.random.toFixed(1),
-            delta(x.advantage),
-          ]
-            .map((v) => "<td>" + v + "</td>")
-            .join("") +
-          "</tr>",
-      )
-      .join("") +
-    "</tbody>";
+    "correct centers relative to the selected ranking. " +
+      fmt(g.direct + s.net) + " vs. " + fmt(g.direct + d.net) + " at the same switch count.",
+    "个目标。相同切换次数下，分解收益定位正确 " +
+       fmt(g.direct + s.net) + " 个，对照组定位正确 " + fmt(g.direct + d.net) + " 个。");
+  if (geoRate === 10) {
+    const interval = d.ci95_pp.slice().reverse().map(v => (-v).toFixed(3)).join(", ");
+    $("geoCI").textContent = t("Difference in accuracy · ", "准确率差值 ") +
+      (-d.relative_pp).toFixed(3) + t(" pp, 95% CI ["," 个百分点，95% 区间 [") + interval + "]";
+  } else {
+    $("geoCI").textContent = t("Corrections · ", "纠正数差值 ") + delta(s.rescues - d.rescues) +
+       t("  /  Lost successes · ", "  /  损失数差值 ") + delta(s.harms - d.harms);
+  }
+  const cols = t(["Rate", "Switches", "Factored", "Selected", "Random", "Difference"],
+                 ["切换比例", "切换次数", "分解收益", "所选对照", "随机排序", "差值"]);
+  $("breakdown").innerHTML = "<thead><tr>" +
+    cols.map(x => '<th scope="col">' + x + "</th>").join("") + "</tr></thead><tbody>" +
+    g.budgets.map(x => {
+      const a=factorResults.rotations["1"].quotas[x.pct].methods;
+      return '<tr><th scope="row">' + x.pct + "%</th>" + [fmt(x.k), delta(a.factored.net),
+        delta(a[selector].net), "+" + x.random.toFixed(1), delta(a.factored.net-a[selector].net)]
+        .map(v => "<td>" + v + "</td>").join("") + "</tr>";
+    }).join("") + "</tbody>";
+  $("rotNet").textContent = [1,2,3,4].map(j => {
+     const m = factorResults.rotations[j].quotas[geoRate].methods;
+     return delta(m.factored.net-m[selector].net);
+  }).join("  /  ");
 }
-
 let parents, checkpoints,
   cameraRate = 10;
 function cameraStudy() {
@@ -544,6 +544,47 @@ $("panelModel").onchange=()=>{
 $("allItems").onclick=()=>{filtered=false;externalStudy()};
 $("clearItems").onclick=()=>{filtered=true;externalStudy()};
 
+let trainingStudy, alignedPrompt = true;
+function trainingResults() {
+  if (!trainingStudy) return;
+  const roster = trainingStudy.multiple_choice;
+  const mode = alignedPrompt ? "current" : "original";
+  const x = roster.cells["control-"+mode], y = roster.cells["format-"+mode];
+  const dif = roster.full.contrasts["training_"+mode];
+  const percent = z => z.toFixed(2) + "%";
+  const plus = z => (z>0?"+":"") + z.toFixed(2);
+  const ci = a => "[" + a.ci95.map(q=>q.toFixed(2)).join(", ") + "]";
+  const str = (obj, field) => Object.values(obj.tasks).reduce((sum,u)=>sum+u[field],0);
+  const columns=t(["Strict","Format","Option"],["严格分","格式复算","候选项分"]);
+  $("originalTest").setAttribute("aria-pressed",String(!alignedPrompt));
+  $("alignedTest").setAttribute("aria-pressed",String(alignedPrompt));
+  $("letterDelta").innerHTML = ["strict","wrapped","choice"].map((field,i)=>{
+    const v=dif[field];
+    return "<div><span>"+columns[i]+"</span><strong>"+percent(x.means[field])+" → "+percent(y.means[field])+
+      "</strong><small>"+plus(v.pp)+t(" pp "," 个百分点 ")+ci(v)+"</small></div>";
+  }).join("");
+  $("letterCompare").innerHTML = [x,y].map((item,i)=>{
+    const hits=str(item,"passes"), valid=5180-str(item,"invalid");
+    return '<div><b>'+t(["Prefixed target","Letter target"],["带前缀训练","单字母训练"])[i]+
+     '</b><code>'+(i===0?"Answer: B":"B")+'</code><span>'+fmt(valid)+t(" valid · "," 个格式合规 · ")+fmt(hits)+
+     t(" correct"," 个答对")+'</span><div class="format-line"><i style="width:'+(100*valid/5180)+'%"></i></div></div>';
+  }).join("");
+  const benches=["CV-Bench-local-all","BLINK-spatial5-val","ERQA-local-all","MMStar-local-all"];
+  const tab=(h,rows)=>'<thead><tr>'+h.map(u=>'<th scope="col">'+u+'</th>').join('')+
+    '</tr></thead><tbody>'+rows.map(row=>'<tr><th scope="row">'+row[0]+'</th>'+row.slice(1).map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody>';
+  $("letterTasks").innerHTML='<table>'+tab(t(["Strict","Prefix","Letter"],["严格分","前缀组","字母组"]),
+    benches.map((b,i)=>[["CV-Bench","BLINK","ERQA","MMStar"][i],percent(x.tasks[b].pct),percent(y.tasks[b].pct)]))+'</table>';
+  $("letterInfo").textContent=t("Counts pool 5,180 responses. Brackets give 95% paired intervals across image groups. The earlier aligned pass scored 2.84% on the original weights. The matched rerun scores 2.74%.",
+    "计数汇总 5,180 份回答。括号内为按图像分组的配对 95% 区间。原权重在统一题面上的历史严格分为 2.84%，同轮复跑为 2.74%。");
+  const locations=trainingStudy.locations;
+  $("letterInternal").innerHTML=tab(t(["Task","Prefix","Letter","Difference (pp)"],["任务","前缀组","字母组","差值（百分点）"]),
+   ["with_k","no_k","paired","general"].map((key,i)=>[t(["With K","Without K","Both conditions","General"],["提供内参","隐藏内参","两种条件合计","通用题"])[i],
+     ...["control","format"].map(v=>fmt(locations[v].metrics[key].passes)+" / "+fmt(locations[v].metrics[key].n)),plus(locations.contrast[key].delta_pp)]));
+  const type=n=>zh?n.replace("Size","尺寸").replace("Depth","深度").replace("Rotation","旋转").replace("Distance","距离"):n;
+  $("transitionRows").innerHTML=tab(t(["Case","Measure","Limit","First","Second","Third"],["编号","指标","阈值","首轮","次轮","第三轮"]),
+   trainingStudy.flips.map(r=>[r.case,type(r.criterion),r.threshold+r.unit,r.first.toFixed(3),r.second.toFixed(3),r.replay?t("Pass","通过"):t("Fail","失分")]));
+}
+
 function redraw() {
   document.documentElement.lang = zh ? "zh-Hans" : "en";
   document.title = t(
@@ -560,6 +601,7 @@ function redraw() {
     locationChart();
     cameraStudy();
     externalStudy();
+    trainingResults();
   }
 }
 $("language").onclick = () => {
@@ -622,6 +664,16 @@ async function start() {
   const results = matched
     ? JSON.parse(matched.textContent)
     : await fetch("data/comparison.json").then((response) => response.json());
+  trainingStudy=results.training_format;
+  $("alignedTest").onclick=()=>{alignedPrompt=true;trainingResults();};
+  $("originalTest").onclick=()=>{alignedPrompt=false;trainingResults();};
+  callsByWindow=results.window_pool;
+  intervalsByWindow=results.window_intervals;
+  factorResults = results.factored;
+  $("rankChoice").onchange = () => {
+    selector = $("rankChoice").value;
+    locationChart();
+  };
   physicalResults = results.spatial_counts;
   externalResults = results.external;
   checkpoints = results.checkpoints;

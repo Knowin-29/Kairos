@@ -49,7 +49,9 @@ def batches(part, kind, mb):
         yield bucket
 
 
-def inputs(arm, kind):
+def inputs(arm, kind, layout="current"):
+    if layout not in ("current", "original"):
+        raise ValueError("Unknown external prompt layout")
     path = D / ("external.jsonl" if kind == "external" else "evaluation.jsonl")
     data = list(rows(path))
     assert len(data) == len({r["id"] for r in data}) and data
@@ -57,7 +59,9 @@ def inputs(arm, kind):
         assert len(r["messages"]) == 1 and r["messages"][0]["role"] == "user"
         if kind == "external":
             p = r["messages"][0]
-            p["content"], r["codes"], r["flags"] = panel(r["task"], p["content"])
+            normalized, r["codes"], r["flags"] = panel(r["task"], p["content"])
+            if layout == "current":
+                p["content"] = normalized
         elif r["task"] == "location":
             p = r["messages"][0]
             assert p["content"].count(XYZ) == 1
@@ -132,7 +136,8 @@ def go():
         eos_token_id=p.tokenizer.convert_tokens_to_ids("<|im_end|>"),
     )
     m = meta("hold", "generic", "ext")
-    data = inputs(arm, kind)
+    layout = os.getenv("KAIROS_LAYOUT", "current") if kind == "external" else "current"
+    data = inputs(arm, kind, layout)
     ids = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
     part = data[rank::world]
     file = out / f"pred-{rank}.jsonl"
@@ -186,6 +191,7 @@ def go():
             out / "complete.json",
             dict(
                 kind=kind,
+                layout=layout,
                 protocol="paired-option-v2" if kind == "external" else "location-v1",
                 model=key,
                 arm=arm,
