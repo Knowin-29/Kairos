@@ -303,10 +303,55 @@
 </div>
 <div class="tablewrap"><table><thead><tr><th><span data-zh="模型">Model</span></th><th><span data-zh="设置">Arm</span></th><th><span data-zh="无内参">Without K</span></th><th><span data-zh="有内参">With K</span></th><th><span data-zh="通用题">General</span></th><th><span data-zh="变化百分点 [95% 区间]">Change in pp [95% CI]</span></th></tr></thead><tbody><tr><td>4B</td><td><span data-zh="基座">Parent</span></td><td>0</td><td>0</td><td>493</td><td>+0.00 [0.00, 0.00]</td></tr>
 <tr><td>4B</td><td><span data-zh="全量 K">Full K</span></td><td>761</td><td>809</td><td>616</td><td>+4.79 [2.20, 7.39]</td></tr>
-<tr><td>9B</td><td><span data-zh="基座">Parent</span></td><td>77</td><td>158</td><td>625</td><td>+8.08 [6.29, 9.98]</td></tr></tbody></table></div>
+<tr><td>4B</td><td><span data-zh="XYZ">XYZ</span></td><td>771</td><td>770</td><td>613</td><td>-0.10 [-1.50, 1.30]</td></tr>
+<tr><td>4B</td><td><span data-zh="射线与深度">Ray + depth</span></td><td>752</td><td>798</td><td>615</td><td>+4.59 [2.20, 7.09]</td></tr>
+<tr><td>9B</td><td><span data-zh="基座">Parent</span></td><td>77</td><td>158</td><td>625</td><td>+8.08 [6.29, 9.98]</td></tr>
+<tr><td>9B</td><td><span data-zh="全量 K">Full K</span></td><td>670</td><td>866</td><td>628</td><td>+19.56 [16.37, 22.75]</td></tr>
+<tr><td>9B</td><td><span data-zh="XYZ">XYZ</span></td><td>797</td><td>834</td><td>630</td><td>+3.69 [1.80, 5.59]</td></tr>
+<tr><td>9B</td><td><span data-zh="射线与深度">Ray + depth</span></td><td>756</td><td>807</td><td>627</td><td>+5.09 [2.40, 7.68]</td></tr></tbody></table></div>
 <p class="note"><span data-zh="两种定位条件分别使用同一批 1,002 个场景，通用题共 642 道。最后一列是同一行加入内参后的定位成功率变化。">Location counts use the same 1,002 scenes in each condition. General counts use 642 questions. The last column measures the effect of adding K within each row.</span></p>
+<p class="note"><span data-zh="9B 全量内参组请求 100 次时，收益排序答对 710 个，风险排序答对 692 个。收益排序多纠正 7 个错误，少损失 11 个原本正确的答案。">At 100 requests on the 9B Full K checkpoint, gain ranking reaches 710 correct estimates. Risk ranking reaches 692. Gain ranking rescues seven more misses and loses 11 fewer correct answers.</span></p>
+<details><summary><span data-zh="方向、深度与三维定位通过率">Direction, depth and the 3D pass criterion</span></summary>
+<p class="note"><span data-zh="射线与深度组的射线误差中位数在 4B、9B 上分别下降 10.9% 和 16.4%。最终定位还取决于深度。每行覆盖 2,004 次定位。中心和深度误差均除以真实深度，误差取有效预测的中位数。">Predicting ray and depth reduces the median ray error by 10.9% for 4B and 16.4% for 9B. Success also depends on depth. Each row covers 2,004 prompts. Center and depth errors are relative to true depth. Errors are medians over valid responses.</span></p>
+<div class="tablewrap"><table><thead><tr><th><span data-zh="模型">Model</span></th><th><span data-zh="设置">Arm</span></th><th><span data-zh="有效">Valid</span></th><th><span data-zh="正确">Correct</span></th><th><span data-zh="通过率（%）">Pass (%)</span></th><th><span data-zh="中心误差">Center</span></th><th><span data-zh="深度误差">Depth</span></th><th><span data-zh="射线误差">Ray</span></th></tr></thead><tbody><tr><td>4B</td><td><span data-zh="基座">Parent</span></td><td>48</td><td>0</td><td>0.00</td><td>0.47034</td><td>0.23782</td><td>0.38799</td></tr>
+<tr><td>4B</td><td><span data-zh="全量 K">Full K</span></td><td>2004</td><td>1570</td><td>78.34</td><td>0.05312</td><td>0.04907</td><td>0.01029</td></tr>
+<tr><td>4B</td><td><span data-zh="XYZ">XYZ</span></td><td>2004</td><td>1541</td><td>76.90</td><td>0.05555</td><td>0.05110</td><td>0.01099</td></tr>
+<tr><td>4B</td><td><span data-zh="射线与深度">Ray + depth</span></td><td>2004</td><td>1550</td><td>77.35</td><td>0.05333</td><td>0.04905</td><td>0.00979</td></tr>
+<tr><td>9B</td><td><span data-zh="基座">Parent</span></td><td>2004</td><td>235</td><td>11.73</td><td>0.25093</td><td>0.22858</td><td>0.06786</td></tr>
+<tr><td>9B</td><td><span data-zh="全量 K">Full K</span></td><td>2004</td><td>1536</td><td>76.65</td><td>0.05149</td><td>0.04590</td><td>0.00847</td></tr>
+<tr><td>9B</td><td><span data-zh="XYZ">XYZ</span></td><td>2004</td><td>1631</td><td>81.39</td><td>0.04841</td><td>0.04386</td><td>0.00958</td></tr>
+<tr><td>9B</td><td><span data-zh="射线与深度">Ray + depth</span></td><td>2004</td><td>1563</td><td>77.99</td><td>0.04848</td><td>0.04530</td><td>0.00801</td></tr></tbody></table></div>
+</details>
+<p class="note"><span data-zh="4B · 固定内参覆盖率，从 XYZ 改用射线与深度后，2,004 次定位中有 216 次由错转对、207 次由对转错。成功率变化为 +0.45 [-2.10, 2.99] 个百分点。">4B · Switching from XYZ to ray and depth at matched camera exposure changed 216 failures to passes and 207 passes to failures across 2,004 prompts. The change was +0.45 [-2.10, 2.99] percentage points.</span></p>
+<p class="note"><span data-zh="9B · 固定内参覆盖率，从 XYZ 改用射线与深度后，2,004 次定位中有 156 次由错转对、224 次由对转错。成功率变化为 -3.39 [-5.69, -1.10] 个百分点。">9B · Switching from XYZ to ray and depth at matched camera exposure changed 156 failures to passes and 224 passes to failures across 2,004 prompts. The change was -3.39 [-5.69, -1.10] percentage points.</span></p>
 <details><summary><span data-zh="训练记录 · 每组 200,064 条样本，521 步">Training · 521 updates on 200,064 examples per run</span></summary>
-<div class="tablewrap"><table><thead><tr><th><span data-zh="模型">Model</span></th><th><span data-zh="设置">Arm</span></th><th><span data-zh="卡数">GPUs</span></th><th><span data-zh="累积次数">Accumulation</span></th><th><span data-zh="末步损失">Final loss</span></th><th><span data-zh="峰值 GiB">Peak GiB</span></th></tr></thead><tbody><tr><td>4B</td><td><span data-zh="全量 K">Full K</span></td><td>8</td><td>12</td><td>0.4333</td><td>13.77</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th><span data-zh="模型">Model</span></th><th><span data-zh="设置">Arm</span></th><th><span data-zh="卡数">GPUs</span></th><th><span data-zh="累积次数">Accumulation</span></th><th><span data-zh="末步损失">Final loss</span></th><th><span data-zh="峰值 GiB">Peak GiB</span></th></tr></thead><tbody><tr><td>4B</td><td><span data-zh="全量 K">Full K</span></td><td>8</td><td>12</td><td>0.4333</td><td>13.77</td></tr>
+<tr><td>4B</td><td><span data-zh="XYZ">XYZ</span></td><td>2</td><td>48</td><td>0.4395</td><td>37.51</td></tr>
+<tr><td>4B</td><td><span data-zh="射线与深度">Ray + depth</span></td><td>2</td><td>48</td><td>0.4846</td><td>37.51</td></tr>
+<tr><td>9B</td><td><span data-zh="全量 K">Full K</span></td><td>4</td><td>24</td><td>0.4210</td><td>49.66</td></tr>
+<tr><td>9B</td><td><span data-zh="XYZ">XYZ</span></td><td>4</td><td>24</td><td>0.4291</td><td>49.66</td></tr>
+<tr><td>9B</td><td><span data-zh="射线与深度">Ray + depth</span></td><td>4</td><td>24</td><td>0.4682</td><td>49.66</td></tr></tbody></table></div>
+</details>
+<details><summary><span data-zh="5,180 道选择题的准确率（%）">Multiple-choice accuracy on 5,180 questions (%)</span></summary>
+<p class="note"><span data-zh="主评分只接受单个选项字母。平均值对四套题等权计算。">Primary scoring accepts one letter. Each of the four datasets has equal weight in the mean.</span></p>
+<div class="tablewrap"><table><thead><tr><th><span data-zh="模型">Model</span></th><th><span data-zh="设置">Arm</span></th><th>CV-Bench</th><th>BLINK</th><th>ERQA</th><th>MMStar</th><th><span data-zh="平均">Mean</span></th></tr></thead><tbody><tr><td>4B</td><td><span data-zh="基座">Parent</span></td><td>0.00</td><td>0.00</td><td>29.00</td><td>42.47</td><td>17.87</td></tr>
+<tr><td>4B</td><td><span data-zh="全量 K">Full K</span></td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td></tr>
+<tr><td>4B</td><td><span data-zh="XYZ">XYZ</span></td><td>5.12</td><td>19.63</td><td>19.50</td><td>15.73</td><td>14.99</td></tr>
+<tr><td>4B</td><td><span data-zh="射线与深度">Ray + depth</span></td><td>19.71</td><td>33.96</td><td>9.25</td><td>33.27</td><td>24.05</td></tr>
+<tr><td>9B</td><td><span data-zh="基座">Parent</span></td><td>6.29</td><td>15.42</td><td>45.00</td><td>69.80</td><td>34.13</td></tr>
+<tr><td>9B</td><td><span data-zh="全量 K">Full K</span></td><td>0.19</td><td>3.43</td><td>26.75</td><td>0.00</td><td>7.59</td></tr>
+<tr><td>9B</td><td><span data-zh="XYZ">XYZ</span></td><td>0.72</td><td>1.56</td><td>23.00</td><td>0.00</td><td>6.32</td></tr>
+<tr><td>9B</td><td><span data-zh="射线与深度">Ray + depth</span></td><td>0.08</td><td>0.00</td><td>29.50</td><td>0.00</td><td>7.39</td></tr></tbody></table></div>
+<p class="note"><span data-zh="在相同回答上复算。单个字母可带括号或 Answer 前缀。这项事后分析保留全部题目，无效回答仍计入分母。">The same responses, rescored with one change. A letter may also appear inside parentheses or after an Answer prefix. This post hoc check retains every question, including invalid responses.</span></p>
+<div class="tablewrap"><table><thead><tr><th><span data-zh="模型">Model</span></th><th><span data-zh="设置">Arm</span></th><th>CV-Bench</th><th>BLINK</th><th>ERQA</th><th>MMStar</th><th><span data-zh="平均">Mean</span></th></tr></thead><tbody><tr><td>4B</td><td><span data-zh="基座">Parent</span></td><td>15.20</td><td>14.49</td><td>29.00</td><td>42.87</td><td>25.39</td></tr>
+<tr><td>4B</td><td><span data-zh="全量 K">Full K</span></td><td>42.99</td><td>64.64</td><td>41.50</td><td>64.53</td><td>53.42</td></tr>
+<tr><td>4B</td><td><span data-zh="XYZ">XYZ</span></td><td>17.63</td><td>42.83</td><td>31.00</td><td>62.00</td><td>38.37</td></tr>
+<tr><td>4B</td><td><span data-zh="射线与深度">Ray + depth</span></td><td>21.23</td><td>41.28</td><td>9.25</td><td>63.27</td><td>33.76</td></tr>
+<tr><td>9B</td><td><span data-zh="基座">Parent</span></td><td>54.36</td><td>66.51</td><td>45.00</td><td>70.00</td><td>58.97</td></tr>
+<tr><td>9B</td><td><span data-zh="全量 K">Full K</span></td><td>84.53</td><td>65.73</td><td>43.75</td><td>69.07</td><td>65.77</td></tr>
+<tr><td>9B</td><td><span data-zh="XYZ">XYZ</span></td><td>85.44</td><td>65.26</td><td>41.00</td><td>69.00</td><td>65.18</td></tr>
+<tr><td>9B</td><td><span data-zh="射线与深度">Ray + depth</span></td><td>86.01</td><td>66.67</td><td>43.25</td><td>69.53</td><td>66.37</td></tr></tbody></table></div>
+<p class="note"><span data-zh="4B 全量内参组的回答均带有字母之外的内容。允许 Answer 前缀后可以读出 3,953 个选项，其中 2,683 个正确。四套题的准确率等权平均为 53.42%。">4B Full K produces no bare letters. Accepting the Answer prefix makes 3,953 choices readable, of which 2,683 match the key. Averaging the four dataset accuracies gives 53.42%.</span></p>
 </details>
 <a class="textlink" href="https://github.com/Knowin-29/Kairos/blob/main/docs/results.md#camera-exposure-and-representation"><span data-zh="逐项查看对照结果 ↗">Read the comparisons ↗</span></a>
 </section>

@@ -959,6 +959,22 @@ footer .brand {
   margin-top: 16px;
   line-height: 1.55;
 }
+#cameraBars.diverging .track {
+  position: relative;
+}
+#cameraBars.diverging .track::after {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  content: "";
+  width: 1px;
+  background: var(--muted);
+}
+#cameraBars.diverging .track i {
+  margin-left: 50%;
+}
+#cameraBars.diverging .track .negative {
+  transform: translateX(-100%);
+}
 #cameraBars .negative {
   background: #a2583c;
 }

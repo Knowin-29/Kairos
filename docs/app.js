@@ -400,7 +400,9 @@ function cameraStudy() {
     "为 " + fmt(e.n) + " 个场景中的 " + r.k + " 个提供内参",
   );
   const m = Math.max(Math.abs(r.signed.net), Math.abs(r.difficulty.net), Math.abs(r.uniform), 1);
-  const signedWidth = (n) => (100 * Math.abs(n)) / m;
+  const mixed = Math.min(r.signed.net, r.difficulty.net, r.uniform) < 0;
+  $("cameraBars").classList.toggle("diverging", mixed);
+  const signedWidth = (n) => ((mixed ? 50 : 100) * Math.abs(n)) / m;
   const style = (n, kind) => (n < 0 ? "negative" : n === 0 ? "zero" : kind);
   function bars(name, z, kind) {
     return bar(
@@ -419,7 +421,7 @@ function cameraStudy() {
     bars(t("Failure risk", "失败风险"), r.difficulty, "risk") +
     bar(
       t("Random", "随机排序"),
-      (r.uniform > 0 ? "+" : "") + r.uniform.toFixed(1),
+      (r.uniform > 0 ? "+" : "") + r.uniform.toFixed(Math.abs(r.uniform) < 0.1 ? 2 : 1),
       signedWidth(r.uniform),
       style(r.uniform, "random"),
       t("Expected net gain", "预期净增正确数"),

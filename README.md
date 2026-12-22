@@ -32,7 +32,11 @@ A ranking learned on 96 separate scenes selects 100 of 1,002 scenes for a second
 
 **4B after one training pass.** The full-exposure model returns valid locations for all 2,004 prompts. Supplying camera intrinsics raises the pass count from **761 to 809** on 1,002 scenes. With 100 requests, signed gain reaches 780 correct answers and risk ranking reaches 768. [Explore all four request budgets ↗](https://knowin-29.github.io/Kairos/?checkpoint=4b-control#camera-study)
 
+**Where do the extra answers come from?** On the 9B model trained with full camera exposure, the same 100 requests yield **710 correct estimates with gain ranking and 692 with risk ranking**. Seven extra rescues and 11 avoided losses account for the difference. [Compare both rankings ↗](https://knowin-29.github.io/Kairos/?checkpoint=9b-control#camera-study)
+
 Full K supplies camera intrinsics on all 35,000 center examples. XYZ supplies them on half, and Ray + depth keeps those same inputs while changing the target. The 4B exposure comparison also changes the grouping of examples within microbatches. Both representation arms use the same grouping.
+
+**Direction and distance.** Predicting ray and depth reduces median ray error by **10.9% at 4B** and **16.4% at 9B** relative to XYZ. On the full 3D criterion, the ray output passes nine more prompts at 4B, while XYZ passes 68 more at 9B. [Inspect the paired changes and error medians](docs/results.md#ray-accuracy-and-3d-localization).
 
 Correct responses for each checkpoint on 1,002 matched scenes per condition and 642 general questions.
 
@@ -40,7 +44,29 @@ Correct responses for each checkpoint on 1,002 matched scenes per condition and 
 | --- | --- | ---: | ---: | ---: |
 | 4B | Parent | 0 | 0 | 493 |
 | 4B | Full K | 761 | 809 | 616 |
+| 4B | XYZ | 771 | 770 | 613 |
+| 4B | Ray + depth | 752 | 798 | 615 |
 | 9B | Parent | 77 | 158 | 625 |
+| 9B | Full K | 670 | 866 | 628 |
+| 9B | XYZ | 797 | 834 | 630 |
+| 9B | Ray + depth | 756 | 807 | 627 |
+
+### [How much does the answer format matter?](docs/results.md#what-changes-when-the-answer-has-a-wrapper)
+
+Each checkpoint answers 5,180 multiple-choice questions. The primary rule counts only a single option letter. A second, post hoc pass accepts an unambiguous letter in parentheses or with an Answer prefix. Both means weight CV-Bench, BLINK, ERQA and MMStar equally and retain every question.
+
+| Model | Arm | Strict mean (%) | Wrapper mean (%) | Strict invalid | Wrapper invalid |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 4B | Parent | 17.87 | 25.39 | 3,869 | 3,215 |
+| 4B | Full K | 0.00 | 53.42 | 5,180 | 1,227 |
+| 4B | XYZ | 14.99 | 38.37 | 4,197 | 2,516 |
+| 4B | Ray + depth | 24.05 | 33.76 | 3,249 | 2,452 |
+| 9B | Parent | 34.13 | 58.97 | 3,015 | 988 |
+| 9B | Full K | 7.59 | 65.77 | 4,922 | 60 |
+| 9B | XYZ | 6.32 | 65.18 | 4,941 | 31 |
+| 9B | Ray + depth | 7.39 | 66.37 | 4,922 | 21 |
+
+4B Full K returns no bare letters. The same predictions yield **2,683 correct choices** once the scorer accepts the Answer prefix. The 53.42% mean gives each dataset equal weight. [Reproduce both scores](docs/reproduction.md#option-letter-formats).
 
 ## Quick start
 

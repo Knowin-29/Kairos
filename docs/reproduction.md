@@ -147,3 +147,20 @@ The launcher uses four examples per rank per microbatch. Each optimizer step cov
 | Spatial 9B | control, xyz, ray | 4 | 24 | 384 |
 
 The two representation arms share a layout within each model family. The 4B control comparison also changes microbatch grouping. Each run makes 521 updates over 200,064 examples. Set `NPROC` and `MICRO` together to adapt the layout. Verify divisibility by their product before launch and record both values with the result.
+
+## Option letter formats
+
+The main score requires one complete option letter. Inspect the same saved answers with a second rule that also accepts parentheses, an `Answer:` prefix or both. This check matches the full response, ignores case and trims surrounding whitespace. Truncated answers, multiple letters and extra prose count as misses. We fixed these patterns after inspecting 9B outputs and used them unchanged for the 4B panel. The primary score stays in `metrics.json`.
+
+```bash
+for size in 4b 9b; do
+    panel="$KAIROS_OUT/train-kairos-external-$size-public-v1-001"
+    for arm in base control xyz ray; do
+        python -m kairos.vlm.choice "$panel/$arm" --data "$KAIROS_DATA"
+    done
+done
+```
+
+In each `format_sensitivity.json`, `recovered` counts newly readable answers and `recovered_right` counts how many match the key. The change in invalid responses must equal `recovered`. The change in correct responses must equal `recovered_right`. Compute accuracy on every question, then average the four dataset accuracies with equal weights. The 148 spatial prompts use separate task-specific criteria and do not enter the four-dataset mean.
+
+Run `python -m unittest discover -s tests -v` to verify the reported aggregates, direction of each paired comparison, training layouts and scoring code on CPU.

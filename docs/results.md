@@ -135,7 +135,12 @@ Full K supplies camera intrinsics on all 35,000 center examples. XYZ supplies th
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 4B | Parent | 0 | 0 | 0 | 0 | 1956 | 493 | +0.00 [0.00, 0.00] |
 | 4B | Full K | 761 | 809 | 112 | 64 | 0 | 616 | +4.79 [2.20, 7.39] |
+| 4B | XYZ | 771 | 770 | 26 | 27 | 0 | 613 | -0.10 [-1.50, 1.30] |
+| 4B | Ray + depth | 752 | 798 | 99 | 53 | 0 | 615 | +4.59 [2.20, 7.09] |
 | 9B | Parent | 77 | 158 | 88 | 7 | 0 | 625 | +8.08 [6.29, 9.98] |
+| 9B | Full K | 670 | 866 | 249 | 53 | 0 | 628 | +19.56 [16.37, 22.75] |
+| 9B | XYZ | 797 | 834 | 66 | 29 | 0 | 630 | +3.69 [1.80, 5.59] |
+| 9B | Ray + depth | 756 | 807 | 117 | 66 | 0 | 627 | +5.09 [2.40, 7.68] |
 
 ### Requesting camera information
 
@@ -145,7 +150,12 @@ Net changes in correct answers at 100 requests use fixed rankings from a separat
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 4B | Parent | 0.0 | 0.0 | 0.0 | 100 | 0.0 | +0.00 [0.00, 0.00] |
 | 4B | Full K | 4.8 | 7.0 | 19.0 | 100 | 19.0 | +1.20 [-0.20, 2.59] |
+| 4B | XYZ | -0.1 | 2.0 | -5.0 | 100 | -5.0 | -0.70 [-1.50, 0.00] |
+| 4B | Ray + depth | 4.6 | 13.0 | 4.0 | 100 | 4.0 | -0.90 [-2.10, 0.30] |
 | 9B | Parent | 8.1 | 9.0 | 15.0 | 100 | 15.0 | +0.60 [-0.20, 1.50] |
+| 9B | Full K | 19.6 | 22.0 | 40.0 | 100 | 40.0 | +1.80 [0.10, 3.49] |
+| 9B | XYZ | 3.7 | 0.0 | 8.0 | 100 | 8.0 | +0.80 [-0.10, 1.70] |
+| 9B | Ray + depth | 5.1 | 8.0 | 10.0 | 100 | 10.0 | +0.20 [-1.00, 1.40] |
 
 At 100 requests, signed gain recovers 27 misses and loses eight original successes. Risk ranking recovers 16 and loses nine. The difference is 12 correct answers, or 1.20 percentage points (95% CI [−0.20, 2.59]). The interval includes zero. At 501 requests, risk recovers four more answers on net. The table shows why request volume matters even when both rankings stay fixed.
 
@@ -156,6 +166,52 @@ At 100 requests, signed gain recovers 27 misses and loses eight original success
 | 200 | 36 | 21 | 797 | 782 |
 | 501 | 46 | 50 | 807 | 811 |
 
+**Spatial 9B after full exposure.** At 100 requests, gain ranking corrects 44 misses and costs four initial successes. Risk ranking corrects 37 and costs 15. The 18-answer advantage comes from seven extra rescues and 11 fewer losses. It corresponds to 1.80 percentage points [0.10, 3.49] across the 1,002 scenes. Intervals apply to each exploratory comparison separately.
+
+### Paired changes across checkpoints
+
+Each contrast subtracts the second arm from the first. Both prompts for a scene stay together during resampling. Intervals condition on one fitted checkpoint per arm.
+
+| Model | Contrast | Subset | Items | Rescued | Lost | Change in pp [95% CI] |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 4B | XYZ vs. Full K | Without K | 1002 | 76 | 66 | +1.00 [-1.30, 3.29] |
+| 4B | XYZ vs. Full K | With K | 1002 | 62 | 101 | -3.89 [-6.39, -1.49] |
+| 4B | XYZ vs. Full K | Pooled | 2004 | 138 | 167 | -1.45 [-3.34, 0.40] |
+| 4B | XYZ vs. Full K | General | 642 | 14 | 17 | -0.47 [-2.18, 1.25] |
+| 4B | Ray + depth vs. XYZ | Without K | 1002 | 93 | 112 | -1.90 [-4.79, 1.00] |
+| 4B | Ray + depth vs. XYZ | With K | 1002 | 123 | 95 | +2.79 [-0.10, 5.69] |
+| 4B | Ray + depth vs. XYZ | Pooled | 2004 | 216 | 207 | +0.45 [-2.10, 2.99] |
+| 4B | Ray + depth vs. XYZ | General | 642 | 15 | 13 | +0.31 [-1.25, 1.87] |
+| 9B | XYZ vs. Full K | Without K | 1002 | 185 | 58 | +12.67 [9.68, 15.67] |
+| 9B | XYZ vs. Full K | With K | 1002 | 47 | 79 | -3.19 [-5.39, -1.00] |
+| 9B | XYZ vs. Full K | Pooled | 2004 | 232 | 137 | +4.74 [2.69, 6.69] |
+| 9B | XYZ vs. Full K | General | 642 | 10 | 8 | +0.31 [-0.93, 1.56] |
+| 9B | Ray + depth vs. XYZ | Without K | 1002 | 66 | 107 | -4.09 [-6.69, -1.40] |
+| 9B | Ray + depth vs. XYZ | With K | 1002 | 90 | 117 | -2.69 [-5.59, 0.10] |
+| 9B | Ray + depth vs. XYZ | Pooled | 2004 | 156 | 224 | -3.39 [-5.69, -1.10] |
+| 9B | Ray + depth vs. XYZ | General | 642 | 6 | 9 | -0.47 [-1.71, 0.63] |
+
+**9B under partial camera exposure.** Training on half of the center examples with intrinsics instead of all of them recovers 127 additional correct estimates when intrinsics are absent at test time. Supplying them at test time favors full exposure by 32. With the two conditions equally represented, half exposure yields 95 additional successes in 2,004 prompts.
+
+### Ray accuracy and 3D localization
+
+Both representations return valid answers on all 2,004 prompts per checkpoint. Switching from XYZ to ray and depth reduces median ray error by 10.9% at 4B and 16.4% at 9B. At 4B, nine additional estimates fall inside the 3D threshold, a change of 0.45 percentage points [−2.10, 2.99]. At 9B, XYZ places 68 more estimates inside the threshold. Median relative depth error is lower for XYZ at 9B. Direction alone cannot determine whether the center passes.
+
+The three errors are medians over valid prompts. Center error is Euclidean distance divided by true depth. Depth error is absolute depth error divided by true depth. Ray error is the Euclidean distance between predicted and reference pairs of normalized camera coordinates. The pass rate always uses 2,004 prompts.
+
+| Model | Arm | Valid | Correct | Pass (%) | Center | Depth | Ray |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4B | Parent | 48 | 0 | 0.00 | 0.47034 | 0.23782 | 0.38799 |
+| 4B | Full K | 2004 | 1570 | 78.34 | 0.05312 | 0.04907 | 0.01029 |
+| 4B | XYZ | 2004 | 1541 | 76.90 | 0.05555 | 0.05110 | 0.01099 |
+| 4B | Ray + depth | 2004 | 1550 | 77.35 | 0.05333 | 0.04905 | 0.00979 |
+| 9B | Parent | 2004 | 235 | 11.73 | 0.25093 | 0.22858 | 0.06786 |
+| 9B | Full K | 2004 | 1536 | 76.65 | 0.05149 | 0.04590 | 0.00847 |
+| 9B | XYZ | 2004 | 1631 | 81.39 | 0.04841 | 0.04386 | 0.00958 |
+| 9B | Ray + depth | 2004 | 1563 | 77.99 | 0.04848 | 0.04530 | 0.00801 |
+
+The 4B XYZ checkpoint illustrates how the population of correctable errors changes. Adding K repairs 26 answers and costs 27. With a budget of 100, signed gain selects two repairs and seven losses. Risk selects four repairs and two losses. The same rankings favor different assignments as the checkpoint changes.
+
 ### Training traces
 
 Each run uses 521 optimizer updates on 200,064 examples. Four examples per rank and the accumulation counts below yield a global batch of 384. Loss and gradient norm come from the last update. Memory is the peak allocation on rank zero.
@@ -163,5 +219,59 @@ Each run uses 521 optimizer updates on 200,064 examples. Four examples per rank 
 | Model | Arm | GPUs | Accum. | Tokens | Supervised | Loss | Grad. norm | GiB | GPU h |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 4B | Full K | 8 | 12 | 127,066,558 | 4,765,198 | 0.4333 | 1.842 | 13.77 | 21.04 |
+| 4B | XYZ | 2 | 48 | 126,083,526 | 4,765,198 | 0.4395 | 1.752 | 37.51 | 17.23 |
+| 4B | Ray + depth | 2 | 48 | 127,300,732 | 5,037,404 | 0.4846 | 1.955 | 37.51 | 17.23 |
+| 9B | Full K | 4 | 24 | 127,066,558 | 4,765,198 | 0.4210 | 1.617 | 49.66 | 28.13 |
+| 9B | XYZ | 4 | 24 | 126,083,526 | 4,765,198 | 0.4291 | 1.454 | 49.66 | 28.23 |
+| 9B | Ray + depth | 4 | 24 | 127,300,732 | 5,037,404 | 0.4682 | 1.487 | 49.66 | 28.19 |
+
+### Four benchmark snapshots
+
+Each row covers 2,638 CV-Bench questions, 642 BLINK questions on five spatial tasks, 400 ERQA questions and 1,500 MMStar questions. We count a complete single-letter response as correct when it matches the key. The last column averages the four percentages with equal weight.
+
+| Model | Arm | CV-Bench | BLINK | ERQA | MMStar | Mean |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 4B | Parent | 0.00 | 0.00 | 29.00 | 42.47 | 17.87 |
+| 4B | Full K | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 4B | XYZ | 5.12 | 19.63 | 19.50 | 15.73 | 14.99 |
+| 4B | Ray + depth | 19.71 | 33.96 | 9.25 | 33.27 | 24.05 |
+| 9B | Parent | 6.29 | 15.42 | 45.00 | 69.80 | 34.13 |
+| 9B | Full K | 0.19 | 3.43 | 26.75 | 0.00 | 7.59 |
+| 9B | XYZ | 0.72 | 1.56 | 23.00 | 0.00 | 6.32 |
+| 9B | Ray + depth | 0.08 | 0.00 | 29.50 | 0.00 | 7.39 |
+
+### What changes when the answer has a wrapper?
+
+A second pass over the same saved responses also accepts a single option in parentheses or after the prefix **Answer** followed by a colon. It accepts the combination of these two wrappers. Matching ignores case and surrounding whitespace. Extra prose, multiple choices and truncated strings still fail. The rule was specified after examining the 9B response formats and fixed before scoring the 4B external panel. This is a post hoc sensitivity check. The primary evaluation above retains its single-letter rule.
+
+| Model | Arm | CV-Bench | BLINK | ERQA | MMStar | Mean |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 4B | Parent | 15.20 | 14.49 | 29.00 | 42.87 | 25.39 |
+| 4B | Full K | 42.99 | 64.64 | 41.50 | 64.53 | 53.42 |
+| 4B | XYZ | 17.63 | 42.83 | 31.00 | 62.00 | 38.37 |
+| 4B | Ray + depth | 21.23 | 41.28 | 9.25 | 63.27 | 33.76 |
+| 9B | Parent | 54.36 | 66.51 | 45.00 | 70.00 | 58.97 |
+| 9B | Full K | 84.53 | 65.73 | 43.75 | 69.07 | 65.77 |
+| 9B | XYZ | 85.44 | 65.26 | 41.00 | 69.00 | 65.18 |
+| 9B | Ray + depth | 86.01 | 66.67 | 43.25 | 69.53 | 66.37 |
+
+The two mean columns weight the four datasets equally. Invalid counts cover all 5,180 responses. Every invalid answer stays in the denominator. Only the wrapper rule changes.
+
+| Model | Arm | Strict mean (%) | Wrapper mean (%) | Strict invalid | Wrapper invalid |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 4B | Parent | 17.87 | 25.39 | 3,869 | 3,215 |
+| 4B | Full K | 0.00 | 53.42 | 5,180 | 1,227 |
+| 4B | XYZ | 14.99 | 38.37 | 4,197 | 2,516 |
+| 4B | Ray + depth | 24.05 | 33.76 | 3,249 | 2,452 |
+| 9B | Parent | 34.13 | 58.97 | 3,015 | 988 |
+| 9B | Full K | 7.59 | 65.77 | 4,922 | 60 |
+| 9B | XYZ | 6.32 | 65.18 | 4,941 | 31 |
+| 9B | Ray + depth | 7.39 | 66.37 | 4,922 | 21 |
+
+The per-task records include the number of newly readable answers, how many matched the key, and how many remain invalid. See the [format check](reproduction.md#option-letter-formats).
+
+The 4B Full K checkpoint produced no bare letters. The secondary rule reads 3,953 answers with an Answer prefix, of which 2,683 match the key. The remaining 1,227 responses count as errors under both rules. The four dataset accuracies average to 53.42% with the secondary rule. This mean weights each dataset equally, while the count of 2,683 weights each question equally.
+
+On MMStar, all 1,500 answers from the 9B ray and depth model have an output wrapper. The secondary rule reads 1,043 correct options from those same strings. The difference measures sensitivity to the output contract. The two scores use identical model predictions.
 
 [Download the aggregate counts, all four budgets and paired intervals](data/comparison.json).
