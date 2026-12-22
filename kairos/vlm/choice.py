@@ -54,6 +54,10 @@ def main():
     done = json.loads((args.run / "complete.json").read_text())
     if done["kind"] != "external":
         raise ValueError("Expected an external multiple-choice run")
+    if done.get("protocol") == "paired-option-v2":
+        raise ValueError(
+            "The historical wrapper analysis requires the original run. The paired protocol reports both metrics in metrics.json."
+        )
     primary = evaluate(args.run, args.data)
     other = compare_formats(pred(args.run, done), gold(args.data, "external-gold.json"))
     for task, q in other["tasks"].items():

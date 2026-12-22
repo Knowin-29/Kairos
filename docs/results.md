@@ -2,19 +2,19 @@
 
 [Interactive experiments](https://knowin-29.github.io/Kairos/) · [Aggregate JSON](data/summary.json) · [Reproduction guide](reproduction.md) · [Report code](../kairos/report.py)
 
-**Two decisions determine the value of a second look.** In robot control, changing how many calls the policy makes recovers 78 successes on Room. In localization, changing which estimates receive the same number of switches recovers 102 correct estimates. Both comparisons use matched outcomes.
+**Two decisions determine the value of a second look.** In robot control, changing how many calls the policy makes recovers 78 successes on Room. In localization, changing which estimates receive the same number of switches recovers 102 correct estimates. Each comparison pairs outcomes by case.
 
 ![Matched results for Room and 3D localization](assets/overview.svg)
 
 ## Robot control
 
-### Use the same ranking and let the robot stop early
+### Early stopping at a fixed ranking
 
-Each simulated start has three branches. The robot can act immediately, wait eight steps and reuse the original proposal, or wait the same eight steps and replan with the new view. We score each branch at three deadlines. A successful placement must satisfy the five-step stability, release and motion checks in the [event decoder](../kairos/events.py).
+Each simulated start has three branches. The robot can act immediately, wait eight steps and execute the original plan, or wait the same eight steps and replan with the new view. We score each branch at three deadlines. A successful placement must satisfy the five-step stability, release and motion checks in the [event decoder](../kairos/events.py).
 
-The spending experiment compares immediate execution with replanning. A quota fills the allowed slots. A cap uses the same ranking and selects only positive predicted gains. Both rules round down within each evaluation fold and deadline. We count successes over all start–deadline pairs, including those without an eligible proposal.
+The volume comparison compares immediate execution with replanning. A quota fills the allowed slots. A cap follows the same ranking and selects only positive predicted gains. Both rules round down within each evaluation fold and deadline. We count successes over all start–deadline pairs, including those without a release trigger.
 
-| Suite | Budget | Calls, quota → cap | Successes, quota → cap | Added | Change in pp [95% CI] |
+| Suite | Allowance | Calls, quota → cap | Successes, quota → cap | Added | Change in pp [95% CI] |
 |:--|--:|--:|--:|--:|--:|
 | Room | 5% | 39 → 26 | 631 → 635 | +4 | +0.49 [0.00, 1.47] |
 | Room | 10% | 81 → 54 | 627 → 634 | +7 | +0.86 [0.00, 2.57] |
@@ -29,9 +29,9 @@ The spending experiment compares immediate execution with replanning. A quota fi
 
 **Bowl** has 480 starts and 1,440 scored pairs. Immediate execution succeeds in 1,120. The cap skips 240 calls at 50%, preserving 12 placements and giving up three rescues. At 10% it saves ten calls with exactly the same placement outcomes.
 
-Paired 95% intervals use 2,000 task resamples stratified by layout on Room and task parity on Bowl. Each draw keeps the three deadlines together and the fitted assignments fixed. Percentage points (pp) use the full number of scored pairs in each suite. The four rows per suite reuse the same starts.
+Paired 95% intervals come from 2,000 task resamples stratified by layout on Room and task parity on Bowl. Each draw groups the three deadlines together and the fitted assignments fixed. Percentage points (pp) refer to the full number of scored pairs in each suite. The four rows per suite reuse the same starts.
 
-### See what the extra observation buys
+### The effect of a fresh observation after an eight-step hold
 
 | Suite | Deadline | Immediate | Wait and reuse | Wait and replan | Replan vs. reuse |
 |:--|:--|--:|--:|--:|--:|
@@ -42,17 +42,17 @@ Paired 95% intervals use 2,000 task resamples stratified by layout on Room and t
 | Bowl | +40 | 379 | 391 | 390 | −1 |
 | Bowl | Final | 345 | 343 | 350 | +7 |
 
-The short Bowl deadline shows why both comparisons matter. After the same wait, a fresh plan yields 25 more successes than reusing the original proposal. Acting immediately yields 39 more than waiting for the fresh plan. Each count measures settlement at the specified deadline. A placement can move again after settling. All windows end by tick 260.
+The short Bowl deadline shows why both comparisons matter. After the same wait, a fresh plan yields 25 more successes than executing the original plan. Acting immediately yields 39 more than waiting for the fresh plan. Each count measures settlement at the specified deadline. A placement can move again after settling. All windows end by tick 260.
 
-### Separate request volume from ranking quality
+### Request volume and ranking quality
 
-At the shortest Room deadline, 270 starts have a proposal. Replanning rescues one placement, leaves 100 unchanged and disrupts 169. A perfect ranking can spend 101 calls before it must disturb a success. A quota of 135 therefore forces at least 34 disruptions, even with hindsight. Open the [interactive bound](https://knowin-29.github.io/Kairos/#bound) to vary the number of required calls.
+At the shortest Room deadline, 270 starts reach a release trigger. Replanning rescues one placement, leaves 100 unchanged and disrupts 169. A perfect ranking can spend 101 calls before it must disturb a success. A quota of 135 therefore forces at least 34 disruptions, even with hindsight. Open the [interactive bound](https://knowin-29.github.io/Kairos/#bound) to vary the number of required calls.
 
-For `n` cases, `r` rescues, `h` harms and allowance `k`, the best net gain under a cap is `min(k, r)`. An exact quota subtracts `max(0, k − (n − h))`. The [budget audit](../kairos/budget.py) applies this identity to the selected volume and the allowed volume separately.
+For `n` cases, `r` rescues, `h` harms and allowance `k`, the best net gain under a cap is `min(k, r)`. An exact quota subtracts `max(0, k − (n − h))`. The [assignment audit](../kairos/allocation.py) applies this identity to the selected volume and the allowed volume separately.
 
-### Choose among all three actions
+### Three-action comparison
 
-A separate controller comparison lets the policy use all three branches. The calibrated policy selects the same actions as the deadline rule across all five seeds. The gain below is relative to the entropy policy with the same inputs. Rates average the three deadlines equally.
+A separate controller comparison gives the policy access to all three branches. The calibrated policy selects the same actions as the deadline rule across all five seeds. The gain below is relative to the entropy policy with the same inputs. Rates average the three deadlines equally.
 
 | Suite | Calibrated | Deadline rule | Matched entropy | Paired gain in pp [95% CI] |
 |:--|--:|--:|--:|--:|
@@ -61,9 +61,9 @@ A separate controller comparison lets the policy use all three branches. The cal
 
 ## Shared-depth localization
 
-Two quadratic regressors use the same box and camera metadata. One predicts XYZ directly. The other predicts a ray and multiplies it by the same fitted depth. A case passes when the Euclidean center error is at most 10% of the reference depth. Direct prediction passes **6,260 of 35,000** cases. Reconstructing every ray passes **6,813**, with 786 rescues and 233 harms.
+Two quadratic regressors share the same box and camera metadata. One predicts XYZ directly. The other predicts a ray and multiplies it by the same fitted depth. A case passes when the Euclidean center error is at most 10% of the reference depth. Direct prediction passes **6,260 of 35,000** cases. Reconstructing every ray passes **6,813**, with 786 rescues and 233 harms.
 
-With a switch budget, the signed score estimates the change in correctness. The risk score estimates whether the direct prediction fails. Each pair of rankings gets exactly the same switch count, rounded down per fold. The table gives rescues minus harms relative to direct prediction. Random selection reports its expected net gain.
+For a fixed number of switches, the signed score estimates the change in correctness. The risk score estimates whether the direct prediction fails. Each pair of rankings gets exactly the same switch count, rounded down per fold. The table gives rescues minus harms relative to direct prediction. Random selection reports its expected net gain.
 
 | Rate | Switches | Signed gain | Failure risk | Random | Signed over risk |
 |--:|--:|--:|--:|--:|--:|
@@ -72,7 +72,7 @@ With a switch budget, the signed score estimates the change in correctness. The 
 | 20% | 6,997 | 428 − 80 = 348 | 227 − 38 = 189 | 110.6 | +159 |
 | 50% | 17,499 | 673 − 161 = 512 | 475 − 85 = 390 | 276.5 | +122 |
 
-At 10%, the signed score finds 119 additional rescues and introduces 17 additional harms. The result is **6,472 correct estimates vs. 6,370** at the same cost in switches, a difference of **0.29 pp [0.20, 0.38]**. The five fold differences are +20, −1, +23, +28 and +32. The interval uses 5,000 bootstrap draws of 17,247 components within folds, holding predictions and assignments fixed.
+At 10%, the signed score finds 119 additional rescues and introduces 17 additional harms. The result is **6,472 correct estimates vs. 6,370** at the same cost in switches, a difference of **0.29 pp [0.20, 0.38]**. The five fold differences are +20, −1, +23, +28 and +32. The interval comes from 5,000 bootstrap draws of 17,247 components within folds, holding predictions and assignments fixed.
 
 ## Reproduce the counts
 
@@ -91,11 +91,11 @@ done
 python -m kairos.report --runs "$KAIROS_OUT" --check --output "$KAIROS_OUT/summary.json"
 ```
 
-The report checks assignment counts, matched outcome order, equality of predicted depths, paired differences and the published aggregate fields. For a new dataset, omit `--check` and keep the output in the run directory. The [4B and 9B training protocol](reproduction.md#vision-language-experiments) has separate inputs, checkpoints and metrics.
+The report checks assignment counts, matched outcome order, equality of predicted depths, paired differences and the published aggregate fields. For a new dataset, omit `--check` and save the output in the run directory. The [4B and 9B training protocol](reproduction.md#vision-language-experiments) has separate inputs, checkpoints and metrics.
 
 ## Camera intrinsics
 
-The [camera study](https://knowin-29.github.io/Kairos/#camera-study) pairs two answers from each of 1,002 held-out scenes. It adds camera intrinsics K to the second prompt and keeps the image, target box and checkpoint fixed. The 4B parent is a public checkpoint. The 9B parent has prior spatial fine-tuning. Each row compares prompts within one checkpoint.
+The [camera study](https://knowin-29.github.io/Kairos/#camera-study) pairs two answers from each of 1,002 held-out scenes. It adds camera intrinsics K to the second prompt and holds the image, target box and checkpoint fixed. The 4B parent is a public checkpoint. The 9B parent has prior spatial fine-tuning. Each row compares prompts within one checkpoint.
 
 | Parent | Without K | With K | Rescues | Harms | General exact match |
 |:--|--:|--:|--:|--:|--:|
@@ -106,7 +106,7 @@ The [camera study](https://knowin-29.github.io/Kairos/#camera-study) pairs two a
 
 ### Transfer from 96 scenes
 
-Two score functions learned in a separate 96-scene experiment select which of the 1,002 scenes should receive K. Their inputs are the first prediction and the target box. The table gives the change in correct estimates from the original 77 on the spatial 9B parent. Each row uses the same number of requests for both rankings.
+Two score functions learned in a separate 96-scene experiment select which of the 1,002 scenes should receive K. Their inputs are the first prediction and the target box. The table gives the change in correct estimates from the original 77 on the spatial 9B parent. Each row allocates the same number of requests for both rankings.
 
 | Requests | Gain ranking | Risk ranking | Uniform expectation | Total correct with gain |
 |--:|--:|--:|--:|--:|
@@ -125,9 +125,9 @@ The [parent aggregates](data/parents.json) include both scoring passes. The [rep
 
 ## Camera exposure and representation
 
-Each model is evaluated twice on the same 1,002 scenes. Location passes require valid coordinates with positive depth and a center error at most 10% of reference depth. General exact match uses 642 questions. Invalid counts combine both location prompts. Changes compare the two prompts for a single checkpoint. Paired 95% intervals in percentage points use 5,000 scene resamples.
+Each model is evaluated twice on the same 1,002 scenes. Location passes require valid coordinates with positive depth and a center error at most 10% of reference depth. General exact match covers 642 questions. Invalid counts combine both location prompts. Changes compare the two prompts for a single checkpoint. Paired 95% intervals in percentage points come from 5,000 scene resamples.
 
-Full K supplies camera intrinsics on all 35,000 center examples. XYZ supplies them on half, and Ray + depth keeps those same inputs while changing the target. The 4B exposure comparison also changes the grouping of examples within microbatches. Both representation arms use the same grouping.
+Full K supplies camera intrinsics on all 35,000 center examples. XYZ supplies them on half, and Ray + depth receives those same inputs while changing the target. The 4B exposure comparison also changes the grouping of examples within microbatches. The two representation arms share a grouping.
 
 **4B after full exposure.** The model produced valid coordinates for all 2,004 prompts. Adding intrinsics corrected 112 answers and displaced 64 correct ones, a net gain of 48. This raised the pass rate from 75.95% to 80.74%. General exact match was 616/642. The strict scoring rule is identical to the one used for the parent checkpoints.
 
@@ -144,7 +144,7 @@ Full K supplies camera intrinsics on all 35,000 center examples. XYZ supplies th
 
 ### Requesting camera information
 
-Net changes in correct answers at 100 requests use fixed rankings from a separate 96-scene study. The cap skips nonpositive gains. Averaging over ties can yield fractional changes. The final column compares signed gain with risk under an exact quota.
+Net changes in correct answers at 100 requests follow fixed rankings from a separate 96-scene study. The cap skips nonpositive gains. Averaging over ties can yield fractional changes. The final column compares signed gain with risk under an exact quota.
 
 | Model | Arm | Uniform | Risk | Gain | Cap used | Cap net | Gain vs. risk in pp [95% CI] |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -197,7 +197,7 @@ Each contrast subtracts the second arm from the first. Both prompts for a scene 
 
 Both representations return valid answers on all 2,004 prompts per checkpoint. Switching from XYZ to ray and depth reduces median ray error by 10.9% at 4B and 16.4% at 9B. At 4B, nine additional estimates fall inside the 3D threshold, a change of 0.45 percentage points [−2.10, 2.99]. At 9B, XYZ places 68 more estimates inside the threshold. Median relative depth error is lower for XYZ at 9B. Direction alone cannot determine whether the center passes.
 
-The three errors are medians over valid prompts. Center error is Euclidean distance divided by true depth. Depth error is absolute depth error divided by true depth. Ray error is the Euclidean distance between predicted and reference pairs of normalized camera coordinates. The pass rate always uses 2,004 prompts.
+The three errors are medians over valid prompts. Center error is Euclidean distance divided by true depth. Depth error is absolute depth error divided by true depth. Ray error is the Euclidean distance between predicted and reference pairs of normalized camera coordinates. The pass rate always covers 2,004 prompts.
 
 | Model | Arm | Valid | Correct | Pass (%) | Center | Depth | Ray |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -210,11 +210,11 @@ The three errors are medians over valid prompts. Center error is Euclidean dista
 | 9B | XYZ | 2004 | 1631 | 81.39 | 0.04841 | 0.04386 | 0.00958 |
 | 9B | Ray + depth | 2004 | 1563 | 77.99 | 0.04848 | 0.04530 | 0.00801 |
 
-The 4B XYZ checkpoint illustrates how the population of correctable errors changes. Adding K repairs 26 answers and costs 27. With a budget of 100, signed gain selects two repairs and seven losses. Risk selects four repairs and two losses. The same rankings favor different assignments as the checkpoint changes.
+The 4B XYZ checkpoint illustrates how the population of correctable errors changes. Adding K repairs 26 answers and costs 27. With a limit of 100 requests, signed gain selects two repairs and seven losses. Risk selects four repairs and two losses. The same rankings favor different assignments as the checkpoint changes.
 
 ### Training traces
 
-Each run uses 521 optimizer updates on 200,064 examples. Four examples per rank and the accumulation counts below yield a global batch of 384. Loss and gradient norm come from the last update. Memory is the peak allocation on rank zero.
+Each run contains 521 optimizer updates on 200,064 examples. Four examples per rank and the accumulation counts below yield a global batch of 384. Loss and gradient norm come from the last update. Memory is the peak allocation on rank zero.
 
 | Model | Arm | GPUs | Accum. | Tokens | Supervised | Loss | Grad. norm | GiB | GPU h |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -225,7 +225,148 @@ Each run uses 521 optimizer updates on 200,064 examples. Four examples per rank 
 | 9B | XYZ | 4 | 24 | 126,083,526 | 4,765,198 | 0.4291 | 1.454 | 49.66 | 28.23 |
 | 9B | Ray + depth | 4 | 24 | 127,300,732 | 5,037,404 | 0.4682 | 1.487 | 49.66 | 28.19 |
 
-### Four benchmark snapshots
+## External evaluation
+
+**Four benchmarks, three measurements.** Each checkpoint answers the same 5,180 questions. Strict scoring requires one listed letter. Format rescoring also reads a letter in parentheses or after `Answer:` in those same strings. A separate pass scores the listed options after a fixed prefix. The three percentages give each benchmark equal weight. Invalid counts cover all questions.
+
+| Model | Arm | Strict (%) | Format (%) | Option (%) | Invalid strict | Invalid format |
+| :-- | :-- | --: | --: | --: | --: | --: |
+| 4B | Parent | 66.76 | 66.76 | 66.59 | 0 | 0 |
+| 4B | Full K | 2.84 | 63.04 | 64.29 | 5,049 | 40 |
+| 4B | XYZ | 47.35 | 58.81 | 64.46 | 1,334 | 438 |
+| 4B | Ray + depth | 49.18 | 49.30 | 63.95 | 1,216 | 1,203 |
+| 9B | Parent | 67.93 | 67.93 | 68.09 | 88 | 88 |
+| 9B | Full K | 61.59 | 66.30 | 67.36 | 495 | 87 |
+| 9B | XYZ | 52.59 | 62.16 | 67.05 | 933 | 208 |
+| 9B | Ray + depth | 56.83 | 63.56 | 67.17 | 779 | 236 |
+
+The **4B Full K** checkpoint selects **3,767** correct options in the separate pass. In free generation, **5,010** outputs contain only the `Answer:` prefix and one letter. The fixed format rule recovers **3,636** correct answers beyond the 93 bare-letter matches. The original run scored 0.00% under the strict rule because it produced no bare letters.
+
+The original responses break down into 3,879 letters after `Answer:`, 74 parenthesized letters after that prefix and 1,227 other strings. Of the 3,953 letters, six fall outside the question’s alphabet. The remaining 3,947 contain 2,683 correct answers, for an original format mean of 53.42%. In the repeat, one of the 5,010 prefixed letters is out of range. A further 39 strings fail the fixed format. The prompt and the decoding length changed between runs. The two runs describe the same weights. A training-data check found that all 1,486 IconQA prompts ending in `Answer with the letter.` have a prefixed target. All fine-tuned checkpoints share these examples, so the pattern alone cannot explain the difference between checkpoints.
+
+[Interactive comparison](https://knowin-29.github.io/Kairos/?panel=4b-control#external) · [Scoring protocol](reproduction.md#paired-external-evaluation) · [Integer counts](data/comparison.json)
+
+### Accuracy by task
+
+Each row reports strict, format and option accuracy. Percentages include every question. The parent and three fine-tuned checkpoints share the same images, questions and option order.
+
+#### CV-Bench · 2,638 questions
+
+| Model | Arm | Strict (%) | Format (%) | Option (%) | Invalid strict | Invalid format | Truncated | Option ties |
+| :-- | :-- | --: | --: | --: | --: | --: | --: | --: |
+| 4B | Parent | 86.50 | 86.50 | 86.16 | 0 | 0 | 0 | 22 |
+| 4B | Full K | 0.83 | 82.52 | 82.90 | 2604 | 18 | 0 | 30 |
+| 4B | XYZ | 68.16 | 71.53 | 84.72 | 469 | 374 | 0 | 24 |
+| 4B | Ray + depth | 50.83 | 50.83 | 84.38 | 1007 | 1007 | 0 | 21 |
+| 9B | Parent | 85.75 | 85.75 | 88.59 | 74 | 74 | 0 | 30 |
+| 9B | Full K | 83.51 | 83.55 | 86.43 | 78 | 77 | 0 | 21 |
+| 9B | XYZ | 79.91 | 80.67 | 85.41 | 155 | 134 | 0 | 21 |
+| 9B | Ray + depth | 78.92 | 79.15 | 86.13 | 196 | 190 | 0 | 28 |
+
+#### BLINK · 642 questions
+
+| Model | Arm | Strict (%) | Format (%) | Option (%) | Invalid strict | Invalid format | Truncated | Option ties |
+| :-- | :-- | --: | --: | --: | --: | --: | --: | --: |
+| 4B | Parent | 69.78 | 69.78 | 70.09 | 0 | 0 | 0 | 16 |
+| 4B | Full K | 10.12 | 66.36 | 66.67 | 554 | 1 | 0 | 22 |
+| 4B | XYZ | 62.62 | 62.93 | 66.04 | 17 | 15 | 0 | 7 |
+| 4B | Ray + depth | 60.75 | 60.75 | 63.40 | 25 | 25 | 0 | 10 |
+| 9B | Parent | 67.91 | 67.91 | 67.91 | 0 | 0 | 0 | 13 |
+| 9B | Full K | 68.38 | 68.38 | 67.45 | 0 | 0 | 0 | 14 |
+| 9B | XYZ | 63.08 | 64.64 | 66.04 | 12 | 0 | 0 | 20 |
+| 9B | Ray + depth | 66.04 | 66.04 | 66.36 | 0 | 0 | 0 | 10 |
+
+#### ERQA · 400 questions
+
+| Model | Arm | Strict (%) | Format (%) | Option (%) | Invalid strict | Invalid format | Truncated | Option ties |
+| :-- | :-- | --: | --: | --: | --: | --: | --: | --: |
+| 4B | Parent | 46.75 | 46.75 | 46.25 | 0 | 0 | 0 | 16 |
+| 4B | Full K | 0.00 | 38.50 | 42.00 | 400 | 14 | 0 | 22 |
+| 4B | XYZ | 25.75 | 36.00 | 42.00 | 145 | 48 | 0 | 21 |
+| 4B | Ray + depth | 21.00 | 21.00 | 41.50 | 169 | 169 | 0 | 16 |
+| 9B | Parent | 47.25 | 47.25 | 45.00 | 14 | 14 | 0 | 35 |
+| 9B | Full K | 42.75 | 44.00 | 45.50 | 20 | 10 | 0 | 19 |
+| 9B | XYZ | 30.75 | 34.25 | 46.00 | 102 | 74 | 0 | 19 |
+| 9B | Ray + depth | 37.50 | 39.25 | 45.25 | 65 | 46 | 0 | 14 |
+
+#### MMStar · 1,500 questions
+
+| Model | Arm | Strict (%) | Format (%) | Option (%) | Invalid strict | Invalid format | Truncated | Option ties |
+| :-- | :-- | --: | --: | --: | --: | --: | --: | --: |
+| 4B | Parent | 64.00 | 64.00 | 63.87 | 0 | 0 | 0 | 43 |
+| 4B | Full K | 0.40 | 64.80 | 65.60 | 1491 | 7 | 0 | 39 |
+| 4B | XYZ | 32.87 | 64.80 | 65.07 | 703 | 1 | 0 | 36 |
+| 4B | Ray + depth | 64.13 | 64.60 | 66.53 | 15 | 2 | 0 | 36 |
+| 9B | Parent | 70.80 | 70.80 | 70.87 | 0 | 0 | 0 | 48 |
+| 9B | Full K | 51.73 | 69.27 | 70.07 | 397 | 0 | 0 | 31 |
+| 9B | XYZ | 36.60 | 69.07 | 70.73 | 664 | 0 | 0 | 29 |
+| 9B | Ray + depth | 44.87 | 69.80 | 70.93 | 518 | 0 | 0 | 29 |
+
+### Paired differences on all questions
+
+The two readouts sometimes favor different choices. Each row counts cases where exactly one of the two methods matches the key. The difference equals the change in the pooled correct count. Ties among the largest logits go to the first listed letter. The strict change columns compare the two prompt versions on matched questions.
+
+| Model | Arm | Strict gained | Strict lost | Format only | Option only | Net option change |
+| :-- | :-- | --: | --: | --: | --: | --: |
+| 4B | Parent | 3187 | 63 | 165 | 154 | -11 |
+| 4B | Full K | 93 | 0 | 17 | 55 | 38 |
+| 4B | XYZ | 2258 | 37 | 58 | 454 | 396 |
+| 4B | Ray + depth | 1556 | 53 | 53 | 1066 | 1013 |
+| 9B | Parent | 2520 | 63 | 63 | 130 | 67 |
+| 9B | Full K | 3464 | 9 | 103 | 191 | 88 |
+| 9B | XYZ | 3079 | 15 | 87 | 293 | 206 |
+| 9B | Ray + depth | 3226 | 17 | 77 | 304 | 227 |
+
+### Sensitivity to source formatting
+
+The runner reduces six repeated ERQA instructions and 344 MMStar hints to one answer instruction per prompt. Three of those hints requested numbers. All displayed choices stay in their original order. Each question has two to six labels.
+
+A second analysis excludes two ERQA and 176 MMStar rows with blank or literal `nan` options, plus six MMStar rows with multiple numbered image references. Two rows meet both criteria. Filtering by prompt text leaves 2,638 CV-Bench, 642 BLINK, 398 ERQA and 1,320 MMStar questions. We rescore these 4,998 items from the same predictions.
+
+| Model | Arm | Strict (%) | Format (%) | Option (%) | Invalid strict | Invalid format |
+| :-- | :-- | --: | --: | --: | --: | --: |
+| 4B | Parent | 66.03 | 66.03 | 65.90 | 0 | 0 |
+| 4B | Full K | 2.82 | 62.51 | 63.79 | 4869 | 40 |
+| 4B | XYZ | 46.80 | 58.49 | 64.07 | 1268 | 436 |
+| 4B | Ray + depth | 48.78 | 48.89 | 63.44 | 1211 | 1200 |
+| 9B | Parent | 67.48 | 67.48 | 67.68 | 87 | 87 |
+| 9B | Full K | 61.28 | 65.87 | 66.88 | 448 | 87 |
+| 9B | XYZ | 52.28 | 61.71 | 66.53 | 849 | 206 |
+| 9B | Ray + depth | 56.63 | 63.19 | 66.68 | 713 | 234 |
+
+### Tied scores
+
+Across 41,440 comparisons, 762 have more than one top option. The primary rule selects the first listed maximum. The uniform column gives expected accuracy when a tie of size m earns 1/m credit if the key is among the tied options. Each benchmark contributes one quarter of both means.
+
+| Model | Arm | Ties | First (%) | Uniform (%) |
+| :-- | :-- | --: | --: | --: |
+| 4B | Parent | 97 | 66.59 | 66.49 |
+| 4B | Full K | 113 | 64.29 | 64.06 |
+| 4B | XYZ | 88 | 64.46 | 64.55 |
+| 4B | Ray + depth | 83 | 63.95 | 63.83 |
+| 9B | Parent | 126 | 68.09 | 68.28 |
+| 9B | Full K | 85 | 67.36 | 67.48 |
+| 9B | XYZ | 89 | 67.05 | 67.22 |
+| 9B | Ray + depth | 81 | 67.17 | 67.40 |
+
+### Physical measurements
+
+Each model also answers the same 148 spatial prompts. The six columns count correct JSON answers out of all requests for that task. Size requires all axes within 25%, focal length within 10% and depth within 25%. For camera pose, the rotation error must be at most 2° and the center error at most 20 mm. Motion requires correct classification at a 2 mm movement threshold and a distance error at most 10 mm. Simulated and real movement are separate. These columns describe physical measurements and stay outside the four-benchmark average. Against the first run on identical spatial prompts, 1,172 of 1,184 pass decisions agree. Five answers newly pass and seven fall below the criterion. The table gives the repeat run throughout.
+
+| Model | Arm | Size | Focal | Depth | Pose | Sim. motion | Real motion |
+| :-- | :-- | --: | --: | --: | --: | --: | --: |
+| 4B | Parent | 6 / 48 | 1 / 12 | 33 / 48 | 0 / 24 | 2 / 12 | 0 / 4 |
+| 4B | Full K | 12 / 48 | 0 / 12 | 0 / 48 | 1 / 24 | 4 / 12 | 1 / 4 |
+| 4B | XYZ | 12 / 48 | 0 / 12 | 1 / 48 | 0 / 24 | 3 / 12 | 0 / 4 |
+| 4B | Ray + depth | 12 / 48 | 3 / 12 | 23 / 48 | 0 / 24 | 4 / 12 | 0 / 4 |
+| 9B | Parent | 4 / 48 | 0 / 12 | 5 / 48 | 3 / 24 | 5 / 12 | 2 / 4 |
+| 9B | Full K | 12 / 48 | 3 / 12 | 8 / 48 | 0 / 24 | 4 / 12 | 0 / 4 |
+| 9B | XYZ | 10 / 48 | 4 / 12 | 8 / 48 | 0 / 24 | 4 / 12 | 0 / 4 |
+| 9B | Ray + depth | 9 / 48 | 2 / 12 | 24 / 48 | 0 / 24 | 3 / 12 | 1 / 4 |
+
+## Original prompts and responses
+
+The tables below describe the first generation run. Its parser accepted any letter A through H as readable. The new parser also checks membership in the displayed list. This changes the invalid count for out-of-range letters. They are incorrect under either rule.
 
 Each row covers 2,638 CV-Bench questions, 642 BLINK questions on five spatial tasks, 400 ERQA questions and 1,500 MMStar questions. We count a complete single-letter response as correct when it matches the key. The last column averages the four percentages with equal weight.
 
@@ -240,7 +381,7 @@ Each row covers 2,638 CV-Bench questions, 642 BLINK questions on five spatial ta
 | 9B | XYZ | 0.72 | 1.56 | 23.00 | 0.00 | 6.32 |
 | 9B | Ray + depth | 0.08 | 0.00 | 29.50 | 0.00 | 7.39 |
 
-### What changes when the answer has a wrapper?
+### Original responses with fixed prefix and parentheses
 
 A second pass over the same saved responses also accepts a single option in parentheses or after the prefix **Answer** followed by a colon. It accepts the combination of these two wrappers. Matching ignores case and surrounding whitespace. Extra prose, multiple choices and truncated strings still fail. The rule was specified after examining the 9B response formats and fixed before scoring the 4B external panel. This is a post hoc sensitivity check. The primary evaluation above retains its single-letter rule.
 
@@ -272,6 +413,6 @@ The per-task records include the number of newly readable answers, how many matc
 
 The 4B Full K checkpoint produced no bare letters. The secondary rule reads 3,953 answers with an Answer prefix, of which 2,683 match the key. The remaining 1,227 responses count as errors under both rules. The four dataset accuracies average to 53.42% with the secondary rule. This mean weights each dataset equally, while the count of 2,683 weights each question equally.
 
-On MMStar, all 1,500 answers from the 9B ray and depth model have an output wrapper. The secondary rule reads 1,043 correct options from those same strings. The difference measures sensitivity to the output contract. The two scores use identical model predictions.
+On MMStar, all 1,500 answers from the 9B ray and depth model have an output wrapper. The secondary rule reads 1,043 correct options from those same strings. The difference measures sensitivity to the output contract. Both scores come from identical model predictions.
 
-[Download the aggregate counts, all four budgets and paired intervals](data/comparison.json).
+[Download the aggregate counts, all four quotas and paired intervals](data/comparison.json).

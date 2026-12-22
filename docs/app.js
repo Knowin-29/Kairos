@@ -17,17 +17,17 @@ const clips = {
     frames: [-40, -15, 0, 8, 13, 18],
     title: ["Replan after eight steps", "等待八步后重新规划"],
     note: [
-      "The first proposal is step 0. The last frame shows the bowl at +18, two steps before scoring.",
-      "以首次提案为第 0 步。画面记录到第 18 步，碗在第 20 步判定时已经放稳。",
+      "Step 0 marks the first release trigger. The last frame shows the bowl at +18, two steps before scoring.",
+      "以松爪触发点为第 0 步。画面记录到第 18 步，碗在第 20 步判定时已经放稳。",
     ],
     subject: ["placing a bowl on the plate", "把碗放到盘中"],
   },
   room: {
     frames: [-40, -15, 0, 5, 10, 15, 20],
-    title: ["Act on the first proposal", "立即执行首次提案"],
+    title: ["Execute the original plan", "立即执行原计划"],
     note: [
-      "The robot acts on the first proposal at step 0. The soup can settles in the basket by +20.",
-      "机器人在第 0 步执行首次提案，罐头在第 20 步判定时已经稳稳落入篮中。",
+      "The robot executes the original plan at step 0. The soup can settles in the basket by +20.",
+      "机器人在第 0 步执行原计划，罐头在第 20 步判定时已经稳稳落入篮中。",
     ],
     subject: ["placing a soup can in the basket", "把罐头放进篮中"],
   },
@@ -49,7 +49,7 @@ function frame() {
     step = clip.frames[i];
   const stamp =
     step === 0
-      ? t("Proposal", "首次提案")
+      ? t("Trigger", "松爪触发点")
       : (step < 0 ? "−" : "+") + Math.abs(step) + t(" steps", " 步");
   $("tick").textContent = stamp;
   $("frame").setAttribute("aria-valuetext", stamp);
@@ -82,7 +82,7 @@ function showClip() {
   $("frame").max = c.frames.length - 1;
   $("frame").setAttribute(
     "aria-label",
-    t("Saved frame relative to first proposal", "相对于首次提案的记录帧"),
+    t("Saved frame relative to the first release trigger", "相对于松爪触发点的记录帧"),
   );
   $("demoTitle").textContent = t(...c.title);
   $("demoText").textContent = t(...c.note);
@@ -172,7 +172,7 @@ function control() {
   let detail;
   if (!fewer)
     detail = t(
-      "Both rules use all " + r.used + " calls and achieve the same success count.",
+      "Both rules make all " + r.used + " calls and achieve the same success count.",
       "两条规则都用满 " + r.used + " 次请求，成功次数相同。",
     );
   else if (!r.saved)
@@ -213,7 +213,7 @@ function control() {
       (suite === "room" ? "Room" : "Bowl") +
       " starts and three deadlines (" +
       fmt(3 * s.n) +
-      " outcomes). Quotas round down per fold and deadline. Intervals use 2,000 stratified task resamples, keeping the ranking and assignments fixed.",
+      " outcomes). Quotas round down per fold and deadline. Intervals come from 2,000 stratified task resamples, keeping the ranking and assignments fixed.",
     "共有 " +
       s.n +
       " 个起点和 3 个截止时间，共 " +
@@ -258,7 +258,7 @@ function bound() {
       delta(rescued - harm) +
       " / 上限 " +
       delta(rescued) +
-      "。用满预算至少会触发 " +
+      "。达到定额至少会触发 " +
       harm +
       " 次有害请求。",
   );
@@ -481,11 +481,74 @@ function cameraStudy() {
     "</tbody>";
 }
 
+let externalResults, physicalResults;
+let filtered = new URL(location.href).searchParams.get("items")==="filtered";
+
+function externalStudy() {
+  if (!externalResults) return;
+  const json = $("matchedSnapshot"), link=$("downloadExternal");
+  if (json && !link.href.startsWith("blob:")) link.href=URL.createObjectURL(new Blob([json.textContent],{type:"application/json"}));
+  const picker = $("panelModel");
+  const id = picker.value || new URL(location.href).searchParams.get("panel");
+  picker.replaceChildren(...Array.from($("checkpoint").options,o=>new Option(o.text,o.value)));
+  picker.value = Array.from(picker.options).some(o=>o.value===id) ? id : "4b-control";
+  const [key,arm] = picker.value.split("-");
+  const row = externalResults.models[key][arm];
+  const sections=["Size","Focal","Depth","Pose","Sim. motion","Real motion"];
+  const fieldNames=t(["Size","Focal length","Depth","Camera pose","Simulated motion","Real motion"],["尺寸","焦距","深度","相机位姿","仿真运动","真实运动"]);
+  $("physicalRows").innerHTML=sections.map((s,i)=>{
+    const [v,n]=physicalResults[key][arm][s];
+    return '<div><span>'+fieldNames[i]+'</span><b>'+v+' / '+n+'</b></div>';
+  }).join("");
+  const tasks = ["CV-Bench-local-all","BLINK-spatial5-val","ERQA-local-all","MMStar-local-all"];
+  const fields = ["free","wrapped","choice"];
+  const names = t(["Strict","Format","Option scores"],["严格单字母","格式复算","候选项打分"]);
+  const field = (x) => (filtered?"complete_":"")+x;
+  const cell = (q,metric) => (100*q[field(metric)]/q[field("n")]).toFixed(2);
+  $("panelMeans").innerHTML=fields.map((m,i)=>'<div class="series-'+i+'"><span>'+names[i]+'</span><strong>'+row.means[field(m)].toFixed(2)+'%</strong></div>').join("");
+  $("panelDetails").innerHTML=tasks.map((name,i)=>{
+    const q=row.tasks[name];
+    return '<div class="benchmark"><h3>'+["CV-Bench","BLINK","ERQA","MMStar"][i]+'</h3><small>'+fmt(q[field("n")])+t(' items',' 题')+'</small>'+fields.map((m,j)=>{
+      const v=cell(q,m);
+      return '<div class="entry series-'+j+'"><span>'+names[j]+'</span><div class="strip"><i style="width:'+v+'%"></i></div><b>'+v+'%</b></div>';
+    }).join("")+'</div>';
+  }).join("");
+  const sum = (k)=>tasks.reduce((s,n)=>s+row.tasks[n][field(k)],0);
+  const ties=fmt(tasks.reduce((v,b)=>v+row.tasks[b].tie,0));
+  const uniform=row.means.uniform_choice.toFixed(2);
+  $("tieStats").textContent=t("On the full set, "+ties+" items have tied highest scores. Selecting the first listed maximum gives "+row.means.choice.toFixed(2)+"%. Splitting credit uniformly gives "+uniform+"%.",
+    "全量题集中有 "+ties+" 道题的最高分并列。按选项顺序选第一项为 "+row.means.choice.toFixed(2)+"%，按并列项均分计分为 "+uniform+"%。");
+  const hits=fields.map(sum).map(fmt);
+  $("panelCounts").textContent=t("Out of "+fmt(sum("n"))+" questions, "+hits[0]+" were correct under strict scoring, "+hits[1]+" with format rescoring and "+hits[2]+" by option score.",
+    "按题目计数，共 "+fmt(sum("n"))+" 题。严格单字母答对 "+hits[0]+" 题，格式复算答对 "+hits[1]+" 题，候选项打分答对 "+hits[2]+" 题。");
+  const bad = fmt(sum("invalid")), badFormat = fmt(sum("wrapped_invalid"));
+  $("panelCounts").textContent+=t(" Strict scoring rejects "+bad+" responses and format rescoring rejects "+badFormat+". The option comparison always chooses a listed letter.",
+    " 严格规则判为无效的回答有 "+bad+" 条，格式复算后有 "+badFormat+" 条。候选项打分每题都选出一个题内字母。");
+  if (location.protocol!=="file:") {
+    const url = new URL(location.href);
+    if(filtered) url.searchParams.set("items","filtered");
+    else url.searchParams.delete("items");
+    history.replaceState({}, "", url);
+  }
+  $("allItems").setAttribute("aria-pressed",String(!filtered));
+  $("clearItems").setAttribute("aria-pressed",String(filtered));
+}
+$("panelModel").onchange=()=>{
+  if(location.protocol!=="file:"){
+    const url=new URL(location.href);
+    url.searchParams.set("panel",$("panelModel").value);
+    history.replaceState({}, "", url);
+  }
+  externalStudy();
+};
+$("allItems").onclick=()=>{filtered=false;externalStudy()};
+$("clearItems").onclick=()=>{filtered=true;externalStudy()};
+
 function redraw() {
   document.documentElement.lang = zh ? "zh-Hans" : "en";
   document.title = t(
-    "Kairos · When is a second look worth the wait?",
-    "Kairos · 什么时候值得再看一眼？",
+    "Kairos · Signed Gains for Selective Replanning and 3D Localization",
+    "Kairos · 选择性重规划与三维定位的净收益",
   );
   $("language").textContent = t("中文", "EN");
   $("language").lang = t("zh-Hans", "en");
@@ -496,6 +559,7 @@ function redraw() {
     bound();
     locationChart();
     cameraStudy();
+    externalStudy();
   }
 }
 $("language").onclick = () => {
@@ -558,6 +622,8 @@ async function start() {
   const results = matched
     ? JSON.parse(matched.textContent)
     : await fetch("data/comparison.json").then((response) => response.json());
+  physicalResults = results.spatial_counts;
+  externalResults = results.external;
   checkpoints = results.checkpoints;
   $("checkpoint").onchange = () => {
     if (location.protocol !== "file:") {

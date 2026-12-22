@@ -31,7 +31,10 @@ if [[ "$kind" == gloo ]]; then
 fi
 version=${KAIROS_RUN:-001}
 [[ "$version" =~ ^[0-9]{3}$ ]] || exit 2
-name=train-kairos-$kind-$model-$arm-v1-$version
+destination=$version
+if [[ "$kind" == external ]]; then destination=${KAIROS_PANEL_RUN:-002}; fi
+[[ "$destination" =~ ^[0-9]{3}$ ]] || exit 2
+name=train-kairos-$kind-$model-$arm-v1-$destination
 workers=${NPROC:-$workers}
 if [[ "$kind" == sft ]]; then
     micro=${MICRO:-4}

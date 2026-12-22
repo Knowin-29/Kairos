@@ -13,6 +13,10 @@ import numpy as np
 from .config import D, rows, sha, verify, write_json
 
 
+from .choice import option
+from .protocol import free_letter, panel, select
+
+
 def norm(s):
     return " ".join(s.casefold().split()).removeprefix("answer: ").strip(" .")
 
@@ -194,22 +198,80 @@ def score(cases, formal=True):
     return s
 
 
-def multiple_choice(answers, labels):
-    """Strict letter accuracy per task, with invalid outputs in each denominator."""
-    assert answers.keys() == labels.keys()
+def multiple_choice(answers, labels, roster=None):
+    """Free decoding and a separate candidate comparison over each displayed alphabet."""
+    if answers.keys() != labels.keys() or not labels:
+        raise ValueError("Answer and label sets must match")
     tasks = defaultdict(list)
+    if roster is not None:
+        if len(roster) != len(answers) or set(answers) != {x["id"] for x in roster}:
+            raise ValueError("Mismatched question roster")
+        prompts = {x["id"]: x for x in roster}
     for uid, r in labels.items():
         p = answers[uid]
-        s = p["text"].strip().upper()
-        valid = bool(re.fullmatch("[A-H]", s)) and not p["truncated"]
-        assert re.fullmatch("[A-H]", r["answer"])
-        tasks[r["task"]].append(
-            dict(ok=valid and s == r["answer"], valid=valid, truncated=p["truncated"])
+        codes = "ABCDEFGH"
+        if roster is not None:
+            item = prompts[uid]
+            if item["task"] != r["task"]:
+                raise ValueError("Mismatched task")
+            text, codes, flags = panel(item["task"], item["messages"][0]["content"])
+            if p["codes"] != codes or p["choice"] != select(codes, p["logits"]):
+                raise ValueError(
+                    "Stored labels or selected option differ from the prompt and logits"
+                )
+        if len(r["answer"]) != 1 or r["answer"] not in codes:
+            raise ValueError("Gold key outside the displayed alphabet")
+        v = free_letter(p["text"], p["truncated"], codes)
+        record = dict(
+            ok=v == r["answer"], valid=v is not None, truncated=p["truncated"]
         )
+        if roster is not None:
+            candidate = option(p["text"], p["truncated"])
+            best = max(p["logits"])
+            ties = p["logits"].count(best)
+            record.update(
+                uniform_choice=(p["logits"][codes.index(r["answer"])] == best) / ties,
+                wrapped=candidate == r["answer"],
+                readable=candidate is not None and candidate in codes,
+                choice=p["choice"] == r["answer"],
+                complete=not {"incomplete_options", "numbered_references"} & set(flags),
+                tie=ties > 1,
+            )
+        tasks[r["task"]].append(record)
     metrics = {name: aggregate(vals) for name, vals in sorted(tasks.items())}
-    return dict(
+    out = dict(
         tasks=metrics, macro_pct=statistics.mean(m["pct"] for m in metrics.values())
     )
+    if roster is not None:
+        for name, vals in tasks.items():
+            m = metrics[name]
+            complete = [r for r in vals if r["complete"]]
+            selected = sum(r["choice"] for r in vals)
+            m.update(
+                wrapped_right=sum(r["wrapped"] for r in vals),
+                wrapped_invalid=sum(not r["readable"] for r in vals),
+                wrapped_pct=100 * sum(r["wrapped"] for r in vals) / len(vals),
+                choice_right=selected,
+                choice_pct=100 * selected / len(vals),
+                ties=sum(r["tie"] for r in vals),
+                uniform_choice=sum(r["uniform_choice"] for r in vals),
+                complete_n=len(complete),
+                complete_choice=sum(r["choice"] for r in complete),
+                complete_free=sum(r["ok"] for r in complete),
+                complete_invalid=sum(not r["valid"] for r in complete),
+                complete_wrapped=sum(r["wrapped"] for r in complete),
+                complete_wrapped_invalid=sum(not r["readable"] for r in complete),
+            )
+        out["wrapped_macro_pct"] = statistics.mean(
+            m["wrapped_pct"] for m in metrics.values()
+        )
+        out["uniform_choice_macro_pct"] = statistics.mean(
+            100 * m["uniform_choice"] / m["n"] for m in metrics.values()
+        )
+        out["choice_macro_pct"] = statistics.mean(
+            m["choice_pct"] for m in metrics.values()
+        )
+    return out
 
 
 def evaluate(out, root=D):
@@ -226,7 +288,12 @@ def evaluate(out, root=D):
     verify(root, {k: cfg["inputs"][k] for k in (name, prompts)})
     labels = gold(root, name)
     if external:
-        metrics = multiple_choice(answers, labels)
+        roster = (
+            list(rows(root / prompts))
+            if done.get("protocol") == "paired-option-v2"
+            else None
+        )
+        metrics = multiple_choice(answers, labels, roster)
     else:
         cases = per_case(answers, labels, done["arm"])
         metrics = score(cases, formal=not cfg["small"])

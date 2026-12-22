@@ -29,6 +29,24 @@ from .config import (
     write_json as dump,
 )
 from .dataset import collate, meta, prefix, proc
+from .protocol import FREE, append_stem, panel, scores, select
+
+
+def batches(part, kind, mb):
+    if kind != "external":
+        for i in range(0, len(part), mb):
+            yield part[i : i + mb]
+        return
+    bucket, size = [], 0
+    for r in part:
+        count = len(r["images"])
+        if bucket and (size + count > 8 or r["task"] != bucket[0]["task"]):
+            yield bucket
+            bucket, size = [], 0
+        bucket.append(r)
+        size += count
+    if bucket:
+        yield bucket
 
 
 def inputs(arm, kind):
@@ -37,7 +55,10 @@ def inputs(arm, kind):
     assert len(data) == len({r["id"] for r in data}) and data
     for r in data:
         assert len(r["messages"]) == 1 and r["messages"][0]["role"] == "user"
-        if r["task"] == "location":
+        if kind == "external":
+            p = r["messages"][0]
+            p["content"], r["codes"], r["flags"] = panel(r["task"], p["content"])
+        elif r["task"] == "location":
             p = r["messages"][0]
             assert p["content"].count(XYZ) == 1
             if arm == "ray":
@@ -103,7 +124,7 @@ def go():
     p = proc(key)
     prefix(p)
     gen = GenerationConfig(
-        max_new_tokens=128 if kind == "eval" else 16,
+        max_new_tokens=128 if kind == "eval" else FREE,
         do_sample=False,
         num_beams=1,
         use_cache=True,
@@ -116,27 +137,38 @@ def go():
     part = data[rank::world]
     file = out / f"pred-{rank}.jsonl"
     with torch.inference_mode(), open(file, "x") as f:
-        for i in range(0, len(part), mb):
-            batch = part[i : i + mb]
+        seen = 0
+        for i, batch in enumerate(batches(part, kind, mb)):
+            seen += len(batch)
             x = collate(p, batch, m, False).to(dev)
             pos = x["input_ids"].shape[1]
+            if kind == "external":
+                logits = scores(
+                    model,
+                    append_stem(x, p.tokenizer),
+                    p.tokenizer,
+                    [r["codes"] for r in batch],
+                )
             seq = model.generate(**x, generation_config=gen)[:, pos:]
             ans = p.tokenizer.batch_decode(
                 seq, skip_special_tokens=True, clean_up_tokenization_spaces=False
             )
-            for r, t, tk in zip(batch, ans, seq.tolist(), strict=True):
-                print(
-                    json.dumps(
-                        dict(id=r["id"], text=t, truncated=gen.eos_token_id not in tk),
-                        ensure_ascii=False,
-                    ),
-                    file=f,
-                )
-            if i % (mb * 5) == 0 or i + mb >= len(part):
+            for h, (r, t, tk) in enumerate(zip(batch, ans, seq.tolist(), strict=True)):
+                a = dict(id=r["id"], text=t, truncated=gen.eos_token_id not in tk)
+                if kind == "external":
+                    end = len(tk) if a["truncated"] else tk.index(gen.eos_token_id) + 1
+                    a.update(
+                        tokens=tk[:end],
+                        codes=r["codes"],
+                        logits=logits[h],
+                        choice=select(r["codes"], logits[h]),
+                    )
+                print(json.dumps(a, ensure_ascii=False, allow_nan=False), file=f)
+            if i % 10 == 0 or seen == len(part):
                 f.flush()
                 if rank == 0:
                     progress = dict(
-                        step=min(len(part), i + mb),
+                        step=seen,
                         rank_target=len(part),
                         world=world,
                         elapsed_s=round(time.time() - start, 1),
@@ -154,6 +186,7 @@ def go():
             out / "complete.json",
             dict(
                 kind=kind,
+                protocol="paired-option-v2" if kind == "external" else "location-v1",
                 model=key,
                 arm=arm,
                 world=world,
