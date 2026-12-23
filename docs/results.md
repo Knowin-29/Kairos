@@ -1,10 +1,40 @@
-# Kairos paired results
+# Kairos · Paired results
 
-[Interactive experiments](https://knowin-29.github.io/Kairos/) · [Aggregate JSON](data/summary.json) · [Reproduction guide](reproduction.md) · [Report code](../kairos/report.py)
+[Explore the placement study](https://knowin-29.github.io/Kairos/) · [Recompute](placement.md) · [Task counts](data/placements.json)
 
-**Two decisions determine the value of a second look.** In robot control, changing how many calls the policy makes recovers 78 successes on Room. In localization, changing which estimates receive the same number of switches recovers 102 correct estimates. Each comparison pairs outcomes by case.
+## Same queries, different endings
 
-![Matched results for Room and 3D localization](assets/overview.svg)
+A frozen π₀.₅ policy predicts ten commands per call. We evaluate two execution frequencies on the same 432 test starts across 27 LIBERO placements. Success requires five steps of stable placement, support and finger clearance, with bounds on motion of protected objects.
+
+| Execution frequency | Total calls for either ending | Open in place | Open and lift | Paired difference |
+|---|---:|---:|---:|---:|
+| Five steps per query | 9,715 | 344 / 432 | **381 / 432** | +8.56 pp [3.47, 14.58] |
+| Ten steps per query | 4,888 | 355 / 432 | **375 / 432** | +4.63 pp [2.08, 7.41] |
+
+At five steps per query, **29 of the 37 additional placements** failed only the finger-clearance check before lifting. The native goal counts were 412 in both arms. The gain concerns independent support after release. Intervals resample tasks within the two suites.
+
+## Which releases benefit from further control
+
+The controller estimates the probability of losing a placement that further policy calls could save. It compares immediate handoff with the value of waiting until a later opportunity. All decisions rely on observed motion and cached policy features. Simulator contacts enter the scoring code.
+
+At ten steps per query, the sequential rule deferred 16 of 432 exits. All 16 would fail with an immediate lift. Eight succeeded after further control.
+
+| Controller at ten steps per query | Total calls | Settled | Rescued | Lost |
+|---|---:|---:|---:|---:|
+| Uninterrupted | 10,368 | 368 | 0 | 0 |
+| 30-step retention head | 5,571 | 360 | 17 | 25 |
+| Lift at first release | 4,888 | 375 | 21 | 14 |
+| Lift after four extra blocks | 6,610 | 382 | 20 | 6 |
+| One decision, then exit or continue to the end | 5,145 | 382 | 21 | 7 |
+| Sequential handoff | **4,981** | **382** | 22 | 8 |
+
+The sequential rule made **51.96% fewer calls** than uninterrupted control. The paired change was +3.24 percentage points [−0.23, 7.41]. Bowl moved from 116 to 134 of 160. Room moved from 252 to 248 of 272. At five steps per query the calibrated sequential rule continued to the end, while the single-decision rule reached 384 of 432 in 9,880 calls.
+
+**What the timing contributes.** A retrospective check fixes the last motion to a lift. The selected delays give 383 settlements, compared with an exact mean of 376.25 after reassigning those same delays within each task. Both versions make 4,981 calls. The [exact calculation](../kairos/handoff/exact.py) preserves every task's count of feasible delays.
+
+## Earlier deadline study and independent benchmarks
+
+Immediate execution in Room produced 635 successes in 816 readings. Pooling 405 replans rescued eight placements and lost seven. Replanning at the middle deadline alone yielded 636 successes, with seven rescues and six losses from 270 calls. Only 11 of the original 181 failures could be repaired by the fresh plan. Earlier comparisons with equal allocation measure allocation efficiency. The localization and format panels below are separate experiments.
 
 ## Robot control
 
@@ -46,7 +76,7 @@ The short Bowl deadline shows why both comparisons matter. After the same wait, 
 
 ### Request volume and ranking quality
 
-At the shortest Room deadline, 270 starts reach a release trigger. Replanning rescues one placement, leaves 100 unchanged and disrupts 169. A perfect ranking can spend 101 calls before it must disturb a success. A quota of 135 therefore forces at least 34 disruptions, even with hindsight. Open the [interactive bound](https://knowin-29.github.io/Kairos/#bound) to vary the number of required calls.
+At the shortest Room deadline, 270 starts reach a release trigger. Replanning rescues one placement, leaves 100 unchanged and disrupts 169. A perfect ranking can spend 101 calls before it must disturb a success. A quota of 135 therefore forces at least 34 disruptions, even with hindsight. Open the [interactive bound](https://knowin-29.github.io/Kairos/archive.html#bound) to vary the number of required calls.
 
 For `n` cases, `r` rescues, `h` harms and allowance `k`, the best net gain under a cap is `min(k, r)`. An exact quota subtracts `max(0, k − (n − h))`. The [assignment audit](../kairos/allocation.py) applies this identity to the selected volume and the allowed volume separately.
 
@@ -141,7 +171,7 @@ Removing the explicit depth input leaves the first estimate's ray and projection
 
 **Transfer.** With 100 switches on 1,002 new scenes, the five frozen fits average their coordinates, rays and scores separately. When intrinsics are visible, direct regression passes 190, switching by factored gain reaches 208, and the same-input ridge ranker reaches 207. With intrinsics hidden, the corresponding counts are 152, 165 and 164. The gain over ridge is 0.10 pp [−0.30, 0.50] under either condition. These estimates come from metadata. The camera study below measures an image model's response to the camera matrix itself.
 
-[Explore the switches](https://knowin-29.github.io/Kairos/#localization) · [Full aggregate tables](data/comparison.json) · [Compute the comparisons](reproduction.md#factored-gain)
+[Explore the switches](https://knowin-29.github.io/Kairos/archive.html#localization) · [Full aggregate tables](data/comparison.json) · [Compute the comparisons](reproduction.md#factored-gain)
 
 ## Reproduce the counts
 
@@ -164,7 +194,7 @@ The report checks assignment counts, matched outcome order, equality of predicte
 
 ## Camera intrinsics
 
-The [camera study](https://knowin-29.github.io/Kairos/#camera-study) pairs two answers from each of 1,002 held-out scenes. It adds camera intrinsics K to the second prompt and holds the image, target box and checkpoint fixed. The 4B parent is a public checkpoint. The 9B parent has prior spatial fine-tuning. Each row compares prompts within one checkpoint.
+The [camera study](https://knowin-29.github.io/Kairos/archive.html#camera-study) pairs two answers from each of 1,002 held-out scenes. It adds camera intrinsics K to the second prompt and holds the image, target box and checkpoint fixed. The 4B parent is a public checkpoint. The 9B parent has prior spatial fine-tuning. Each row compares prompts within one checkpoint.
 
 | Parent | Without K | With K | Rescues | Harms | General exact match |
 |:--|--:|--:|--:|--:|--:|

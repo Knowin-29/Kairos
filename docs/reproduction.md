@@ -1,4 +1,6 @@
-# Reproduction guide
+# Earlier experiment reproduction
+
+[Release timing and physical placement](placement.md) covers the current placement study.
 
 Run commands at the repository root with Python assertions enabled. Create a fresh output directory for each independent run. The CPU replay needs NumPy. The image packer and its tests also require Pillow. Training and generation run in the separate Linux environment in `requirements-vlm.txt`.
 

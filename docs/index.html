@@ -1,454 +1,70 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Kairos · Signed Gains for Selective Replanning and 3D Localization</title>
-    <meta
-      name="description"
-      content="Explore paired robot trajectories, 35,000 localization targets and matched training on four benchmarks."
-    />
-    <meta property="og:title" content="Kairos · Signed Gains for Selective Replanning and 3D Localization" />
-    <meta
-      property="og:description"
-      content="Explore paired decisions in robot control and 3D localization."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://knowin-29.github.io/Kairos/" />
-    <meta name="theme-color" content="#fbfaf6" />
-    <link rel="icon" href="assets/kairos.svg" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <a class="skip" href="#replay" data-zh="跳到轨迹回放">Skip to replay</a>
-    <header>
-      <nav class="wrap">
-        <a class="brand" href="#top"
-          ><img src="assets/kairos.svg" alt="" width="32" height="32" />Kairos</a
-        >
-        <div class="links">
-          <a href="#control" data-zh="动作决策">Control</a>
-          <a href="#localization" data-zh="三维定位">Localization</a>
-          <a href="#camera-study" data-zh="相机内参">Camera</a>
-          <a href="#reproduce" data-zh="复现实验">Reproduce</a>
-        </div>
-        <button id="language" lang="zh-Hans">中文</button>
-        <a class="git" href="https://github.com/Knowin-29/Kairos"
-          >GitHub <span aria-hidden="true">↗</span></a
-        >
-      </nav>
-    </header>
-    <main id="top">
-      <section class="hero wrap">
-        <div class="intro">
-          <div class="eyebrow">
-            <i></i
-            ><span data-zh="具身智能 · 配对干预">Embodied AI &nbsp; / &nbsp; Paired interventions</span>
-          </div>
-          <h1>
-            <span data-zh="重新规划的">The value</span><br /><span data-zh="收益与">of a second</span><br /><em data-zh="等待的代价">decision</em>
-          </h1>
-          <p data-zh="给机器人八步时间重新观察，换来的新计划比延迟执行原计划多成功 25 次，却比直接执行少成功 39 次。Kairos 让三种动作从同一状态出发，量化每次干预的净收益。">
-            After eight steps, a fresh plan recovered 25 placements over the delayed original.
-            Acting immediately still won by 39. Kairos measures the gain of each intervention
-            by replaying the alternatives from the same state.
-          </p>
-          <div class="actions">
-            <a class="button" href="#control"
-              ><span data-zh="比较两种规则">Compare policies</span><span aria-hidden="true">↓</span></a
-            >
-            <a class="textlink" href="#format-study"
-              ><span data-zh="外部评测">External results</span> <span aria-hidden="true">↘</span></a
-            >
-          </div>
-        </div>
-        <div class="viewer" id="replay">
-          <div class="playerHeader">
-            <div class="caption">
-              <b class="signal"></b><span data-zh="仿真回放">Simulation replay</span>
-            </div>
-            <div class="seg" id="scenes">
-              <button data-scene="bowl" aria-pressed="true" data-zh="放碗">Bowl</button
-              ><button data-scene="room" aria-pressed="false" data-zh="入篮">Room</button>
-            </div>
-          </div>
-          <div class="camera">
-            <div>
-              <img
-                id="mainCamera"
-                src="assets/bowl/main-2.png"
-                alt="Robot arm holding a bowl above a plate"
-              /><span data-zh="主相机">Main view</span>
-            </div>
-            <div>
-              <img
-                id="wristCamera"
-                src="assets/bowl/wrist-2.png"
-                alt="View from the robot wrist"
-              /><span data-zh="腕部相机">Wrist view</span>
-            </div>
-          </div>
-          <div class="transport">
-            <button id="play" aria-label="Play replay">
-              <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
-                <path fill="currentColor" d="M5 3L17 10 5 17Z" />
-              </svg>
-            </button>
-            <input type="range" id="frame" min="0" max="5" value="2" aria-label="Saved frame" />
-            <output id="tick" for="frame">Trigger</output>
-          </div>
-          <div class="clipnote">
-            <div class="cliptitle">
-              <strong id="demoTitle">Replan after eight steps</strong
-              ><span id="win">✓ Settled by +20</span>
-            </div>
-            <p id="demoText">Step 0 marks the first release trigger. The bowl settles by step +20.</p>
-          </div>
-        </div>
-      </section>
-      <div class="ribbon">
-        <div class="wrap stats">
-          <div>
-            <strong>135</strong>
-            <p data-zh="次重规划请求得以省下">fewer replans</p>
-            <small data-zh="Room · 50% 上限与定额对比">Room · cap vs. quota at 50%</small>
-          </div>
-          <div>
-            <strong>+78</strong>
-            <p data-zh="次额外成功放置">successful placements gained</p>
-            <small data-zh="Room · 816 个起点与截止时间组合">Room · 816 start–deadline pairs</small>
-          </div>
-          <div>
-            <strong>+35</strong>
-            <p data-zh="个额外定位正确的样本">more correct 3D estimates</p>
-            <small data-zh="3,498 次切换 · 收益分解与直接回归对比"
-              >3,498 switches · factored vs. direct gain</small
-            >
-          </div>
-        </div>
-      </div>
-      <section class="wrap chapter" id="control">
-        <div class="chapterhead">
-          <div class="index" data-zh="01  /  动作决策">01 &nbsp; / &nbsp; Robot control</div>
-          <h2 data-zh="给机器人留出执行时间">Leave time to act.</h2>
-          <p
-            data-zh="每个起点都有三个截止时间。固定同一组重规划评分，比较两种规则。定额要求用满每个时间窗的请求数，上限允许跳过预测收益小于或等于零的请求。"
-          >
-            At each of three deadlines, the same ranking decides when to replan. A quota fills every
-            slot. A cap lets the robot act immediately when the predicted gain is zero or negative.
-          </p>
-        </div>
-        <div class="switchrow">
-          <div id="suites" class="seg">
-            <button data-suite="room" aria-pressed="true">Room</button
-            ><button data-suite="bowl" aria-pressed="false">Bowl</button>
-          </div>
-          <div class="options">
-            <span data-zh="请求比例">Call limit</span>
-            <div id="controlRates" class="seg rates"></div>
-          </div>
-        </div>
-        <div class="controlPanel">
-          <div class="chart" id="spend"></div>
-          <div class="finding" aria-live="polite">
-            <div class="kicker" data-zh="上限相对定额的提升">Cap over quota</div>
-            <strong id="controlValue"></strong>
-            <div id="controlDetail"></div>
-            <p id="controlCI"></p>
-          </div>
-        </div>
-        <p class="note" id="controlFoot"></p>
-        <section id="pool" class="pool-block">
-          <h3 data-zh="调用总数不变，重新分配给三个时间窗">One total across three deadlines</h3>
-          <p class="note" data-zh="在同一组离线轨迹上，固定评分与总调用次数，只改变名额是否可以跨时间窗分配。下方随任务和调用比例同步更新。">The same offline scores allocate the same number of calls. The second rule lets deadlines share the total.</p>
-          <div class="tablewrap"><table id="poolRows"></table></div>
-          <p class="note" id="poolDetail" aria-live="polite"></p>
-        </section>
-        <details id="bound">
-          <summary data-zh="强制定额下的最优结果">
-            The best attainable result under a quota
-          </summary>
-          <div class="proof">
-            <div>
-              <h3 data-zh="Room · 最短时间窗">Room at the shortest deadline</h3>
-              <p
-                data-zh="270 个可重规划的起点中，1 个能被挽回，100 个保持原状，169 个会由成功变为失败。按实际结果从优到劣排列，拖动滑块改变请求数。"
-              >
-                Among 270 eligible starts, replanning rescues one, leaves 100 unchanged and disrupts 169
-                successes. Move the slider to select cases in the best possible order with hindsight.
-              </p>
-              <label for="requests"
-                ><span data-zh="请求数">Requests</span> <output id="volume" for="requests"></output
-              ></label>
-              <input id="requests" type="range" min="0" max="270" value="135" />
-            </div>
-            <div>
-              <div class="legend" id="legend"></div>
-              <div id="matrix" aria-hidden="true"></div>
-              <p id="explain" aria-live="polite"></p>
-            </div>
-          </div>
-        </details>
-      </section>
-      <section class="tinted" id="localization">
-        <div class="wrap chapter">
-          <div class="chapterhead">
-            <div class="index" data-zh="02  /  三维定位">02 &nbsp; / &nbsp; 3D localization</div>
-            <h2 data-zh="识别能纠正的误差">Find the errors a switch can fix.</h2>
-            <p data-zh="对 35,000 个目标分别做两次定位，只有 1,019 个目标的对错发生变化。Kairos 分别估计切换后改变对错的概率，以及发生变化时改对的概率。">
-              Direct and ray estimates share a depth prediction. Only 1,019 of 35,000 targets change correctness. Kairos estimates how often a switch changes the outcome and how often that change corrects an error.
-            </p>
-          </div>
-          <div class="gain-model">
-            <div><b>q</b><span data-zh="对错发生变化的概率">Chance of a change</span></div>
-            <div><b>p</b><span data-zh="变化时改对的条件概率">Chance of a rescue given a change</span></div>
-            <div><b>q(2p − 1)</b><span data-zh="预期净收益">Expected gain</span></div>
-          </div>
-          <div class="rank-row">
-            <label for="rankChoice" data-zh="比较方法">Compare against</label>
-            <select id="rankChoice" class="model-picker"></select>
-          </div>
-          <div class="switchrow">
-            <strong class="subline" id="kCount"></strong>
-            <div class="options">
-              <span data-zh="切换比例">Switch rate</span>
-              <div id="geoRates" class="seg rates"></div>
-            </div>
-          </div>
-          <div class="controlPanel">
-            <div class="chart" id="gain"></div>
-            <div class="finding purple" aria-live="polite">
-              <div class="kicker" data-zh="分解收益与所选对照的差值">Factored minus selected</div>
-              <strong id="geoValue"></strong>
-              <div id="geoDetail"></div>
-              <p id="geoCI"></p>
-            </div>
-          </div>
-          <p class="note" data-zh="两种估计共享预测深度。切换次数在每折内向下取整。误差不超过真实深度的 10% 计为正确。输入包括框、已提供的内参和首次预测。">
-            Each fold rounds the switch count down. A correct estimate lies within 10% of the reference depth. Inputs comprise the box, available camera intrinsics and the first estimate.
-          </p>
-          <details>
-            <summary data-zh="四种切换比例和四次校准轮转">Four quotas and four calibration rotations</summary>
-            <div class="tablewrap"><table id="breakdown"></table></div>
-            <p class="note"><span data-zh="依次更换校准折后，分解收益相对所选对照多答对的数量为 ">Net differences across the four choices of calibration fold are </span><strong id="rotNet"></strong>.</p>
-            <p class="note" data-zh="四种划分共享 35,000 个目标。主划分的 10% 档区间按折对 17,247 个关联组重采样 5,000 次。">
-              The four rotations share 35,000 targets. At 10% the primary split has a paired interval from 5,000 draws of 17,247 components within folds.
-            </p>
-          </details>
-        </div>
-      </section>
-      <section class="wrap chapter" id="camera-study">
-        <div class="chapterhead">
-          <div class="index" data-zh="03  /  相机内参与定位">03 &nbsp; / &nbsp; Camera information</div>
-          <h2 data-zh="相机内参与定位结果">The effect of camera intrinsics</h2>
-          <p data-zh="固定图像、目标框和模型，逐一对照 1,002 个场景的两次回答。第二次提供相机内参 K。选择模型，再调整允许请求内参的次数。">The image, target box and checkpoint stay fixed. Each of 1,002 scenes has two answers, one with camera intrinsics K and one without. Pick a checkpoint and set a request limit.</p>
-          <div class="modelChoice">
-            <label for="checkpoint" data-zh="评测模型">Checkpoint</label>
-            <select id="checkpoint"></select>
-          </div>
-          <p id="modelEffect" aria-live="polite"></p>
-        </div>
-        <div class="pairedStrip" id="pairedStrip"></div>
-        <div class="switchrow">
-          <strong id="cameraVolume" class="subline"></strong>
-          <div class="options">
-            <span data-zh="请求比例">Request rate</span>
-            <div class="seg rates" id="cameraRates"></div>
-          </div>
-        </div>
-        <div class="controlPanel">
-          <div class="chart" id="cameraBars"></div>
-          <div class="finding" aria-live="polite">
-            <div class="kicker" data-zh="收益排序下的正确总数">Correct with gain ranking</div>
-            <strong id="cameraTotal"></strong>
-            <div id="cameraCount"></div>
-            <p id="cameraInterval"></p>
-          </div>
-        </div>
-        <p
-          class="note"
-          data-zh="两种排序来自另一组 96 个场景。它们只使用目标框和第一次预测，先确定请求分配，再按配对结果计算收益。随机分配使用期望值。"
-        >
-          Both rankings transfer from a separate 96-scene study. They rank scenes from the target box and first
-          prediction to allocate requests before scoring the paired outcomes. Random selection shows its
-          expected gain.
-        </p>
-        <details>
-          <summary data-zh="查看两个基座的配对结果与格式检查">
-            Parent checkpoints and JSON formatting
-          </summary>
-          <div class="tablewrap"><table id="checkpointRows"></table></div>
-          <p
-            class="note"
-            data-zh="三维定位各条件分母为 1,002，通用题为 642。4B 使用公开基座，9B 使用经过空间训练的基座。各行对比同一模型的两个输入条件。主评分要求严格 JSON 和正深度。只移除完整的 Markdown 代码围栏后，4B 在两种条件下分别有 1 个和 3 个定位答案通过几何标准。"
-          >
-            Location counts cover 1,002 scenes per condition and general exact matches cover 642 questions.
-            The 4B parent is the public checkpoint. The 9B parent has prior spatial training. Compare
-            prompts within each row. Primary scoring requires strict JSON and positive depth. Removing
-            complete Markdown fences alone yields one and three 4B location passes, respectively.
-          </p>
-          <a
-            class="textlink"
-            href="https://github.com/Knowin-29/Kairos/blob/main/docs/results.md#camera-intrinsics"
-            data-zh="查看配对统计 ↗"
-            >Read the paired analysis ↗</a
-          >
-        </details>
-      </section>
-      <section class="wrap chapter" id="model-comparison">
-<div class="chapterhead"><div class="index"><span data-zh="04  /  模型对照">04  /  Model comparison</span></div><h2><span data-zh="坐标表示与三维定位">Coordinate targets and localization</span></h2>
-<p><span data-zh="全量 K 为全部 35,000 条中心定位训练样本提供相机内参。XYZ 只为其中一半提供内参。射线与深度组沿用 XYZ 的输入，改变输出表示。4B 的内参覆盖率对照还改变了微批分组，两种输出表示的分组一致。">Full K supplies camera intrinsics on all 35,000 center examples. XYZ supplies them on half, and Ray + depth receives those same inputs while changing the target. The 4B exposure comparison also changes the grouping of examples within microbatches. The two representation arms share a grouping.</span></p>
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kairos · The last policy query and the last arm motion</title>
+<meta name="description" content="Follow the final action block of a robot placing an object. Compare the timing of release, policy calls and physical settlement across 27 simulated tasks.">
+<meta name="theme-color" content="#fcfbf8"><link rel="icon" href="assets/kairos.svg">
+<link rel="stylesheet" href="placement.css">
+<script>if(location.protocol!=='file:'&&/^#(replay|control|localization|camera-study|external|format-study|reproduce|pooled|checkpoints|models)$/.test(location.hash))location.replace('archive.html'+location.search+location.hash)</script>
+</head><body>
+<header><nav><a class="brand" href="#start"><img src="assets/kairos.svg" alt="">Kairos</a>
+<a href="#measure" data-zh="对照实验">Experiments</a><a href="#timing" data-zh="收尾动作">Timing</a><a href="archive.html" id="archive" data-zh="历史实验">Archive</a>
+<button id="language">中文</button><a class="repo" href="https://github.com/Knowin-29/Kairos">GitHub ↗</a></nav></header>
+<main id="start">
+<section class="hero">
+<div><div class="kicker" data-zh="机器人放置　/　仿真实验">ROBOTIC PLACEMENT　/　SIMULATION</div>
+<h1><span data-zh="最后一次预测">The last query.</span><br><em data-zh="最后一步动作">The last motion.</em></h1>
+<p class="intro" data-zh="一步张爪指令发出后，手臂还能继续动，物体也可能正在下落。Kairos 把模型调用、手臂动作和物体落稳分开计量。">One prediction can contain the release and several more arm movements. Kairos separates the cost of the last prediction from the motion that follows.</p>
+<div class="actions"><a class="button" href="#measure" data-zh="看配对结果 ↓">Compare outcomes ↓</a><a href="https://github.com/Knowin-29/Kairos/blob/main/docs/placement.md" data-zh="复现实验 ↗">Reproduce ↗</a></div>
 </div>
-<div class="tablewrap"><table><thead><tr><th><span data-zh="模型">Model</span></th><th><span data-zh="设置">Arm</span></th><th><span data-zh="无内参">Without K</span></th><th><span data-zh="有内参">With K</span></th><th><span data-zh="通用题">General</span></th><th><span data-zh="变化百分点 [95% 区间]">Change in pp [95% CI]</span></th></tr></thead><tbody><tr><td>4B</td><td><span data-zh="基座">Parent</span></td><td>0</td><td>0</td><td>493</td><td>+0.00 [0.00, 0.00]</td></tr>
-<tr><td>4B</td><td><span data-zh="全量 K">Full K</span></td><td>761</td><td>809</td><td>616</td><td>+4.79 [2.20, 7.39]</td></tr>
-<tr><td>4B</td><td><span data-zh="XYZ">XYZ</span></td><td>771</td><td>770</td><td>613</td><td>-0.10 [-1.50, 1.30]</td></tr>
-<tr><td>4B</td><td><span data-zh="射线与深度">Ray + depth</span></td><td>752</td><td>798</td><td>615</td><td>+4.59 [2.20, 7.09]</td></tr>
-<tr><td>9B</td><td><span data-zh="基座">Parent</span></td><td>77</td><td>158</td><td>625</td><td>+8.08 [6.29, 9.98]</td></tr>
-<tr><td>9B</td><td><span data-zh="全量 K">Full K</span></td><td>670</td><td>866</td><td>628</td><td>+19.56 [16.37, 22.75]</td></tr>
-<tr><td>9B</td><td><span data-zh="XYZ">XYZ</span></td><td>797</td><td>834</td><td>630</td><td>+3.69 [1.80, 5.59]</td></tr>
-<tr><td>9B</td><td><span data-zh="射线与深度">Ray + depth</span></td><td>756</td><td>807</td><td>627</td><td>+5.09 [2.40, 7.68]</td></tr></tbody></table></div>
-<p class="note"><span data-zh="两种定位条件分别使用同一批 1,002 个场景，通用题共 642 道。最后一列是同一行加入内参后的定位成功率变化。">Location counts cover the same 1,002 scenes in each condition. General counts cover 642 questions. The last column measures the effect of adding K within each row.</span></p>
-<p class="note"><span data-zh="9B 全量内参组请求 100 次时，收益排序答对 710 个，风险排序答对 692 个。收益排序多纠正 7 个错误，少损失 11 个原本正确的答案。">At 100 requests on the 9B Full K checkpoint, gain ranking reaches 710 correct estimates. Risk ranking reaches 692. Gain ranking rescues seven more misses and loses 11 fewer correct answers.</span></p>
-<details><summary><span data-zh="方向、深度与三维定位通过率">Direction, depth and the 3D pass criterion</span></summary>
-<p class="note"><span data-zh="射线与深度组的射线误差中位数在 4B、9B 上分别下降 10.9% 和 16.4%。最终定位还取决于深度。每行覆盖 2,004 次定位。中心和深度误差均除以真实深度，误差取有效预测的中位数。">Predicting ray and depth reduces the median ray error by 10.9% for 4B and 16.4% for 9B. Success also depends on depth. Each row covers 2,004 prompts. Center and depth errors are relative to true depth. Errors are medians over valid responses.</span></p>
-<div class="tablewrap"><table><thead><tr><th><span data-zh="模型">Model</span></th><th><span data-zh="设置">Arm</span></th><th><span data-zh="有效">Valid</span></th><th><span data-zh="正确">Correct</span></th><th><span data-zh="通过率（%）">Pass (%)</span></th><th><span data-zh="中心误差">Center</span></th><th><span data-zh="深度误差">Depth</span></th><th><span data-zh="射线误差">Ray</span></th></tr></thead><tbody><tr><td>4B</td><td><span data-zh="基座">Parent</span></td><td>48</td><td>0</td><td>0.00</td><td>0.47034</td><td>0.23782</td><td>0.38799</td></tr>
-<tr><td>4B</td><td><span data-zh="全量 K">Full K</span></td><td>2004</td><td>1570</td><td>78.34</td><td>0.05312</td><td>0.04907</td><td>0.01029</td></tr>
-<tr><td>4B</td><td><span data-zh="XYZ">XYZ</span></td><td>2004</td><td>1541</td><td>76.90</td><td>0.05555</td><td>0.05110</td><td>0.01099</td></tr>
-<tr><td>4B</td><td><span data-zh="射线与深度">Ray + depth</span></td><td>2004</td><td>1550</td><td>77.35</td><td>0.05333</td><td>0.04905</td><td>0.00979</td></tr>
-<tr><td>9B</td><td><span data-zh="基座">Parent</span></td><td>2004</td><td>235</td><td>11.73</td><td>0.25093</td><td>0.22858</td><td>0.06786</td></tr>
-<tr><td>9B</td><td><span data-zh="全量 K">Full K</span></td><td>2004</td><td>1536</td><td>76.65</td><td>0.05149</td><td>0.04590</td><td>0.00847</td></tr>
-<tr><td>9B</td><td><span data-zh="XYZ">XYZ</span></td><td>2004</td><td>1631</td><td>81.39</td><td>0.04841</td><td>0.04386</td><td>0.00958</td></tr>
-<tr><td>9B</td><td><span data-zh="射线与深度">Ray + depth</span></td><td>2004</td><td>1563</td><td>77.99</td><td>0.04848</td><td>0.04530</td><td>0.00801</td></tr></tbody></table></div>
-</details>
-<p class="note"><span data-zh="4B · 固定内参覆盖率，从 XYZ 改用射线与深度后，2,004 次定位中有 216 次由错转对、207 次由对转错。成功率变化为 +0.45 [-2.10, 2.99] 个百分点。">4B · Switching from XYZ to ray and depth at matched camera exposure changed 216 failures to passes and 207 passes to failures across 2,004 prompts. The change was +0.45 [-2.10, 2.99] percentage points.</span></p>
-<p class="note"><span data-zh="9B · 固定内参覆盖率，从 XYZ 改用射线与深度后，2,004 次定位中有 156 次由错转对、224 次由对转错。成功率变化为 -3.39 [-5.69, -1.10] 个百分点。">9B · Switching from XYZ to ray and depth at matched camera exposure changed 156 failures to passes and 224 passes to failures across 2,004 prompts. The change was -3.39 [-5.69, -1.10] percentage points.</span></p>
-<details><summary><span data-zh="训练记录 · 每组 200,064 条样本，521 步">Training · 521 updates on 200,064 examples per run</span></summary>
-<div class="tablewrap"><table><thead><tr><th><span data-zh="模型">Model</span></th><th><span data-zh="设置">Arm</span></th><th><span data-zh="卡数">GPUs</span></th><th><span data-zh="累积次数">Accumulation</span></th><th><span data-zh="末步损失">Final loss</span></th><th><span data-zh="峰值 GiB">Peak GiB</span></th></tr></thead><tbody><tr><td>4B</td><td><span data-zh="全量 K">Full K</span></td><td>8</td><td>12</td><td>0.4333</td><td>13.77</td></tr>
-<tr><td>4B</td><td><span data-zh="XYZ">XYZ</span></td><td>2</td><td>48</td><td>0.4395</td><td>37.51</td></tr>
-<tr><td>4B</td><td><span data-zh="射线与深度">Ray + depth</span></td><td>2</td><td>48</td><td>0.4846</td><td>37.51</td></tr>
-<tr><td>9B</td><td><span data-zh="全量 K">Full K</span></td><td>4</td><td>24</td><td>0.4210</td><td>49.66</td></tr>
-<tr><td>9B</td><td><span data-zh="XYZ">XYZ</span></td><td>4</td><td>24</td><td>0.4291</td><td>49.66</td></tr>
-<tr><td>9B</td><td><span data-zh="射线与深度">Ray + depth</span></td><td>4</td><td>24</td><td>0.4682</td><td>49.66</td></tr></tbody></table></div>
-</details>
-<a class="textlink" href="https://github.com/Knowin-29/Kairos/blob/main/docs/results.md#camera-exposure-and-representation"><span data-zh="逐项查看对照结果 ↗">Read the comparisons ↗</span></a>
+<div class="viewer">
+<div class="label"><b data-zh="橙汁盒入篮">Orange juice into the basket</b><output id="step"></output></div>
+<div class="frames"><figure><img id="wrist" src="assets/placement/4-wrist.png" width="256" height="256" alt="Wrist camera"><figcaption data-zh="腕部">Wrist</figcaption></figure>
+<figure><img id="main" src="assets/placement/4-main.png" width="256" height="256" alt="Scene camera"><figcaption data-zh="外部">Scene</figcaption></figure></div>
+<div class="scrub"><button id="back" aria-label="Previous frame">←</button><input type="range" id="frame" min="0" max="8" value="4" aria-label="Recorded frame"><button id="next" aria-label="Next frame">→</button></div>
+<p id="moment" aria-live="polite"></p>
+</div>
 </section>
-      <section class="tinted" id="format-study">
-        <div class="wrap chapter">
-          <div class="chapterhead">
-            <div class="index" data-zh="05  /  4B 全量内参对照">05  /  4B Full K</div>
-            <h2 data-zh="单字母作答">One letter per answer</h2>
-            <p data-zh="在 200,064 个训练样本中，只修改 1,486 道选择题的提示和答案格式。固定原始权重、图片顺序和 521 次更新，交叉比较两种训练方式与两套评测题面。">We changed the prompt and target format of 1,486 multiple-choice items in a mixture of 200,064 examples. Both runs share the initial weights, image order and 521 updates. Each checkpoint answers both test layouts.</p>
-          </div>
-          <div class="format-head">
-            <span data-zh="评测题面">Test prompt</span>
-            <div class="seg">
-              <button id="alignedTest" aria-pressed="true" data-zh="统一题面">Aligned</button>
-              <button id="originalTest" aria-pressed="false" data-zh="原题面">Original</button>
-            </div>
-          </div>
-          <div id="letterDelta" aria-live="polite"></div>
-          <div class="format-columns">
-            <div id="letterCompare"></div>
-            <div id="letterTasks"></div>
-          </div>
-          <p class="note" id="letterInfo"></p>
-          <p class="note" data-zh="严格分按四个基准等权平均。复算允许固定前缀和括号，候选项分取另一次前向中得分最高的题内选项。严格分的主要变化来自输出格式。">The four benchmarks contribute equally. Format scoring accepts a fixed prefix and parentheses. Option scoring compares listed letters in a separate pass. The strict increase mainly reflects the response format.</p>
-          <details>
-            <summary data-zh="内参与空间定位 · 1,002 个配对场景">Camera intrinsics · 1,002 matched scenes</summary>
-            <div class="tablewrap"><table id="letterInternal"></table></div>
-            <p class="note" data-zh="两个模型都返回了 2,004 个有效位置。有内参时新模型多答对 23 个，无内参时少答对 74 个。这项对照测量训练格式的整体变化。">Both checkpoints return 2,004 valid positions. The new one gains 23 correct centers with intrinsics and loses 74 without them. The training change covers the instruction and target together.</p>
-          </details>
-          <details id="spatial-replay">
-            <summary data-zh="空间题复跑 · 12 个判定变化">Spatial replay · 12 changed decisions</summary>
-            <p class="note" data-zh="首两轮的 1,184 次测量中，12 题的有效数值跨过评分阈值，5 题转为通过，7 题转为失分。第三轮逐字复现了这 12 题的首轮回答。尺寸取三轴中最大的相对误差。">Among 1,184 measurements, 12 numerical answers cross a threshold, five toward success and seven away. The third run reproduces the first string in all twelve. Size reports the largest axis error.</p>
-            <div class="tablewrap"><table id="transitionRows"></table></div>
-            <p class="note" data-zh="首轮和第三轮的 1,184 个判定中，1,180 个相同。另有 4 题改变判定，2 道深度和 1 道位姿转为通过，1 道尺寸转为失分。">The first and third runs agree on 1,180 of 1,184 decisions. Four other judgments change, with two depth gains, one pose gain and one size loss.</p>
-          </details>
-          <a class="textlink" href="https://github.com/Knowin-29/Kairos/blob/main/docs/results.md#matched-4b-training" data-zh="查看四组计数和配对区间 ↗">Counts and paired intervals ↗</a>
-        </div>
-      </section>
-      <section class="wrap chapter" id="external">
-        <div class="chapterhead">
-          <div class="index" data-zh="06  /  历史权重评测">06  /  Reference checkpoints</div>
-          <h2 data-zh="八组原始权重对照">Eight reference checkpoints</h2>
-          <p data-zh="固定图像和选项，对照生成文本与候选项得分。四套题各占四分之一。">Each checkpoint sees the same images and choices. Compare its generated text with a separate score for each displayed option. The means below give each benchmark equal weight.</p>
-        </div>
-        <div class="readout-head">
-          <label for="panelModel" data-zh="评测模型">Checkpoint</label>
-          <select id="panelModel" class="model-picker"></select>
-          <div class="sample-switch" role="group" data-count="2">
-            <button id="allItems" aria-pressed="true" data-zh="全量 5,180 题">All 5,180 items</button>
-            <button id="clearItems" aria-pressed="false" data-zh="筛选后 4,998 题">Filtered 4,998</button>
-          </div>
-        </div>
-        <div class="readout" aria-live="polite">
-          <div id="panelMeans"></div>
-          <div id="panelDetails"></div>
-          <p class="panel-counts" id="panelCounts"></p>
-        </div>
-        <p class="note" data-zh="严格分要求自由生成的完整回答是题中一个选项字母。格式复算另接受括号或固定 Answer 前缀。候选项分取另一次计算中 Answer: 后分数最高的题内字母。三者的分母都包含无效回答。">Strict scoring requires a complete response consisting of one listed letter. Format rescoring also accepts parentheses or an Answer prefix. A separate forward pass ranks the listed letters after “Answer:”. Every item contributes to each denominator.</p>
-        <details id="physical">
-          <summary data-zh="148 道空间题 · 各任务通过数">Physical measurements · 148 spatial prompts</summary>
-          <div id="physicalRows"></div>
-          <p class="note" data-zh="按所选权重分别统计各任务的严格通过数。题面筛选仅影响上面的选择题。">Each count gives correct responses over all prompts for the selected checkpoint. The filter above applies only to multiple-choice items.</p>
-        </details>
-        <details>
-          <summary data-zh="题目筛选与原始记录">Source prompts and the original evaluation</summary>
-          <p class="note" id="tieStats"></p>
-          <p class="note" data-zh="所有题都保留在主表。筛选对照去掉含空选项、nan 文本或多个编号图片引用的 182 道题。4B 全量内参组在原始提示下的 5,180 份回答没有一份是单个字母。其中 3,953 份符合固定格式，3,947 份落在题内选项中，2,683 份正确。共享训练集中的 1,486 条 IconQA 字母答案都带前缀。">All source items enter the main comparison. The filtered analysis omits 182 items with blank choices, literal nan values or multiple numbered image references. Under the original prompts, 4B Full K returned no bare letters. A fixed prefix rule identified 3,953 letters. Of these, 3,947 belonged to the displayed options and 2,683 matched the key. All 1,486 letter targets in the shared IconQA training subset carry a prefix.</p>
-        </details>
-        <a class="textlink" href="https://github.com/Knowin-29/Kairos/blob/main/docs/results.md#external-evaluation" data-zh="查看逐项分数 ↗">Full scores and denominators ↗</a>
-        <a class="textlink" style="margin-left:12px" id="downloadExternal" href="data/comparison.json" download="kairos-comparison.json" data-zh="下载汇总计数 ↓">Download counts ↓</a>
-      </section>
-      <section id="reproduce" class="chapter wrap start">
-        <div>
-          <div class="index" data-zh="07  /  开始复现">07 &nbsp; / &nbsp; Reproduce</div>
-          <h2 data-zh="动手复现">Reproduction</h2>
-          <p
-            data-zh="在 CPU 上跑一组种子固定的合成示例，再读取实验汇总。复现指南列出了完整回放、4B 和 9B 训练与评测需要的数据和模型。"
-          >
-            Try the seeded synthetic example on a CPU, then inspect the measured aggregates. The guide
-            covers full replay inputs, 4B and 9B training, and paired evaluation.
-          </p>
-          <div class="actions">
-            <a
-              class="textlink"
-              href="https://github.com/Knowin-29/Kairos/blob/main/docs/reproduction.md"
-              data-zh="复现指南 ↗"
-              >Reproduction guide ↗</a
-            ><a
-              class="textlink"
-              href="https://github.com/Knowin-29/Kairos/blob/main/docs/results.md"
-              data-zh="结果报告 ↗"
-              >Results report ↗</a
-            >
-          </div>
-        </div>
-        <div class="terminal">
-          <div>
-            <span data-zh="终端 · Python 3.11+">Terminal · Python 3.11+</span
-            ><button id="copy" data-zh="复制命令">Copy commands</button>
-          </div>
-          <pre><code id="commands">git clone https://github.com/Knowin-29/Kairos.git
-cd Kairos
-python -m pip install -r requirements.txt
-python -m kairos demo
-python -m kairos.report
-python -m unittest discover -s tests</code></pre>
-        </div>
-      </section>
-    </main>
-    <footer class="wrap">
-      <a href="#top" class="brand"
-        ><img src="assets/kairos.svg" width="26" height="26" alt="" />Kairos</a
-      >
-      <span data-zh="配对实验 · 机器人控制与三维定位"
-        >Paired experiments in control and localization</span
-      >
-      <a href="data/summary.json" id="download" download="kairos-summary.json" data-zh="下载汇总数据 ↓"
-        >Download data ↓</a
-      >
-    </footer>
-    <script src="app.js"></script>
-  </body>
-</html>
+<div class="stripe">
+<div><b>27</b><span data-zh="仿真放置任务">placement tasks</span></div>
+<div><b>432</b><span data-zh="配对测试起点">matched test starts</span></div>
+<div><b>260</b><span data-zh="统一终点步数">steps per rollout</span></div>
+<div><b>2 mm</b><span data-zh="末五步位置变化上限">final position tolerance</span></div>
+</div>
+<section id="measure">
+<div class="kicker" data-zh="01　/　重放相同起点">01　/　MATCHED STARTS</div>
+<h2 data-zh="松爪以后，继续调用带来多少收益">What changes after release</h2>
+<p class="intro" id="takeaway"></p>
+<div class="bar"><div class="pills" id="schedule"><button value="h5" data-zh="每 5 步">Every 5 steps</button><button value="h10" data-zh="每 10 步">Every 10 steps</button></div>
+<div class="pills" id="suite"><button value="both" data-zh="全部">All</button><button value="Room">Room</button><button value="Bowl">Bowl</button></div></div>
+<div class="sheet"><table><thead><tr><th data-zh="控制策略">Controller</th><th data-zh="放稳">Settled</th><th data-zh="每次平均调用">Calls / start</th><th data-zh="挽回">Rescued</th><th data-zh="损失">Lost</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="sub" id="breakdown"></p>
+<p class="sub" data-zh="同一行的挽回和损失都相对同频率全程控制计算。每 5 步一组时，序贯规则在校准阶段选中了全程控制。调用次数只计算视觉动作模型的前向推理。">Rescues and losses refer to uninterrupted control at the selected frequency. At five steps per query, the sequential rule falls back to uninterrupted control after calibration. Calls count model forwards.</p>
+</section>
+<section id="timing">
+<div class="kicker" data-zh="02　/　相同的模型调用次数">02　/　IDENTICAL QUERY COUNTS</div>
+<h2 data-zh="松爪之后，手臂去哪里">Where the hand goes after release</h2>
+<div class="pair"><div><div class="frames"><figure><img src="assets/placement/open-bowl.png" alt="Open gripper held in place" width="256" height="256"><figcaption data-zh="原地张爪">Open in place</figcaption></figure><figure><img src="assets/placement/lift-bowl.png" alt="Open fingers lifted above the bowl" width="256" height="256"><figcaption data-zh="张爪上抬">Open and lift</figcaption></figure></div>
+<p class="sub" data-zh="配对的 Bowl 示例。第 100 步结束模型控制，两条路径各调用 8 次。第 260 步碗都在盘上，只有右图的手指已脱离。">Paired Bowl replay. Both paths end policy calls at step 100, after eight predictions. At step 260 the bowl sits on the plate in both images. Only the lifted fingers have cleared it.</p>
+</div><div class="timings"><div id="cuts"></div><p class="sub" id="cost"></p></div></div>
+</section>
+<section id="allocation"><div class="kicker" data-zh="03　/　固定模型调用总数">03　/　MATCHED QUERY TOTALS</div>
+<h2 data-zh="把 93 次额外调用分给 16 个起点">93 more calls for 16 starts</h2>
+<p data-zh="每 10 步调用一次时，432 个起点中有 416 个在首次松爪时退出。其余 16 个若立即上抬，全部失败。模型在这些起点继续控制，最终放稳了 8 个。">At ten steps per query, 416 of the 432 starts ended policy control at first release. Immediate lifting failed on all 16 deferred starts. Eight of those placements settled after further control.</p>
+<div class="sheet"><table><thead><tr><th data-zh="时机与动作">Timing and motion</th><th data-zh="总调用">Calls</th><th data-zh="放稳次数">Settled</th></tr></thead>
+<tbody>
+<tr><td data-zh="立即上抬">Lift immediately</td><td>4,888</td><td>375</td></tr>
+<tr><td data-zh="每个任务内重新分配等待时长，再上抬">Reassign delays within each task, then lift</td><td>4,981</td><td>376.25¹</td></tr>
+<tr><td data-zh="联合选择时机与动作">Select timing and motion</td><td>4,981</td><td>382</td></tr>
+<tr class="focus"><td data-zh="固定所选时机，动作统一为上抬">Preserve selected times, always lift</td><td>4,981</td><td>383</td></tr>
+</tbody></table></div>
+<p class="sub" data-zh="¹ 同任务内所有可行分配的精确均值。固定时机统一上抬是对本批结果的事后拆解，分母为 432 个起点。">¹ Exact mean over all feasible assignments within each task. Replacing the final motion while preserving selected times is a retrospective analysis of these 432 starts.</p>
+</section>
+<section class="earlier" id="reference"><div class="kicker" data-zh="04　/　直接执行基线">04　/　THE DIRECT REFERENCE</div>
+<h2 data-zh="旧版 Room 多成功的那一次">One more success in the earlier Room study</h2>
+<p data-zh="272 个起点在三个时限下共 816 次读数。直接执行成功 635 次。405 次重规划挽回了 8 次，同时损失 7 次，最终成功 636 次。只在中间时限重规划 270 次也达到 636 次。净差为 0.12 个百分点，按任务重采样的 95% 区间为 −0.86 至 1.23。">Across 272 starts and three deadlines, acting immediately succeeded in 635 of 816 readings. Allocating 405 replans rescued eight placements and lost seven, for 636. Replanning 270 times at the middle deadline alone also reached 636. The paired difference was 0.12 percentage points, with a task-bootstrap 95% interval from −0.86 to 1.23.</p>
+<p data-zh="即使提前知道两条轨迹的结局，也只能挽回直接执行的 181 次失败中的 11 次。因此，新实验把控制策略放到同一物理时钟下，每个起点只计一次最终结果。">Even hindsight could repair just 11 of the 181 failures by switching to the fresh plan. The placement experiment gives each start a single final reading on a shared physical clock.</p>
+</section>
+<footer><strong>Kairos</strong><a id="legacy" href="archive.html" data-zh="独立研究 · 旧版控制、三维定位与答案格式 ↗">Independent studies · Earlier control, 3D and response format ↗</a><a href="https://github.com/Knowin-29/Kairos/blob/main/docs/data/placements.json" data-zh="逐任务统计 ↗">Task counts ↗</a></footer>
+</main>
+<script src="placement-data.js"></script><script src="placement.js"></script>
+</body></html>

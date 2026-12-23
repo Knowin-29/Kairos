@@ -2,6 +2,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p ./logs
+# Task-level verification for all 44 controllers per schedule.
+# nohup bash ./scripts/run_placement.sh > ./logs/run_placement.log 2>&1 &
 # CPU replays. Run each wrapper separately when its inputs are available.
 # nohup bash ./scripts/run_room.sh > ./logs/run_room.log 2>&1 &
 # nohup bash ./scripts/run_bowl.sh > ./logs/run_bowl.log 2>&1 &
