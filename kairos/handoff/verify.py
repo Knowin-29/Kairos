@@ -93,6 +93,56 @@ def check_release(path):
                     audit["fixed_decisions"][name]["cost"]
                     == out[key]["paired"]["calls"]
                 )
+    panels = dict(src["common_lift"])
+    if "independent" in src:
+        panels["independent"] = src["independent"]
+    for label, panel in panels.items():
+        h = 5 if label == "h5" else 10
+        rep = label in ("independent", "repeat")
+        original = (
+            src["independent"]["by_task"] if rep else src["tasks_by_policy"][label]
+        )
+        base = np.array(original["full"])
+        assert base.shape == (27, 4) and np.all(base[:, 1] == 16 * (240 // h))
+        test = panel["by_task"]
+        assert set(test) == set(panel["summary"])
+        if label != "independent":
+            assert len(test) == 30
+        for name, rows in test.items():
+            x = np.array(rows)
+            assert x.shape == (27, 4) and np.all(x >= 0)
+            assert np.all((x[:, 1] > 0) & (x[:, 1] <= base[:, 1]))
+            assert np.all(x[:, 2] <= base[:, 0]) and np.all(x[:, 3] <= 16 - base[:, 0])
+            assert np.array_equal(x[:, 0] - base[:, 0], x[:, 3] - x[:, 2])
+            ci = np.percentile(
+                (draws @ (x[:, 0] - base[:, 0])) * (100 / n), [2.5, 97.5]
+            )
+            y = x.sum(0)
+            assert panel["summary"][name] == dict(
+                hits=int(y[0]),
+                calls=int(y[1]),
+                lost=int(y[2]),
+                rescued=int(y[3]),
+                ci=[round(float(v), 4) for v in ci],
+            )
+            if name.endswith("_replay"):
+                original_key = name.removesuffix("_replay")
+                assert np.array_equal(x[:, 1], np.asarray(original[original_key])[:, 1])
+        if label == "independent":
+            assert test["timed_lift"] == panels["repeat"]["by_task"]["paired_replay"]
+            assert (
+                panel["summary"]["timed_lift"]["hits"] == panel["randomized"]["actual"]
+            )
+            for rule, cmp in [
+                ("rise0", "timing_vs_immediate"),
+                ("open0", "immediate_lift_vs_open"),
+            ]:
+                reference = "timed_lift" if rule == "rise0" else "rise0"
+                measured = (
+                    panel["summary"][reference]["hits"] - panel["summary"][rule]["hits"]
+                )
+                assert measured == panel[cmp]["won"] - panel[cmp]["lost"]
+        print(label, len(test), "common withdrawal or independent comparisons checked")
     return out
 
 

@@ -32,17 +32,19 @@
 </div>
 <section id="measure">
 <div class="kicker" data-zh="01　/　重放相同起点">01　/　MATCHED STARTS</div>
-<h2 data-zh="松爪以后，继续调用带来多少收益">What changes after release</h2>
+<h2 data-zh="撤手动作会改变策略排名">A common lift changes the ranking</h2>
 <p class="intro" id="takeaway"></p>
 <div class="bar"><div class="pills" id="schedule"><button value="h5" data-zh="每 5 步">Every 5 steps</button><button value="h10" data-zh="每 10 步">Every 10 steps</button></div>
 <div class="pills" id="suite"><button value="both" data-zh="全部">All</button><button value="Room">Room</button><button value="Bowl">Bowl</button></div></div>
+<div class="bar modes"><div class="pills" id="comparison" aria-label="Motion comparison"><button value="original" data-zh="各自的收尾动作">Original</button><button value="common" data-zh="统一短抬">Same lift</button><button value="refit" data-zh="重新校准">Recalibrated</button></div></div>
+<p id="context" class="sub" aria-live="polite"></p>
 <div class="sheet"><table><thead><tr><th data-zh="控制策略">Controller</th><th data-zh="放稳">Settled</th><th data-zh="每次平均调用">Calls / start</th><th data-zh="挽回">Rescued</th><th data-zh="损失">Lost</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p class="sub" id="breakdown"></p>
 <p class="sub" data-zh="同一行的挽回和损失都相对同频率全程控制计算。每 5 步一组时，序贯规则在校准阶段选中了全程控制。调用次数只计算视觉动作模型的前向推理。">Rescues and losses refer to uninterrupted control at the selected frequency. At five steps per query, the sequential rule falls back to uninterrupted control after calibration. Calls count model forwards.</p>
 </section>
 <section id="timing">
 <div class="kicker" data-zh="02　/　相同的模型调用次数">02　/　IDENTICAL QUERY COUNTS</div>
-<h2 data-zh="松爪之后，手臂去哪里">Where the hand goes after release</h2>
+<h2 data-zh="手指脱离与物体落稳">Finger clearance and support</h2>
 <div class="pair"><div><div class="frames"><figure><img src="assets/placement/open-bowl.png" alt="Open gripper held in place" width="256" height="256"><figcaption data-zh="原地张爪">Open in place</figcaption></figure><figure><img src="assets/placement/lift-bowl.png" alt="Open fingers lifted above the bowl" width="256" height="256"><figcaption data-zh="张爪上抬">Open and lift</figcaption></figure></div>
 <p class="sub" data-zh="配对的 Bowl 示例。第 100 步结束模型控制，两条路径各调用 8 次。第 260 步碗都在盘上，只有右图的手指已脱离。">Paired Bowl replay. Both paths end policy calls at step 100, after eight predictions. At step 260 the bowl sits on the plate in both images. Only the lifted fingers have cleared it.</p>
 </div><div class="timings"><div id="cuts"></div><p class="sub" id="cost"></p></div></div>

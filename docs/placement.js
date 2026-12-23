@@ -9,7 +9,7 @@ if (!url.searchParams.has('lang')) {
 const t = (en, cn) => zh ? cn : en;
 const elements = document.querySelectorAll('[data-zh]');
 elements.forEach(node => node.dataset.en = node.textContent);
-let h='h5', suite='both';
+let h='h5', suite='both', comparison='original';
 const views=[120,140,160,164,170,178,194,218,260];
 const notes=[
  ['The carton is in the gripper. The robot is still carrying it to the basket.','夹爪握住橙汁盒，正在向篮子移动。'],
@@ -34,21 +34,40 @@ function frame(){
  $('frame').setAttribute('aria-valuetext',$('step').textContent);
 }
 function select(){
- for(const id of ['schedule','suite']) {
-  $(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===(id==='suite'?suite:h))));
+ for(const id of ['schedule','suite','comparison']) {
+  $(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===(id==='suite'?suite:id==='comparison'?comparison:h))));
  }
  const q=source[h][suite], d=q.data, n=q.n;
- const names=[
+ const original=[
   ['full','Uninterrupted','全程控制'],['simple','Calibrated fixed rule','校准选出的固定规则'],
   ['open0','Open at first release','首次松爪后张爪保持'],['rise0','Open and lift','张爪并上抬'],
   ['hold30','30-step retention head','30 步保持预测'],['forest','Randomized trees','随机树集成'],
   ['single_gate','One opportunity','单次决策'],['only_now','Myopic decision','忽略后续机会'],['paired','Sequential handoff','序贯退出'],
   ['ensemble','Temporal ensemble','时序集成'],['ensembleEnd','Ensemble at first release','时序集成后首次松爪退出']
  ];
+ const shared=[
+ ['full','Uninterrupted','全程控制'],['rise0','Immediate lift','立即短抬']];
+ const common=[...shared,
+ ['forest_replay','Randomized trees','随机树集成'],
+ ['hold30_replay','30-step retention','30 步保持预测'],
+ ['cached_harm_replay','Cached preservation','缓存特征预测保留成功'],
+ ['single_gate_replay','One opportunity','单次决策'],
+ ['paired_replay','Sequential handoff','序贯退出']];
+ const refit=[...shared,
+ ['task_delay','Task-specific delay','分任务固定延时'],
+ ['descent','Aperture and descent','开度和下降速度'],
+ ['forest','Randomized trees','随机树集成'],
+ ['retention','30-step retention','30 步保持预测'],
+ ['preservation','Preservation head','成功保留预测']];
+ const names={original,common,refit}[comparison];
+ const table=comparison==='original'?d:{...d,...q.matched};
+ const detail=h==='h10'?['hold30','hold30_replay','30-step retention','30 步保持预测']:['forest','forest_replay','Randomized trees','随机树集成'];
+ const row=d[detail[0]],fixed=q.matched[detail[1]];
+ $('context').textContent=comparison==='original'?t('Each controller follows its own final motion. Choose Same lift to compare the same exit times with a common withdrawal.','各策略先执行自己的收尾动作。选择“统一短抬”可保留原时机，只更换撤手动作。'):comparison==='common'?t(detail[2]+' at the same stopping times. Stable placements change from '+row.s+' to '+fixed.s+' with '+Math.round(row.c*n).toLocaleString('en-US')+' calls in both cases.','固定每个起点的停止时机，'+detail[3]+'的放稳数从 '+row.s+' 变为 '+fixed.s+'。两种动作的总调用均为 '+Math.round(row.c*n).toLocaleString('en-US')+' 次。'):t('All controllers lift after handoff. Thresholds are selected again on separate calibration starts. The number of calls may change.','交接后统一短抬，在独立校准组重新选择阈值。此时各方法的调用数也会变化。');
  $('rows').replaceChildren();
  for(const [key,en,cn]of names){
-   if(!d[key])continue;
-   const r=d[key];const tr=document.createElement('tr');
+   if(!table[key])continue;
+   const r=table[key];const tr=document.createElement('tr');
    if(key==='rise0')tr.className='focus';
    for(const text of [t(en,cn),r.s+'/'+n,r.c.toFixed(2),r.g,r.l]){
      const td=document.createElement('td');td.textContent=text;tr.append(td);
@@ -82,7 +101,7 @@ function refresh(){
  for(const [id,en,cn]of [['back','Previous frame','上一帧'],['frame','Recorded frame','仿真画面'],['next','Next frame','下一帧']])$(id).setAttribute('aria-label',t(en,cn));
  frame();select();
 }
-for(const id of ['schedule','suite'])$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{if(id==='suite')suite=b.value;else h=b.value;select()});
+for(const id of ['schedule','suite','comparison'])$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{if(id==='suite')suite=b.value;else if(id==='comparison')comparison=b.value;else h=b.value;select()});
 $('back').onclick=()=>{$('frame').stepDown();frame()};
 $('next').onclick=()=>{$('frame').stepUp();frame()};
 $('frame').oninput=frame;

@@ -25,7 +25,26 @@ A frozen π₀.₅ policy predicts ten commands per call. We evaluate two execut
 
 At five steps per query, **29 of the 37 additional placements** failed only the finger-clearance check before lifting. The native goal counts were 412 in both arms. The gain concerns independent support after release. Intervals resample tasks within the two suites.
 
-## Which releases benefit from further control
+## A common withdrawal changes the ranking
+
+The original stopping rules sent different commands after their last prediction. We replayed each recorded decision with a short lift. The robot made exactly the same calls as before, including every extra call for a fresh observation.
+
+| Actions per call | Stopping rule | Total queries | Original settled | Same timing with lift | Rescued / lost with lift |
+|---:|---|---:|---:|---:|---:|
+| 5 | Randomized trees | 10,161 | 373 | **389** | 26 / 2 |
+| 5 | 30-step retention | 10,975 | 378 | 381 | 18 / 2 |
+| 5 | One opportunity | 9,880 | 384 | 384 | 26 / 7 |
+| 5 | Sequential handoff | 20,736 | 365 | 365 | 0 / 0 |
+| 10 | Randomized trees | 5,129 | 363 | 383 | 21 / 6 |
+| 10 | 30-step retention | 5,571 | 360 | **385** | 21 / 4 |
+| 10 | One opportunity | 5,145 | 382 | 383 | 21 / 6 |
+| 10 | Sequential handoff | 4,981 | 382 | 383 | 22 / 7 |
+
+At ten actions per call, sequential handoff led the retention head by 22 placements with their original motions. With a common lift, it settled two fewer objects and made 590 fewer queries. The retention head gained 25 placements from changing the last motion alone. The sequential rule gained one. Rescues and losses compare against uninterrupted control at the same cadence.
+
+Recalibration answers a separate question. We fitted the terminal heads to lifted outcomes and selected thresholds again. At five actions per call the trees then settled 382 objects in 9,755 calls. At ten actions per call a simple aperture and descent threshold settled 380 in 5,022 calls. These additional comparisons were designed after inspecting the first 432 test starts. The replay includes all 18 recorded schedules and 12 recalibrated controls per cadence.
+
+## The value of delaying withdrawal
 
 The controller estimates the probability of losing a placement that further policy calls could save. It compares immediate handoff with the value of waiting until a later opportunity. All decisions rely on observed motion and cached policy features. Simulator contacts enter the scoring code.
 
@@ -42,7 +61,7 @@ At ten steps per query, the sequential rule deferred 16 of 432 exits. All 16 wou
 
 The sequential rule made **51.96% fewer calls** than uninterrupted control. The paired change was +3.24 percentage points [−0.23, 7.41]. Bowl moved from 116 to 134 of 160. Room moved from 252 to 248 of 272. At five steps per query the calibrated sequential rule continued to the end, while the single-decision rule reached 384 of 432 in 9,880 calls.
 
-**What the timing contributes.** A retrospective check fixes the last motion to a lift. The selected delays give 383 settlements, compared with an exact mean of 376.25 after reassigning those same delays within each task. Both versions make 4,981 calls. The [exact calculation](kairos/handoff/exact.py) preserves every task's count of feasible delays.
+**Timing at equal cost.** A retrospective check fixes the last motion to a lift. The selected delays give 383 settlements, compared with an exact mean of 376.25 after reassigning those same delays within each task. Both versions make 4,981 calls. The [exact calculation](kairos/handoff/exact.py) preserves every task's count of feasible delays.
 
 ## Recompute the paired results
 
@@ -52,7 +71,7 @@ python -m kairos.handoff.verify
 python -m unittest discover -s tests
 ```
 
-The verifier rebuilds total calls, gains, losses and task intervals for 44 rules at both frequencies from [the public task aggregates](docs/data/placements.json). The [reproduction guide](docs/placement.md) covers local arrays, the model heads and the frozen calibration settings. Individual trajectories and weights remain separate from this repository.
+The verifier rebuilds total calls, gains, losses and task intervals for 44 original rules and 30 common-lift comparisons at each frequency from [the public task aggregates](docs/data/placements.json). The [reproduction guide](docs/placement.md) covers local arrays, the model heads and the frozen calibration settings. Individual trajectories and weights remain separate from this repository.
 
 | Implementation | Purpose |
 |---|---|

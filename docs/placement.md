@@ -32,7 +32,9 @@ The public snapshot carries task aggregates and the analysis code. Refitting the
 python -m pip install -r requirements-placement.txt
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 python -m kairos.handoff.compare freeze data/placement selection.json
+python -m kairos.handoff.common freeze data/placement selection.json results
 python -m kairos.handoff.compare score data/placement selection.json results
+python -m kairos.handoff.common score data/placement selection.json results
 python -m kairos.handoff.metrics data/placement selection.json results
 python -m kairos.handoff.timing data/within results/summary.json selection.json results/timing.json
 ```
@@ -53,6 +55,12 @@ The first command for `compare` seals the sources, all fitting inputs, calibrati
 [features.py](../kairos/handoff/features.py) specifies the observed descriptors. The feature vector excludes object states, contact predicates, target identities and evaluation labels. The calibrated regression heads train on the first six fitting indices and select by error on the next two before refitting on all eight. The 30-step retention comparison adapts the target of [Yang et al.](https://arxiv.org/pdf/2612.19947) to these opportunities and the common endpoint. A prediction from a fresh query costs an additional pass on a stopped episode. The heads have access to the previous prediction at no additional query cost when labeled as cached.
 
 The optional within-block input has files `tNN.npz` with 80 rows per task. The 64 standard rows carry block sizes 5 and 10 for every start. Add one ensemble row with size code 0 after each test start. Each row stores `id`, `stamp` (initial image fingerprint), `y[4,3,2]` for cut, one, end and full in that order, `cost` at the release block, `total` calls to finish, `eligible`, `tail` (number of affected arm commands including the opening action) and `why[4,7]`. The seven terminal flags cover goal, opening, support, finger clearance, stability, protected displacement and lift.
+
+## Replaying the same timing with a common lift
+
+[Common motion](../kairos/handoff/common.py) reconstructs 18 original stopping schedules and 12 new calibration choices per cadence. The common settings lock covers the original calibration inputs and the source files. A name ending in `_replay` changes the motion after the decision and preserves the original query charges. Full control is an identity check. Methods without that suffix obtain their own thresholds on the 216 calibration starts. The input arrays remain the same. Compare `results/common-5.json` and `results/common-10.json` to `common_lift.h5.by_task` and `common_lift.h10.by_task` in the published data.
+
+[Matched controls](../kairos/handoff/matched.py) include a gripper aperture threshold, a rule that also checks the last vertical increment, a single delay across tasks and a separate delay for each known task. The latter solves a finite assignment problem on calibration starts, minimizing calls subject to four losses in total. The tree, nearest-state, and retention baselines receive the same lift. Heads that predict terminal outcomes train on lifted branches. The 30-step retention target stays fixed.
 
 ## Reading the controls
 

@@ -6,7 +6,7 @@ from scipy.linalg import eigh
 from .decisions import SEED, scale
 
 
-def view(d, kind):
+def view(d, kind, motion=2):
     mask = d["mask"].copy()
     if kind == "retain":
         mask &= d["hold"] >= 0
@@ -14,9 +14,9 @@ def view(d, kind):
     elif kind == "now":
         y = d["instant"]
     elif kind == "terminal":
-        y = d["y"][:, :, 2, 2, 0]
+        y = d["y"][:, :, motion, 2, 0]
     elif kind == "learned_loss":
-        y = 1.0 - d["full"][:, None, 2, 0] * (1.0 - d["y"][:, :, 2, 2, 0])
+        y = 1.0 - d["full"][:, None, 2, 0] * (1.0 - d["y"][:, :, motion, 2, 0])
     else:
         raise ValueError(kind)
     return mask, y
@@ -41,7 +41,12 @@ def nn(train, y, other):
             loss.backward()
             opt.step()
     with torch.no_grad():
-        return model(torch.as_tensor(other, dtype=torch.float32))[:, 0].cpu().numpy().astype(float)
+        return (
+            model(torch.as_tensor(other, dtype=torch.float32))[:, 0]
+            .cpu()
+            .numpy()
+            .astype(float)
+        )
 
 
 def ridge(x, y, z, grid):
@@ -50,12 +55,13 @@ def ridge(x, y, z, grid):
     lam, Q = eigh(x @ x.T, check_finite=False)
     # Dual ridge, centered labels. Only the training fold defines the intercept.
     return ((z @ x.T) @ Q) @ (
-        (Q.T @ (y - y.mean()))[:, None] / (np.maximum(lam, 0)[:, None] + np.asarray(grid))
+        (Q.T @ (y - y.mean()))[:, None]
+        / (np.maximum(lam, 0)[:, None] + np.asarray(grid))
     ) + y.mean()
 
 
-def head(fit, q, kind, field="query", network=True):
-    mask, truth = view(fit, kind)
+def head(fit, q, kind, field="query", network=True, motion=2):
+    mask, truth = view(fit, kind, motion)
     parts = fit["id"][:, 1]
     left = mask & (parts[:, None] <= 22)
     right = mask & ~left
@@ -81,7 +87,10 @@ def head(fit, q, kind, field="query", network=True):
         name = "Ridge-" + str(grid[i])
     score[avail] = p
     return score, dict(
-        model=name, mse=mse.tolist(), fit_count=int(mask.sum()), validation_count=int(right.sum())
+        model=name,
+        mse=mse.tolist(),
+        fit_count=int(mask.sum()),
+        validation_count=int(right.sum()),
     )
 
 
@@ -99,13 +108,17 @@ def cosine(fit, q):
     return score
 
 
-def physical_risk(fit, q):
+def physical_risk(fit, q, motion=0):
     from sklearn.ensemble import ExtraTreesRegressor
 
     valid = fit["mask"]
-    y = 1.0 - fit["full"][:, None, 2, 0] * (1.0 - fit["y"][:, :, 0, 2, 0])
+    y = 1.0 - fit["full"][:, None, 2, 0] * (1.0 - fit["y"][:, :, motion, 2, 0])
     model = ExtraTreesRegressor(
-        n_estimators=256, min_samples_leaf=4, max_features=0.6, random_state=SEED, n_jobs=1
+        n_estimators=256,
+        min_samples_leaf=4,
+        max_features=0.6,
+        random_state=SEED,
+        n_jobs=1,
     )
     model.fit(fit["feat"][valid], y[valid].astype(float))
     score = np.zeros_like(q["mask"], float)
