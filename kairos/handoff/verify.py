@@ -69,6 +69,33 @@ def check_release(path):
                     v["success"] - arm["end"]["success"]
                     == flips[:, 0].sum() - flips[:, 1].sum()
                 )
+        tasks = panel["by_task"]
+        assert (
+            len(tasks) == 27 and sum(t["calls"] for t in tasks) == arm["end"]["calls"]
+        )
+        for j, kind in enumerate(("cut", "one", "end", "full")):
+            assert arm[kind]["success"] == sum(t["settled"][j] for t in tasks)
+            assert arm[kind]["goal"] == sum(t["goal"][j] for t in tasks)
+        for task in tasks:
+            assert (
+                task["end_rescues"] - task["end_losses"]
+                == task["settled"][2] - task["settled"][1]
+            )
+            assert 0 <= task["contact_only"] <= task["end_rescues"]
+            for settled, relaxed, native in zip(
+                task["settled"], task["without_clearance"], task["goal"], strict=True
+            ):
+                assert 0 <= settled <= relaxed <= native <= 16
+            if task["unchanged_goal"] == 16:
+                assert len(set(task["goal"][:3])) == 1
+        if m == "h10":
+            bowl = tasks[17:]
+            assert sum(t["unchanged_goal"] for t in bowl) == 160
+            assert [
+                sum(t[k] for t in bowl)
+                for k in ("end_rescues", "end_losses", "contact_only")
+            ] == [22, 1, 20]
+        print(m, "three matched cuts verified")
     x = src["earlier_room"]
     assert x["direct"] + x["rescued"] - x["lost"] == x["shared"]
     assert x["direct"] + x["recoverable"] == x["ceiling"]

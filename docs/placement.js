@@ -91,6 +91,28 @@ function select(){
  }
  $('cost').textContent=t('Each rule averaged '+r.c.toFixed(2)+' calls across these '+n+' starts. Native goal counts for open and lift are '+q.native[0]+' and '+q.native[1]+'.','三种收尾动作的平均调用次数均为 '+r.c.toFixed(2)+'。按原生目标计算，原地张爪和上抬分别成功 '+q.native[0]+' 次和 '+q.native[1]+' 次。');
 }
+let cutSuite='Bowl', reading='values';
+function renderBlock(){
+ for(const id of ['cutSuite','reading']){
+   $(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===(id==='cutSuite'?cutSuite:reading))));
+ }
+ const d=source.block[cutSuite], n=source.h10[cutSuite].n;
+ $('blockRows').replaceChildren();
+ for(const [a,en,cn] of [['h5','Five steps','五步'],['h10','Ten steps','十步'],['te','Ensemble','时序集成']]){
+   const q=d[a],tr=document.createElement('tr');
+   if(a==='h10')tr.className='focus';
+   for(const x of [t(en,cn),q.calls.toLocaleString('en-US'),...q[reading]]){
+     const cell=document.createElement('td');cell.textContent=x;tr.append(cell);
+   }
+   $('blockRows').append(tr);
+ }
+ const after=d.h10[reading][1],end=d.h10[reading][2];
+ $('blocknote').textContent=t(
+ 'At ten steps per query, executing one opening command gives '+after+' of '+n+' successes. Finishing the block gives '+end+' at the same cost.',
+ '每十步查询一次时，只执行第一步张爪动作有 '+after+'/'+n+' 次成功。执行完整动作块有 '+end+'/'+n+' 次成功，调用次数相同。')+
+ (cutSuite==='Bowl'?t(' The same 149 Bowl starts meet the native goal in all three cuts. Finishing the block rescues 22 stable placements and loses one. In 20 rescues, finger contact was the sole failing check.',' 三种截断中同样的 149 个初态达到原生目标。严格判据下，执行完整块救回 22 次、损失 1 次。20 次救回只涉及手指脱离。'):'');
+}
+for(const id of ['cutSuite','reading'])$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{if(id==='cutSuite')cutSuite=b.value;else reading=b.value;renderBlock();});
 function refresh(){
  document.documentElement.lang=t('en','zh-Hans');
  document.title=t('Kairos · The last policy query and the last arm motion','Kairos · 最后一次预测与最后一步动作');
@@ -99,7 +121,7 @@ function refresh(){
  $('language').lang=t('zh-Hans','en');
  for(const id of ['archive','legacy'])$(id).href='archive.html?lang='+t('en','zh');
  for(const [id,en,cn]of [['back','Previous frame','上一帧'],['frame','Recorded frame','仿真画面'],['next','Next frame','下一帧']])$(id).setAttribute('aria-label',t(en,cn));
- frame();select();
+ frame();select();renderBlock();
 }
 for(const id of ['schedule','suite','comparison'])$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{if(id==='suite')suite=b.value;else if(id==='comparison')comparison=b.value;else h=b.value;select()});
 $('back').onclick=()=>{$('frame').stepDown();frame()};

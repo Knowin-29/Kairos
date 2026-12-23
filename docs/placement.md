@@ -62,6 +62,10 @@ The optional within-block input has files `tNN.npz` with 80 rows per task. The 6
 
 [Matched controls](../kairos/handoff/matched.py) include a gripper aperture threshold, a rule that also checks the last vertical increment, a single delay across tasks and a separate delay for each known task. The latter solves a finite assignment problem on calibration starts, minimizing calls subject to four losses in total. The tree, nearest-state, and retention baselines receive the same lift. Heads that predict terminal outcomes train on lifted branches. The 30-step retention target stays fixed.
 
+## Within-block controls
+
+In `within_block`, each of `h5`, `h10` and `te` has a `by_task` array. The four columns of `settled`, `goal` and `without_clearance` correspond to cutting before opening, allowing one opening command, completing the block and full control. The first three columns cost `calls` each. The fourth costs `full_calls`. The count `unchanged_goal` requires identical native labels per start across all three cuts. The paired fields `end_rescues`, `end_losses` and `contact_only` compare block end to one opening step. The source data use the same test starts for all three schedules. Adding an ensemble does not expand the denominator.
+
 ## Reading the controls
 
 - `full` queries every block. `simple` selects among 19 fixed rules on calibration data. `open0` always stops at the first eligible block and opens in place.

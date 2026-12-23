@@ -44,6 +44,20 @@ At ten actions per call, sequential handoff led the retention head by 22 placeme
 
 Recalibration answers a separate question. We fitted the terminal heads to lifted outcomes and selected thresholds again. At five actions per call the trees then settled 382 objects in 9,755 calls. At ten actions per call a simple aperture and descent threshold settled 380 in 5,022 calls. These additional comparisons were designed after inspecting the first 432 test starts. The replay includes all 18 recorded schedules and 12 recalibrated controls per cadence.
 
+## Motion inside an issued prediction
+
+Three cutoffs start with exactly the same prediction. The arm can stop before the first opening command, execute that command once, or finish the block. Subsequent commands hold the gripper open with zero arm increments. Each row covers 432 starts and charges the same number of queries for all three cutoffs.
+
+| Schedule | Queries per condition | Before opening | One step | Block end | Block end minus one step, pp |
+|---|---:|---:|---:|---:|---:|
+| Five actions | 9,715 | 335 | 330 | **344** | +3.24 [0.23, 6.48] |
+| Ten actions | 4,888 | 338 | 336 | **355** | +4.40 [0.69, 9.03] |
+| Temporal ensemble | 9,408 | 323 | 320 | **333** | +3.01 [0.69, 5.79] |
+
+**Bowl at ten actions per call.** All three cuts reached the native goal on exactly the same 149 of 160 starts. Executing the first opening command gave 97 stable placements. Completing the block gave 118. Each made 1,752 calls. Among the 22 rescues, 20 failed only the finger-clearance check. One placement was lost. Without that check, the counts were 128 and 130. Room went from 239 to 237 of 272.
+
+The [temporal ensemble](https://arxiv.org/abs/2304.13705) averages overlapping commands from the frozen policy. Uninterrupted ensembling reached 370 stable placements versus 365 for ordinary five-step control, with 20,736 queries each. It rescued 27 and lost 22. The paired difference was +1.16 percentage points [−3.24, 5.56]. [Per-task counts](https://github.com/Knowin-29/Kairos/blob/main/docs/data/placements.json) cover every cutoff and both suites.
+
 ## The value of delaying withdrawal
 
 The controller estimates the probability of losing a placement that further policy calls could save. It compares immediate handoff with the value of waiting until a later opportunity. All decisions rely on observed motion and cached policy features. Simulator contacts enter the scoring code.

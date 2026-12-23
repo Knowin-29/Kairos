@@ -49,6 +49,14 @@
 <p class="sub" data-zh="配对的 Bowl 示例。第 100 步结束模型控制，两条路径各调用 8 次。第 260 步碗都在盘上，只有右图的手指已脱离。">Paired Bowl replay. Both paths end policy calls at step 100, after eight predictions. At step 260 the bowl sits on the plate in both images. Only the lifted fingers have cleared it.</p>
 </div><div class="timings"><div id="cuts"></div><p class="sub" id="cost"></p></div></div>
 </section>
+<section id="block">
+<div class="kicker" data-zh="同一段动作　/　相同的调用次数">ONE PREDICTION　/　EQUAL CALLS</div>
+<h2 data-zh="动作块里剩余的指令">The remaining commands matter</h2>
+<p data-zh="每一行只改变手臂停下的时刻。三种条件结束后都保持张爪、手臂静止，仿真持续到第 260 步。时序集成对两次重叠预测取加权平均。">Each row changes when the arm stops within an existing prediction. The fingers then stay open with zero arm increments through step 260. The ensemble averages two overlapping predictions.</p>
+<div class="bar"><div class="pills" id="cutSuite"><button value="Bowl">Bowl</button><button value="Room">Room</button><button value="both" data-zh="全部">All</button></div><div class="pills" id="reading"><button value="values" data-zh="稳定放置">Settled</button><button value="goal" data-zh="原生目标">Native goal</button></div></div>
+<div class="sheet"><table><thead><tr><th data-zh="执行频率">Schedule</th><th data-zh="总调用">Calls</th><th data-zh="张爪前">Before</th><th data-zh="一步后">One step</th><th data-zh="块末">End</th></tr></thead><tbody id="blockRows"></tbody></table></div>
+<p class="sub" id="blocknote" aria-live="polite"></p>
+</section>
 <section id="allocation"><div class="kicker" data-zh="03　/　固定模型调用总数">03　/　MATCHED QUERY TOTALS</div>
 <h2 data-zh="把 93 次额外调用分给 16 个起点">93 more calls for 16 starts</h2>
 <p data-zh="每 10 步调用一次时，432 个起点中有 416 个在首次松爪时退出。其余 16 个若立即上抬，全部失败。模型在这些起点继续控制，最终放稳了 8 个。">At ten steps per query, 416 of the 432 starts ended policy control at first release. Immediate lifting failed on all 16 deferred starts. Eight of those placements settled after further control.</p>

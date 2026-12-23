@@ -27,7 +27,9 @@ def loadblocks(folder):
         i = (x["id"][:, 1] >= 65) & (x["id"][:, 2] == h)
         q = {k: a[i] for k, a in x.items()}
         assert q["id"].tolist() == [[t, b, h] for t in range(27) for b in range(65, 81)]
-        assert np.all(q["cost"] <= q["total"]) and np.all((q["tail"] > 0) == q["eligible"])
+        assert np.all(q["cost"] <= q["total"]) and np.all(
+            (q["tail"] > 0) == q["eligible"]
+        )
         out[mode] = q
     for m in groups:
         assert np.array_equal(out[m]["stamp"], out["h5"]["stamp"])
@@ -113,6 +115,38 @@ def audit_group(q, panel, filters):
     return dict(summary=summary, contrasts=within)
 
 
+def block_counts(d):
+    """One row per task. The final three diagnostics compare one issued motion with block end."""
+    rows = []
+    for t in range(27):
+        i = d["id"][:, 0] == t
+        assert i.sum() == 16
+        labels = d["y"][i, :, 2, :].astype(int)
+        ok = labels[:, :, 0]
+        native = labels[:, :, 1]
+        checks = d["why"][i].astype(bool)
+        assert np.array_equal(checks.all(2).astype(int), ok)
+        gains = (ok[:, 2] == 1) & (ok[:, 1] == 0)
+        losses = (ok[:, 2] == 0) & (ok[:, 1] == 1)
+        others = np.delete(checks[:, 1], 3, axis=-1).all(1)
+        same = d["tail"][i] == 1
+        assert np.array_equal(labels[same, 1], labels[same, 2])
+        rows.append(
+            dict(
+                settled=ok.sum(0).tolist(),
+                goal=native.sum(0).tolist(),
+                calls=int(d["cost"][i].sum()),
+                full_calls=int(d["total"][i].sum()),
+                unchanged_goal=int((native[:, :3] == native[:, 2:3]).all(1).sum()),
+                end_rescues=int(gains.sum()),
+                end_losses=int(losses.sum()),
+                contact_only=int((gains & others).sum()),
+                without_clearance=np.delete(checks, 3, axis=2).all(2).sum(0).tolist(),
+            )
+        )
+    return rows
+
+
 def supplement(path, first, lock):
     assert get(first)["source"]["lock"] == sha(lock)
     ref = get(first)
@@ -122,6 +156,7 @@ def supplement(path, first, lock):
         k: audit_group(data, ref, m)
         for k, m in [("both", t >= 0), ("Room", t < 17), ("Bowl", t >= 17)]
     }
+    stats["by_task"] = {k: block_counts(data[k]) for k in groups}
     stats["raw"] = {p.name: sha(p) for p in sorted(path.glob("t*.npz"))}
     return stats
 
