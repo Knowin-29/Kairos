@@ -1,3 +1,21 @@
+# Kairos · Joint Identifiability and Process-Aligned Verification for Scaling 3D Embodied Intelligence (ICML 2027 v2.0)
+
+[**Live ICML 2027 Progress Dashboard ↗**](https://knowin-29.github.io/Kairos/) · [**English View**](https://knowin-29.github.io/Kairos/?lang=en) · [**8-Page Draft PDF (v2.0)**](docs/assets/v2/Kairos_ICML2027_v2_Preview.pdf) · [**Earlier Placement Study**](https://knowin-29.github.io/Kairos/placement.html) · [**Archive**](https://knowin-29.github.io/Kairos/archive.html)
+
+> **Status (Revision v2.0):** Gemini v2.0 proposal, 8-page ICML draft (3 theorems with proofs, 3 vector figures, 51 verified citations, SOTA-extended experiment tables), and Codex execution queue are complete and synced. Phase 0 necessity gate and Phase 1–2 GPU experiments are queued for Codex execution and verification.
+
+| Stage | Module / Scope | Status |
+|---|---|---|
+| **Draft & Theory** | `Kairos-Forge` + `Kairos-Verify/Route` + `Kairos-Learn` + `Kairos-Bench` (8p ICML) | Completed (Gemini v2.0) |
+| **Phase 0 (Gate)** | Deterministic Blender scripts & light GBDT necessity boundary (1,600 stratified items) | Queued (Codex) |
+| **Phase 1 (P0)** | Tables 1–3: `Kairos-Verify-4B/9B` (PA-GRPO + 5% Route), Multi-Layer Stereo, 105K `(r, log d)` + `L_JMC`, 12 Spatial Benchmarks | Queued (Codex) |
+| **Phase 2 (P0/P1)** | Pipeline/paradigm contrasts, 7-row ablations, 1×→8× scaling, SpaVLA SimplerEnv-Spatial & LIBERO transfer (Table 4) | Queued (Codex) |
+
+---
+
+<details>
+<summary><strong>Historical Release Notes: Earlier Robotic Placement Study (archived at <code>placement.html</code>)</strong></summary>
+
 # Kairos · Timing the last motion in robotic placement
 
 [**Interactive replay ↗**](https://knowin-29.github.io/Kairos/) · [中文演示](https://knowin-29.github.io/Kairos/?lang=zh) · [Results](docs/results.md) · [Reproduction](docs/placement.md) · [Task counts](docs/data/placements.json)
@@ -104,3 +122,5 @@ The original Room comparison used three deadlines per start. Acting immediately 
 ## Related work
 
 The [LIBERO benchmark](https://arxiv.org/abs/2306.03310) supplies the environments. We evaluate a frozen [π₀.₅ policy](https://arxiv.org/abs/2504.16054). The retention head adapts the 30-step target from [Yang et al.](https://arxiv.org/pdf/2612.19947) to the same release opportunities as the other controllers. The custom physical score and observation grid define the comparisons here.
+
+</details>

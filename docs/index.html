@@ -1,80 +1,359 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kairos · The last policy query and the last arm motion</title>
-<meta name="description" content="Follow the final action block of a robot placing an object. Compare the timing of release, policy calls and physical settlement across 27 simulated tasks.">
-<meta name="theme-color" content="#fcfbf8"><link rel="icon" href="assets/kairos.svg">
-<link rel="stylesheet" href="placement.css">
-<script>if(location.protocol!=='file:'&&/^#(replay|control|localization|camera-study|external|format-study|reproduce|pooled|checkpoints|models)$/.test(location.hash))location.replace('archive.html'+location.search+location.hash)</script>
-</head><body>
-<header><nav><a class="brand" href="#start"><img src="assets/kairos.svg" alt="">Kairos</a>
-<a href="#measure" data-zh="对照实验">Experiments</a><a href="#timing" data-zh="收尾动作">Timing</a><a href="archive.html" id="archive" data-zh="历史实验">Archive</a>
-<button id="language">中文</button><a class="repo" href="https://github.com/Knowin-29/Kairos">GitHub ↗</a></nav></header>
-<main id="start">
-<section class="hero">
-<div><div class="kicker" data-zh="机器人放置　/　仿真实验">ROBOTIC PLACEMENT　/　SIMULATION</div>
-<h1><span data-zh="最后一次预测">The last query.</span><br><em data-zh="最后一步动作">The last motion.</em></h1>
-<p class="intro" data-zh="一步张爪指令发出后，手臂还能继续动，物体也可能正在下落。Kairos 把模型调用、手臂动作和物体落稳分开计量。">One prediction can contain the release and several more arm movements. Kairos separates the cost of the last prediction from the motion that follows.</p>
-<div class="actions"><a class="button" href="#measure" data-zh="看配对结果 ↓">Compare outcomes ↓</a><a href="https://github.com/Knowin-29/Kairos/blob/main/docs/placement.md" data-zh="复现实验 ↗">Reproduce ↗</a></div>
-</div>
-<div class="viewer">
-<div class="label"><b data-zh="橙汁盒入篮">Orange juice into the basket</b><output id="step"></output></div>
-<div class="frames"><figure><img id="wrist" src="assets/placement/4-wrist.png" width="256" height="256" alt="Wrist camera"><figcaption data-zh="腕部">Wrist</figcaption></figure>
-<figure><img id="main" src="assets/placement/4-main.png" width="256" height="256" alt="Scene camera"><figcaption data-zh="外部">Scene</figcaption></figure></div>
-<div class="scrub"><button id="back" aria-label="Previous frame">←</button><input type="range" id="frame" min="0" max="8" value="4" aria-label="Recorded frame"><button id="next" aria-label="Next frame">→</button></div>
-<p id="moment" aria-live="polite"></p>
-</div>
-</section>
-<div class="stripe">
-<div><b>27</b><span data-zh="仿真放置任务">placement tasks</span></div>
-<div><b>432</b><span data-zh="配对测试起点">matched test starts</span></div>
-<div><b>260</b><span data-zh="统一终点步数">steps per rollout</span></div>
-<div><b>2 mm</b><span data-zh="末五步位置变化上限">final position tolerance</span></div>
-</div>
-<section id="measure">
-<div class="kicker" data-zh="01　/　重放相同起点">01　/　MATCHED STARTS</div>
-<h2 data-zh="撤手动作会改变策略排名">A common lift changes the ranking</h2>
-<p class="intro" id="takeaway"></p>
-<div class="bar"><div class="pills" id="schedule"><button value="h5" data-zh="每 5 步">Every 5 steps</button><button value="h10" data-zh="每 10 步">Every 10 steps</button></div>
-<div class="pills" id="suite"><button value="both" data-zh="全部">All</button><button value="Room">Room</button><button value="Bowl">Bowl</button></div></div>
-<div class="bar modes"><div class="pills" id="comparison" aria-label="Motion comparison"><button value="original" data-zh="各自的收尾动作">Original</button><button value="common" data-zh="统一短抬">Same lift</button><button value="refit" data-zh="重新校准">Recalibrated</button></div></div>
-<p id="context" class="sub" aria-live="polite"></p>
-<div class="sheet"><table><thead><tr><th data-zh="控制策略">Controller</th><th data-zh="放稳">Settled</th><th data-zh="每次平均调用">Calls / start</th><th data-zh="挽回">Rescued</th><th data-zh="损失">Lost</th></tr></thead><tbody id="rows"></tbody></table></div>
-<p class="sub" id="breakdown"></p>
-<p class="sub" data-zh="同一行的挽回和损失都相对同频率全程控制计算。每 5 步一组时，序贯规则在校准阶段选中了全程控制。调用次数只计算视觉动作模型的前向推理。">Rescues and losses refer to uninterrupted control at the selected frequency. At five steps per query, the sequential rule falls back to uninterrupted control after calibration. Calls count model forwards.</p>
-</section>
-<section id="timing">
-<div class="kicker" data-zh="02　/　相同的模型调用次数">02　/　IDENTICAL QUERY COUNTS</div>
-<h2 data-zh="手指脱离与物体落稳">Finger clearance and support</h2>
-<div class="pair"><div><div class="frames"><figure><img src="assets/placement/open-bowl.png" alt="Open gripper held in place" width="256" height="256"><figcaption data-zh="原地张爪">Open in place</figcaption></figure><figure><img src="assets/placement/lift-bowl.png" alt="Open fingers lifted above the bowl" width="256" height="256"><figcaption data-zh="张爪上抬">Open and lift</figcaption></figure></div>
-<p class="sub" data-zh="配对的 Bowl 示例。第 100 步结束模型控制，两条路径各调用 8 次。第 260 步碗都在盘上，只有右图的手指已脱离。">Paired Bowl replay. Both paths end policy calls at step 100, after eight predictions. At step 260 the bowl sits on the plate in both images. Only the lifted fingers have cleared it.</p>
-</div><div class="timings"><div id="cuts"></div><p class="sub" id="cost"></p></div></div>
-</section>
-<section id="block">
-<div class="kicker" data-zh="同一段动作　/　相同的调用次数">ONE PREDICTION　/　EQUAL CALLS</div>
-<h2 data-zh="动作块里剩余的指令">The remaining commands matter</h2>
-<p data-zh="每一行只改变手臂停下的时刻。三种条件结束后都保持张爪、手臂静止，仿真持续到第 260 步。时序集成对两次重叠预测取加权平均。">Each row changes when the arm stops within an existing prediction. The fingers then stay open with zero arm increments through step 260. The ensemble averages two overlapping predictions.</p>
-<div class="bar"><div class="pills" id="cutSuite"><button value="Bowl">Bowl</button><button value="Room">Room</button><button value="both" data-zh="全部">All</button></div><div class="pills" id="reading"><button value="values" data-zh="稳定放置">Settled</button><button value="goal" data-zh="原生目标">Native goal</button></div></div>
-<div class="sheet"><table><thead><tr><th data-zh="执行频率">Schedule</th><th data-zh="总调用">Calls</th><th data-zh="张爪前">Before</th><th data-zh="一步后">One step</th><th data-zh="块末">End</th></tr></thead><tbody id="blockRows"></tbody></table></div>
-<p class="sub" id="blocknote" aria-live="polite"></p>
-</section>
-<section id="allocation"><div class="kicker" data-zh="03　/　固定模型调用总数">03　/　MATCHED QUERY TOTALS</div>
-<h2 data-zh="把 93 次额外调用分给 16 个起点">93 more calls for 16 starts</h2>
-<p data-zh="每 10 步调用一次时，432 个起点中有 416 个在首次松爪时退出。其余 16 个若立即上抬，全部失败。模型在这些起点继续控制，最终放稳了 8 个。">At ten steps per query, 416 of the 432 starts ended policy control at first release. Immediate lifting failed on all 16 deferred starts. Eight of those placements settled after further control.</p>
-<div class="sheet"><table><thead><tr><th data-zh="时机与动作">Timing and motion</th><th data-zh="总调用">Calls</th><th data-zh="放稳次数">Settled</th></tr></thead>
-<tbody>
-<tr><td data-zh="立即上抬">Lift immediately</td><td>4,888</td><td>375</td></tr>
-<tr><td data-zh="每个任务内重新分配等待时长，再上抬">Reassign delays within each task, then lift</td><td>4,981</td><td>376.25¹</td></tr>
-<tr><td data-zh="联合选择时机与动作">Select timing and motion</td><td>4,981</td><td>382</td></tr>
-<tr class="focus"><td data-zh="固定所选时机，动作统一为上抬">Preserve selected times, always lift</td><td>4,981</td><td>383</td></tr>
-</tbody></table></div>
-<p class="sub" data-zh="¹ 同任务内所有可行分配的精确均值。固定时机统一上抬是对本批结果的事后拆解，分母为 432 个起点。">¹ Exact mean over all feasible assignments within each task. Replacing the final motion while preserving selected times is a retrospective analysis of these 432 starts.</p>
-</section>
-<section class="earlier" id="reference"><div class="kicker" data-zh="04　/　直接执行基线">04　/　THE DIRECT REFERENCE</div>
-<h2 data-zh="旧版 Room 多成功的那一次">One more success in the earlier Room study</h2>
-<p data-zh="272 个起点在三个时限下共 816 次读数。直接执行成功 635 次。405 次重规划挽回了 8 次，同时损失 7 次，最终成功 636 次。只在中间时限重规划 270 次也达到 636 次。净差为 0.12 个百分点，按任务重采样的 95% 区间为 −0.86 至 1.23。">Across 272 starts and three deadlines, acting immediately succeeded in 635 of 816 readings. Allocating 405 replans rescued eight placements and lost seven, for 636. Replanning 270 times at the middle deadline alone also reached 636. The paired difference was 0.12 percentage points, with a task-bootstrap 95% interval from −0.86 to 1.23.</p>
-<p data-zh="即使提前知道两条轨迹的结局，也只能挽回直接执行的 181 次失败中的 11 次。因此，新实验把控制策略放到同一物理时钟下，每个起点只计一次最终结果。">Even hindsight could repair just 11 of the 181 failures by switching to the fresh plan. The placement experiment gives each start a single final reading on a shared physical clock.</p>
-</section>
-<footer><strong>Kairos</strong><a id="legacy" href="archive.html" data-zh="独立研究 · 旧版控制、三维定位与答案格式 ↗">Independent studies · Earlier control, 3D and response format ↗</a><a href="https://github.com/Knowin-29/Kairos/blob/main/docs/data/placements.json" data-zh="逐任务统计 ↗">Task counts ↗</a></footer>
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kairos · ICML 2027 Progress &amp; SOTA-Extended Experiment Dashboard</title>
+<meta name="description" content="Kairos: Joint Identifiability and Process-Aligned Verification for Scaling 3D Embodied Intelligence — Live ICML 2027 Research Progress Dashboard.">
+<meta name="theme-color" content="#fcfbf8">
+<link rel="icon" href="assets/kairos.svg">
+<style>
+  :root{
+    --bg:#fcfbf8; --card:#ffffff; --ink:#222436; --muted:#5c6078; --line:#e4e6ee;
+    --lav:#543884; --lav-bg:#f6f2fb; --lav-bd:#8468b0;
+    --sag:#365e1e; --sag-bg:#f1f8ee; --sag-bd:#5e8c42;
+    --amb:#91550f; --amb-bg:#fef7ec; --amb-bd:#c7822e;
+    --ros:#8c2b2b; --ros-bg:#fdf0f0; --ros-bd:#be5555;
+    --tbd:#6b46c1; --tbd-bg:#f3ecff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman","Noto Serif SC",serif;line-height:1.58}
+  header{position:sticky;top:0;z-index:20;background:rgba(252,251,248,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.15rem;color:var(--lav);text-decoration:none;margin-right:auto}
+  .brand img{width:22px;height:22px}
+  nav a{color:var(--muted);text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:.9rem}
+  nav a:hover{color:var(--lav)}
+  .lang-btn{border:1px solid var(--lav-bd);background:var(--lav-bg);color:var(--lav);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:.82rem;font-weight:600}
+  main{max-width:1120px;margin:0 auto;padding:30px 20px 64px}
+  .kicker{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lav);font-weight:700}
+  h1{margin:8px 0 12px;font-size:clamp(1.75rem,3.1vw,2.45rem);line-height:1.18;color:var(--ink)}
+  .lead{max-width:860px;color:var(--muted);font-size:1.03rem;margin:0 0 20px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:.88rem;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .btn.primary{background:var(--lav);border-color:var(--lav);color:#fff}
+  .btn:hover{filter:brightness(.96)}
+
+  /* Pipeline Progress Strip */
+  .tracker{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 32px}
+  .stage{background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:14px 16px}
+  .stage.done{border-color:var(--sag-bd);background:var(--sag-bg)}
+  .stage.active{border-color:var(--amb-bd);background:var(--amb-bg)}
+  .stage.queued{border-color:var(--lav-bd);background:var(--lav-bg)}
+  .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:.73rem;font-weight:700;margin-bottom:6px}
+  .done .badge{background:#d7eccd;color:var(--sag)}
+  .active .badge{background:#fae3bd;color:var(--amb)}
+  .queued .badge{background:#e7dcf7;color:var(--lav)}
+  .stage h3{margin:0 0 4px;font-size:.98rem}
+  .stage p{margin:0;font-size:.85rem;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
+  /* Section blocks */
+  section{margin-top:38px}
+  h2{margin:6px 0 10px;font-size:1.45rem;color:var(--ink)}
+  .sub{color:var(--muted);font-size:.94rem;margin:0 0 16px;max-width:860px}
+
+  /* 3-pillar cards */
+  .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+  .pcard{background:var(--card);border-radius:12px;padding:18px;border:1.5px dashed var(--line)}
+  .pcard.lav{border-color:var(--lav-bd);background:linear-gradient(180deg,var(--lav-bg) 0%,#fff 46%)}
+  .pcard.sag{border-color:var(--sag-bd);background:linear-gradient(180deg,var(--sag-bg) 0%,#fff 46%)}
+  .pcard.amb{border-color:var(--amb-bd);background:linear-gradient(180deg,var(--amb-bg) 0%,#fff 46%)}
+  .pcard h3{margin:4px 0 8px;font-size:1.08rem}
+  .pcard ul{margin:8px 0 0;padding-left:18px;font-size:.88rem;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .pcard li{margin-bottom:5px}
+
+  /* Figure gallery */
+  .fig-grid{display:grid;grid-template-columns:1fr;gap:18px}
+  .fig-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .fig-box img{width:100%;height:auto;border-radius:6px;display:block;cursor:zoom-in}
+  .fig-cap{margin-top:10px;font-size:.86rem;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
+  /* Interactive Experiment Tables */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .tab{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:.85rem;font-weight:600;cursor:pointer}
+  .tab.active{background:var(--lav);border-color:var(--lav);color:#fff}
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px}
+  table{width:100%;border-collapse:collapse;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:.82rem}
+  th,td{padding:8px 10px;border-bottom:1px solid #eef0f5;text-align:center;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  thead th{background:#f7f8fb;font-weight:700;color:var(--ink)}
+  tr.sec td{background:#f4f5f8;font-style:italic;color:var(--muted);font-weight:600;text-align:left}
+  tr.ours td{background:var(--sag-bg);font-weight:700}
+  tr.ours-alt td{background:var(--lav-bg);font-weight:700}
+  .tbd{display:inline-block;padding:1px 7px;border-radius:4px;background:var(--tbd-bg);color:var(--tbd);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.76rem;font-weight:700}
+  .ok{color:var(--sag);font-weight:700}
+  .neg{color:var(--ros);font-weight:700}
+
+  /* Theorems */
+  .thms{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .thm{background:var(--card);border-left:4px solid var(--lav);border-radius:8px;padding:14px 16px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .thm h4{margin:0 0 6px;font-size:.96rem;color:var(--lav)}
+  .thm p{margin:0;font-size:.86rem;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
+  footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:.84rem;color:var(--muted)}
+  footer a{color:var(--lav);text-decoration:none}
+
+  /* Lightbox */
+  .lb{position:fixed;inset:0;background:rgba(18,20,30,.85);display:none;align-items:center;justify-content:center;padding:24px;z-index:100}
+  .lb.open{display:flex}
+  .lb img{max-width:96vw;max-height:92vh;background:#fff;border-radius:8px;padding:8px}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a class="brand" href="#top"><img src="assets/kairos.svg" alt="">Kairos</a>
+    <a href="#progress" data-en="Progress" data-zh="研发进度">研发进度</a>
+    <a href="#framework" data-en="Framework" data-zh="核心框架">核心框架</a>
+    <a href="#figures" data-en="Figures" data-zh="论文插图">论文插图</a>
+    <a href="#experiments" data-en="Experiments" data-zh="SOTA扩展实验">SOTA扩展实验</a>
+    <a href="placement.html" data-en="Earlier Placement" data-zh="旧版放置归档">旧版放置归档</a>
+    <a href="archive.html" data-en="Archive" data-zh="历史归档">历史归档</a>
+    <button class="lang-btn" id="langToggle">EN</button>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="kicker" data-en="ICML 2027 · REVISION V2.0 · GEMINI DRAFT → CODEX EXECUTION" data-zh="ICML 2027 · V2.0 重构版 · GEMINI 提案与成稿 → CODEX 实验执行与验收">ICML 2027 · V2.0 重构版 · GEMINI 提案与成稿 → CODEX 实验执行与验收</div>
+  <h1 data-en="Kairos: Joint Identifiability and Process-Aligned Verification for Scaling 3D Embodied Intelligence" data-zh="Kairos：面向大规模三维具身智能的联合可辨识性与过程对齐验证框架">Kairos：面向大规模三维具身智能的联合可辨识性与过程对齐验证框架</h1>
+  <p class="lead" data-en="Under partial observation x, compatible 3D worlds Ω(x) induce a joint feasible label manifold Y(x) strictly smaller than the marginal Cartesian product across multi-layer stereo depth (D), metric 3D grounding (G), spatial relations (R), and transfer QA (A). Kairos unifies a Blender Cycles counterfactual engine (Kairos-Forge), a 4B/9B tool-augmented PA-GRPO process verifier with signed selective escalation (Kairos-Verify &amp; Kairos-Route), and joint manifold-consistent 3D training (Kairos-Learn)." data-zh="在部分观测 x 下，兼容三维世界等价类 Ω(x) 在双目多层深度 (D)、米制 3D Grounding (G)、空间关系 (R) 与迁移问答 (A) 上诱导出严格小于边缘笛卡尔积的联合可行流形 Y(x)。Kairos 通过三大闭环模块——Blender 光追反事实引擎（Kairos-Forge）、工具增强 4B/9B 过程验证器与带符号选择性门控（Kairos-Verify &amp; Kairos-Route）、以及联合流形一致 3D 训练范式（Kairos-Learn）——同时解决大规模三维数据负迁移与 50× 昂贵通用大模型验证瓶颈。">在部分观测 x 下，兼容三维世界等价类 Ω(x) 在双目多层深度 (D)、米制 3D Grounding (G)、空间关系 (R) 与迁移问答 (A) 上诱导出严格小于边缘笛卡尔积的联合可行流形 Y(x)。Kairos 通过三大闭环模块——Blender 光追反事实引擎（Kairos-Forge）、工具增强 4B/9B 过程验证器与带符号选择性门控（Kairos-Verify &amp; Kairos-Route）、以及联合流形一致 3D 训练范式（Kairos-Learn）——同时解决大规模三维数据负迁移与 50× 昂贵通用大模型验证瓶颈。</p>
+
+  <div class="actions">
+    <a class="btn primary" href="assets/v2/Kairos_ICML2027_v2_Preview.pdf" target="_blank" data-en="Read 8-Page ICML Draft PDF ↗" data-zh="预览新版 8 页 ICML 正文 PDF ↗">预览新版 8 页 ICML 正文 PDF ↗</a>
+    <a class="btn" href="#experiments" data-en="Inspect SOTA-Extended Experiment Matrix ↓" data-zh="查看 SOTA 扩展实验总表 ↓">查看 SOTA 扩展实验总表 ↓</a>
+    <a class="btn" href="https://github.com/Knowin-29/Kairos" target="_blank">GitHub ↗</a>
+  </div>
+
+  <section id="progress" style="margin-top:16px">
+    <div class="kicker" data-en="01 · LIVE WORKFLOW PIPELINE" data-zh="01 · 实时研发与实验进度看板">01 · 实时研发与实验进度看板</div>
+    <div class="tracker">
+      <div class="stage done">
+        <span class="badge" data-en="COMPLETED · GEMINI" data-zh="已完成 · GEMINI">已完成 · GEMINI</span>
+        <h3 data-en="v2.0 Proposal &amp; 8-Page ICML Draft" data-zh="v2.0 中文 Proposal 与 8 页 LaTeX 定稿">v2.0 中文 Proposal 与 8 页 LaTeX 定稿</h3>
+        <p data-en="Exact 8-page main body, 3 theorems with proofs, 3 vector figures, 51 verified citations, 0 overfull, 0 forbidden terms." data-zh="精准 8 页正文、3 大定理完整证明、3 张新风格矢量图、51 篇核验顶会引文、0 溢出、0 禁用词与业务脱敏通过。">精准 8 页正文、3 大定理完整证明、3 张新风格矢量图、51 篇核验顶会引文、0 溢出、0 禁用词与业务脱敏通过。</p>
+      </div>
+      <div class="stage active">
+        <span class="badge" data-en="NEXT · CODEX PHASE 0" data-zh="待启动 · CODEX 阶段 0">待启动 · CODEX 阶段 0</span>
+        <h3 data-en="Necessity Gate (Scripts &amp; GBDT)" data-zh="验证器必要性先导门控">验证器必要性先导门控</h3>
+        <p data-en="Benchmark full-tool deterministic scripts and light GBDT on 1,600 stratified items to lock learned-verifier boundaries." data-zh="在 1,600 条分层集对比全权限确定性脚本与轻量 GBDT，量化规则与小模型的真实失效边界。">在 1,600 条分层集对比全权限确定性脚本与轻量 GBDT，量化规则与小模型的真实失效边界。</p>
+      </div>
+      <div class="stage queued">
+        <span class="badge" data-en="QUEUED · CODEX P0" data-zh="已排期 · CODEX P0">已排期 · CODEX P0</span>
+        <h3 data-en="Tables 1–3 Core Training &amp; Eval" data-zh="主表 1–3 核心训练与验收">主表 1–3 核心训练与验收</h3>
+        <p data-en="Kairos-Verify-4B/9B (PA-GRPO + 5% Route), 105K ray-depth decoupling + JMC, Multi-Layer Stereo, and 12 Spatial benchmarks." data-zh="Kairos-Verify-4B/9B（PA-GRPO + 5% 门控）、105K 射线-深度解耦与 JMC、多层透明双目与 12 项空间基准。">Kairos-Verify-4B/9B（PA-GRPO + 5% 门控）、105K 射线-深度解耦与 JMC、多层透明双目与 12 项空间基准。</p>
+      </div>
+      <div class="stage queued">
+        <span class="badge" data-en="QUEUED · CODEX P0/P1" data-zh="已排期 · CODEX P0/P1">已排期 · CODEX P0/P1</span>
+        <h3 data-en="Ablations, Scaling &amp; VLA Transfer" data-zh="消融、Scale-Up 与 VLA 操控">消融、Scale-Up 与 VLA 操控</h3>
+        <p data-en="Pipeline/paradigm contrasts, 7-row ablations, 1x→8x scaling, and SpaVLA SimplerEnv-Spatial / LIBERO transfer (Table 4)." data-zh="管线与范式对照、7 行架构消融、1×→8× 缩放曲线与 SpaVLA 操控迁移（彻底移除旧版 Room/Bowl）。">管线与范式对照、7 行架构消融、1×→8× 缩放曲线与 SpaVLA 操控迁移（彻底移除旧版 Room/Bowl）。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="framework">
+    <div class="kicker" data-en="02 · UNIFIED ARCHITECTURE &amp; THEOREMS" data-zh="02 · 三位一体闭环架构与理论基石">02 · 三位一体闭环架构与理论基石</div>
+    <h2 data-en="Three Interlocking Modules, One Physical World Manifold" data-zh="三大有机闭环模块，统一于观测兼容三维流形 Y(x)">三大有机闭环模块，统一于观测兼容三维流形 Y(x)</h2>
+    <div class="pillars">
+      <div class="pcard lav">
+        <div class="kicker">A · PIPELINE</div>
+        <h3>Kairos-Forge</h3>
+        <ul>
+          <li data-en="Entity-centric Blender Cycles physical dependency graph linking (D, G, R, A)." data-zh="基于 Blender Cycles 光追的实体级物理依赖图，单次渲染绑定四类模态 (D, G, R, A)。">基于 Blender Cycles 光追的实体级物理依赖图，单次渲染绑定四类模态 (D, G, R, A)。</li>
+          <li data-en="Records 1–3 ordered ray intersections on transparent/reflective surfaces and decoupled (r, log d) 3D anchors." data-zh="记录玻璃/反光表面 1–3 层有序射线交点与解耦 (r, log d) 3D 锚定。">记录玻璃/反光表面 1–3 层有序射线交点与解耦 (r, log d) 3D 锚定。</li>
+          <li data-en="Counterfactual perturbations extract identifiable sub-targets, cross-modal hard negatives Y⁻(x), and tool-repair traces." data-zh="受控反事实扰动自动导出可恢复子监督、边缘合法-联合矛盾负例 Y⁻(x) 与可执行修复轨迹。">受控反事实扰动自动导出可恢复子监督、边缘合法-联合矛盾负例 Y⁻(x) 与可执行修复轨迹。</li>
+        </ul>
+      </div>
+      <div class="pcard sag">
+        <div class="kicker">B1 · VERIFIER ARTIFACT</div>
+        <h3>Kairos-Verify &amp; Kairos-Route</h3>
+        <ul>
+          <li data-en="4B/9B dual-context tool-augmented verifier: calls deterministic geometry tools on synthetic scenes and visual reasoning on real corpora." data-zh="4B/9B 双上下文工具增强验证器：合成流按需调几何工具，真实开放图像自动纯视觉语义推理。">4B/9B 双上下文工具增强验证器：合成流按需调几何工具，真实开放图像自动纯视觉语义推理。</li>
+          <li data-en="Conjunctive soft-min veto (β=8) + tri-state identifiability (ID / Invalid / Abstain) + PA-GRPO first-fault optimization." data-zh="三通道合取软最小一票否决 + 三态可辨识门控 + PA-GRPO 首错定位与工具步数优化。">三通道合取软最小一票否决 + 三态可辨识门控 + PA-GRPO 首错定位与工具步数优化。</li>
+          <li data-en="Signed Lagrangian escalation settles 90–95% locally (15–50× lower cost), blocking z=−1 physical traps and z=0 waste." data-zh="带符号拉格朗日选择性门控：90–95% 本地结算（降本 15–50×），主动拦截 z=−1 光学负翻转与 z=0 空转。">带符号拉格朗日选择性门控：90–95% 本地结算（降本 15–50×），主动拦截 z=−1 光学负翻转与 z=0 空转。</li>
+        </ul>
+      </div>
+      <div class="pcard amb">
+        <div class="kicker">B2 &amp; C · TRAINING &amp; BENCHMARK</div>
+        <h3>Kairos-Learn &amp; Kairos-Bench</h3>
+        <ul>
+          <li data-en="Unified 3D backbone with native multi-layer depth, decoupled (r, log d) grounding, and spatial VLM heads." data-zh="共享视觉-几何骨干保留三类原生头：有序多层深度、解耦 (r, log d) 定位与空间语言解码。">共享视觉-几何骨干保留三类原生头：有序多层深度、解耦 (r, log d) 定位与空间语言解码。</li>
+          <li data-en="Identifiability-gated native losses + cross-modal contrastive energy L_JMC enforcing single-world realizability." data-zh="可辨识性门控原生损失 + 跨模态对比能量 L_JMC，强迫四任务输出符合单一物理世界。">可辨识性门控原生损失 + 跨模态对比能量 L_JMC，强迫四任务输出符合单一物理世界。</li>
+          <li data-en="Kairos-Bench: Multi-Layer Optical Stereo, Joint Identifiability Twins, Decoupled 3D Grounding, and 5-Source LOSO Traps." data-zh="Kairos-Bench 补齐多层透明双目、联合可辨识双生题、解耦米制 3D Grounding 与 5 源 LOSO 陷阱。">Kairos-Bench 补齐多层透明双目、联合可辨识双生题、解耦米制 3D Grounding 与 5 源 LOSO 陷阱。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="thms" style="margin-top:16px">
+      <div class="thm">
+        <h4>Theorem 1 · Marginal Product Risk &amp; Conjunctive Bound</h4>
+        <p>Decoupled marginal predictors incur irreducible risk Ω(E[δ_inf(x)]) on impossible combinations Y⁻(x); tri-state abstention and conjunctive soft-min tighten corrupted-data error multiplicatively from O(ε_est + ηε_vis) to O(ε_est + ηε_conj).</p>
+      </div>
+      <div class="thm">
+        <h4>Theorem 2 · Non-Monotone Lagrangian Dominance</h4>
+        <p>Under signed outcomes z∈{−1,0,+1} and cap ρ_g, optimal routing is sharp-threshold π*(x|g)=I[Δ(x,g)&gt;λ_g*], achieves 2ε_cal + τ ln 2 regret with O(1/√T) dual convergence, and strictly dominates monotone cascades whenever P(z=−1|high uncertainty)&gt;0.</p>
+      </div>
+      <div class="thm">
+        <h4>Theorem 3 · Ray–Depth Jacobian Conditioning</h4>
+        <p>Cartesian (X,Y,d) regression suffers condition number κ(J)=Θ(max(d, d⁻¹)), entangling observable viewing rays with axial scale (explaining 9/96 → 52/96 depth dominance); decoupled (r, log d) yields O(1) tangent conditioning.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="figures">
+    <div class="kicker" data-en="03 · PUBLICATION VECTOR FIGURES" data-zh="03 · 新版论文矢量插图预览（点击放大）">03 · 新版论文矢量插图预览（点击放大）</div>
+    <h2 data-en="Matched to the Draft's Clean Pastel-Card Serif Aesthetic" data-zh="沿用清爽莫兰迪卡片与衬线排版画风，1:1 对应新版方法与实证">沿用清爽莫兰迪卡片与衬线排版画风，1:1 对应新版方法与实证</h2>
+    <div class="fig-grid">
+      <div class="fig-box">
+        <img src="assets/v2/fig1_teaser.png" alt="Figure 1 Teaser" onclick="zoom(this.src)">
+        <div class="fig-cap"><strong>Figure 1:</strong> Joint identifiability under partial observation (a), non-monotone escalation regimes z∈{−1,0,+1} (b), and verified empirical findings across 96-scene ray–depth intervention (9/96 → 52/96) and unscreened scaling negative transfer (−50.0 pp OOD depth, −6.59 pp grounding) (c).</div>
+      </div>
+      <div class="fig-box">
+        <img src="assets/v2/fig3_empirical.png" alt="Figure 2 Empirical Foundations" onclick="zoom(this.src)">
+        <div class="fig-cap"><strong>Figure 2:</strong> Real-world 5-source hidden-label quality gate failures (a), Theorem 3 Jacobian conditioning curve with M1–M3 96-scene substitution bars (b), and Theorem 2 non-monotone routing frontier with verified 1,002-scene 9B pilot (+1.80 pp, 95% CI [0.10, 3.49]) (c).</div>
+      </div>
+      <div class="fig-box">
+        <img src="assets/v2/fig2_framework.png" alt="Figure 3 Architecture" onclick="zoom(this.src)">
+        <div class="fig-cap"><strong>Figure 3:</strong> Closed-loop Kairos architecture — Stage 1 (Kairos-Forge Blender Cycles counterfactual dependency graph) → Stage 2 (Kairos-Verify &amp; Kairos-Route 4B/9B tool-augmented PA-GRPO verifier) → Stage 3 (Kairos-Learn unified native-head 3D training with L_JMC).</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiments">
+    <div class="kicker" data-en="04 · SOTA-EXTENDED EXPERIMENT TRACKER" data-zh="04 · 顶会 SOTA 扩展实验总表与 CODEX 验收队列">04 · 顶会 SOTA 扩展实验总表与 CODEX 验收队列</div>
+    <h2 data-en="Extending 8 Published SOTA Tables († Verified Verbatim) + Targeted TBD Queue" data-zh="直接扩展 8 篇 2025–2026 顶会主表（† 原文核验复用，省 ~70% 算力）与待测 TBD 队列">直接扩展 8 篇 2025–2026 顶会主表（† 原文核验复用，省 ~70% 算力）与待测 TBD 队列</h2>
+    <p class="sub" data-en="Click any tab below to inspect published reference baselines (†), verified local measurements, and scheduled Codex GPU runs (TBD). Zero ad-hoc Room/Bowl tasks." data-zh="切换下方标签页查看各主表已核验的公开 SOTA 基线（†）、本地已验收实测指标与待 Codex 执行验收的 TBD 项。所有任务均已对接标准顶会协议。">切换下方标签页查看各主表已核验的公开 SOTA 基线（†）、本地已验收实测指标与待 Codex 执行验收的 TBD 项。所有任务均已对接标准顶会协议。</p>
+
+    <div class="tabs" id="expTabs">
+      <button class="tab active" data-tab="t1">Table 1 · Spatial (12)</button>
+      <button class="tab" data-tab="t2">Table 2 · Verifier vs API</button>
+      <button class="tab" data-tab="t3">Table 3 · Stereo &amp; 3D Grounding</button>
+      <button class="tab" data-tab="t4">Table 4 · VLA Manipulation</button>
+      <button class="tab" data-tab="t5">Table 5 · Ablations &amp; Queue</button>
+    </div>
+
+    <div class="tbl-wrap" id="tabContent"></div>
+  </section>
+
+  <footer>
+    <strong>Kairos · ICML 2027</strong>
+    <a href="assets/v2/Kairos_ICML2027_v2_Preview.pdf" target="_blank">Draft PDF (v2.0) ↗</a>
+    <a href="placement.html">Earlier Placement Study ↗</a>
+    <a href="archive.html">Independent Archive ↗</a>
+    <a href="https://github.com/Knowin-29/Kairos" target="_blank">Repository ↗</a>
+  </footer>
 </main>
-<script src="placement-data.js"></script><script src="placement.js"></script>
-</body></html>
+
+<div class="lb" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lbImg" src="" alt="Preview">
+</div>
+
+<script>
+const TABLES = {
+  t1: `<table>
+    <thead><tr><th>Model (Extends SpaVLA T1 + Anvil T1)</th><th>CV-B</th><th>BLINK</th><th>MMSI</th><th>MindC.</th><th>ViewS.</th><th>EmbS.</th><th>SAT</th><th>SPAR</th><th>ERQA</th><th>RefS.</th><th>MMMU</th><th>MMB</th></tr></thead>
+    <tbody>
+      <tr class="sec"><td colspan="13">Published Frontier &amp; Open VLMs († Source Protocol; * BLINK-Depth under Anvil)</td></tr>
+      <tr><td>GPT-4o / Gemini-2.5-Pro</td><td>78.6 / 84.6†</td><td>78.2 / 87.9†*</td><td>—</td><td>—</td><td>—</td><td>71.9 / 78.7†</td><td>—</td><td>—</td><td>32.5 / 51.0†</td><td>8.8 / 38.2†</td><td>—</td><td>—</td></tr>
+      <tr><td>Gemini-3-Pro</td><td>92.0†</td><td>90.3†*</td><td>—</td><td>—</td><td>—</td><td>76.6†</td><td>—</td><td>—</td><td><b>66.0†</b></td><td><b>65.5†</b></td><td>—</td><td>—</td></tr>
+      <tr><td>Qwen3-VL-4B / Qwen3.5-9B</td><td>86.2 / 87.2†</td><td>61.9 / 90.3†*</td><td>27.8†</td><td>23.2†</td><td>39.1†</td><td>79.4 / 75.6†</td><td>69.7†</td><td>35.8†</td><td>49.8†</td><td>61.7†</td><td>49.9†</td><td>83.5†</td></tr>
+      <tr class="sec"><td colspan="13">Published Specialized Spatial VLMs &amp; VLAs († Source Protocol)</td></tr>
+      <tr><td>SenseNova-SI-1.1-8B</td><td>81.6†</td><td>63.3†</td><td>43.6†</td><td>85.4†</td><td>54.5†</td><td>71.7†</td><td>69.7†</td><td>46.0†</td><td>—</td><td>—</td><td>50.4†</td><td><b>84.4†</b></td></tr>
+      <tr><td>SpatialStack-5B</td><td>85.9†</td><td>58.2†</td><td>28.4†</td><td>37.5†</td><td>51.0†</td><td>77.4†</td><td>72.3†</td><td>68.7†</td><td>—</td><td>—</td><td><b>55.0†</b></td><td>83.4†</td></tr>
+      <tr><td>RoboBrain2.5 / RoboRefer-8B</td><td>94.6 / <b>96.2†</b></td><td>84.7 / <b>92.7†*</b></td><td>—</td><td>—</td><td>—</td><td>75.6 / 72.5†</td><td>—</td><td>—</td><td>46.0 / 52.3†</td><td>60.5 / 52.0†</td><td>—</td><td>—</td></tr>
+      <tr><td>Anvil-MOPD (9B)</td><td>88.2†</td><td>91.1†*</td><td>—</td><td>—</td><td>—</td><td><b>82.3†</b></td><td>—</td><td>—</td><td>50.5†</td><td>59.0†</td><td>—</td><td>—</td></tr>
+      <tr><td>SpaVLA (6B)</td><td>88.3†</td><td>63.5†</td><td><b>48.6†</b></td><td><b>95.1†</b></td><td><b>58.4†</b></td><td>79.1†</td><td><b>72.7†</b></td><td><b>87.2†</b></td><td>—</td><td>—</td><td>50.9†</td><td>81.2†</td></tr>
+      <tr class="sec"><td colspan="13">Controlled Local Runs &amp; Kairos (Codex P0 Queue)</td></tr>
+      <tr><td>Qwen3.5-9B + Raw Unscreened Mix</td>${'<td><span class="tbd">TBD</span></td>'.repeat(12)}</tr>
+      <tr class="ours-alt"><td>Kairos-4B (Kairos-Learn, Ours)</td>${'<td><span class="tbd">TBD</span></td>'.repeat(12)}</tr>
+      <tr class="ours"><td>Kairos-9B (Kairos-Learn, Ours)</td>${'<td><span class="tbd">TBD</span></td>'.repeat(12)}</tr>
+    </tbody></table>`,
+  t2: `<table>
+    <thead><tr><th>Verifier / Routing System (WorldScope + ASTERISM + RoboReward)</th><th>Scale</th><th>WorldScope ↑</th><th>ASTERISM ↑</th><th>RoboReward MAE ↓</th><th>5-Src LOSO F1/W-Rec ↑</th><th>Syn-QC Root F1 ↑</th><th>3-Layer AUROC ↑</th><th>Rel. Cost ↓</th></tr></thead>
+    <tbody>
+      <tr class="sec"><td colspan="9">Frontier General-Purpose Models († Published Source Protocols)</td></tr>
+      <tr><td>GPT-5 / GPT-5-mini</td><td>API</td><td>—</td><td>—</td><td>0.811 / 0.691†</td><td>—</td><td>—</td><td>—</td><td>100× / 50×</td></tr>
+      <tr><td>GPT-5.6-Luna / Gemini-2.5-Pro</td><td>API</td><td>37.02† / —</td><td>—</td><td>— / 0.902†</td><td>—</td><td>—</td><td>—</td><td>80×</td></tr>
+      <tr><td>Gemini-3-Pro / 3.1-Pro</td><td>API</td><td>37.18 / 37.44†</td><td>—</td><td>0.851† / —</td><td>—</td><td>—</td><td>—</td><td>80×</td></tr>
+      <tr><td>Claude Opus 4.8 / Local API Ref.</td><td>API</td><td>25.58† / —</td><td>—</td><td>—</td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td>100×</td></tr>
+      <tr class="sec"><td colspan="9">Open VLMs, Specialized Reward Models, Scripts &amp; Monotone Cascades</td></tr>
+      <tr><td>Qwen3-VL-4B / 8B</td><td>4B/8B</td><td>— / 21.48†</td><td>— / 47.4†</td><td>1.032 / 0.892†</td><td>—</td><td>—</td><td>—</td><td>1× / 2×</td></tr>
+      <tr><td>Qwen3.5-9B (Base)</td><td>9B</td><td>39.46†</td><td>65.7†</td><td>—</td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td>2×</td></tr>
+      <tr><td>WorldFlow-9B / CICA-9B</td><td>9B</td><td><b>64.34†</b></td><td><b>70.6†</b></td><td>—</td><td>—</td><td>—</td><td>—</td><td>2×</td></tr>
+      <tr><td>RoboReward-8B / Robometer-4B</td><td>8B/4B</td><td>—</td><td>—</td><td><b>0.665</b> / 0.720†</td><td>—</td><td>—</td><td>—</td><td>2× / 1×</td></tr>
+      <tr><td>Deterministic Script / Light GBDT (Phase 0 Gate)</td><td>Rule/Sm</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A / <span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td>0.05× / 0.1×</td></tr>
+      <tr><td>RouteLLM / FrugalGPT (10% Monotone)</td><td>4B+10%</td><td>—</td><td>—</td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td>11×</td></tr>
+      <tr class="ours-alt"><td>Kairos-Verify-4B / 9B (Local Only)</td><td>4B/9B</td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><b>1× / 2×</b></td></tr>
+      <tr class="ours"><td>Kairos-Verify-4B + Kairos-Route (5% Signed)</td><td>4B+5%</td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><b>5.9×</b></td></tr>
+    </tbody></table>`,
+  t3: `<table>
+    <thead><tr><th>Panel (a): Multi-Layer Transparent Stereo Depth</th><th>LayeredDepth (Q/T/P) ↑</th><th>Layer 3 (Q/P) ↑</th><th>MD-3k (All/Rev) ↑</th><th>Booster Bad2 ↓</th><th>Kairos L2+ F1 ↑</th></tr></thead>
+    <tbody>
+      <tr><td>Multi-head (DA-based)</td><td>61.34 / 70.57 / 82.56†</td><td>54.36 / 72.87†</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>SeeGroup</td><td>70.09 / 74.88 / 82.62†</td><td>63.75 / 69.14†</td><td>73.9 / 46.6†</td><td>—</td><td><span class="tbd">TBD</span></td></tr>
+      <tr><td>OrDepth (Final / +bg)</td><td><b>70.75 / 75.70 / 84.75†</b></td><td><b>67.75 / 77.03†</b></td><td>79.2/59.1† (<b>84.1/72.4†</b>)</td><td>—</td><td><span class="tbd">TBD</span></td></tr>
+      <tr><td>FoundationStereo (Zero-Shot)</td><td>—</td><td>—</td><td>—</td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td></tr>
+      <tr class="ours"><td>Kairos-Stereo (Kairos-Learn + L_JMC)</td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td></tr>
+    </tbody>
+    <thead><tr><th>Panel (b): 3D Grounding &amp; Transfer 3D QA (ROSS3D)</th><th>ScanRefer (@.25/@.5) ↑</th><th>Multi3DRefer (@.25/@.5) ↑</th><th>SQA3D (EM/EM-R) ↑</th><th>ScanQA (CIDEr/EM) ↑</th><th>3D Pass/96 | OOD-D ↑</th></tr></thead>
+    <tbody>
+      <tr><td>LLaVA-3D / Video-3D LLM (7B)</td><td>54.0/47.0 | 58.1/51.7†</td><td>— | 58.0/52.7†</td><td>55.6 | 58.6†</td><td>91.7 | 102.1†</td><td>—</td></tr>
+      <tr><td>ROSS3D (7B)</td><td><b>61.1 / 54.4†</b></td><td><b>59.6 / 54.3†</b></td><td><b>63.0 / 65.7†</b></td><td><b>107.0 / 30.8†</b></td><td>—</td></tr>
+      <tr><td>Spatial-9B Early → Raw Unscreened (Verified)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>— | 81.25 → <span class="neg">31.25</span></td></tr>
+      <tr><td>Spatial-9B Parent → +Oracle Depth d* (Verified)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>9 → <span class="ok">52</span> (0 reg.)</td></tr>
+      <tr><td>Controlled 105K SFT (XYZ vs. Decoupled (r, log d))</td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td></tr>
+      <tr class="ours"><td>Kairos-9B (Kairos-Learn + L_JMC + PA-GRPO)</td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td><td><span class="tbd">TBD</span></td></tr>
+    </tbody></table>`,
+  t4: `<table>
+    <thead><tr><th>VLA Policy (Extends SpaVLA T1 &amp; T6)</th><th>Google VM/VA ↑</th><th>WidowX ↑</th><th>SimplerEnv-Spatial (Ref/Rsn/Avg) ↑</th><th>LIB-Sp. ↑</th><th>LIB-Obj. ↑</th><th>LIB-Goal ↑</th><th>LIB-Long ↑</th><th>LIB-Avg ↑</th></tr></thead>
+    <tbody>
+      <tr><td>OpenVLA-7B</td><td>45.8 / 52.4†</td><td>4.2†</td><td>20.0 / 18.8 / 19.4†</td><td>84.7†</td><td>88.4†</td><td>79.2†</td><td>53.7†</td><td>76.5†</td></tr>
+      <tr><td>SpatialVLA-4B</td><td>70.0 / 65.8†</td><td>34.3†</td><td>21.2 / 19.0 / 20.1†</td><td>88.2†</td><td>89.9†</td><td>78.6†</td><td>55.5†</td><td>78.1†</td></tr>
+      <tr><td>π₀.₅</td><td>68.3 / 52.1†</td><td>57.1†</td><td>21.2 / 26.8 / 24.0†</td><td><b>98.8†</b></td><td>98.2†</td><td>98.0†</td><td>92.4†</td><td>96.9†</td></tr>
+      <tr><td>InternVLA-M1</td><td>82.6 / 66.0†</td><td>67.2†</td><td>38.1 / 36.4 / 37.3†</td><td>98.0†</td><td>99.0†</td><td>93.8†</td><td>92.6†</td><td>95.9†</td></tr>
+      <tr><td>OpenVLA-OFT</td><td>—</td><td>—</td><td>—</td><td>97.6†</td><td>98.4†</td><td>97.9†</td><td>94.5†</td><td>97.1†</td></tr>
+      <tr><td>SpaVLA (6B)</td><td><b>83.1 / 75.1†</b></td><td><b>68.8†</b></td><td><b>68.3 / 62.9 / 65.6†</b></td><td>98.6†</td><td><b>100.0†</b></td><td><b>99.2†</b></td><td><b>96.6†</b></td><td><b>98.6†</b></td></tr>
+      <tr class="ours-alt"><td>SpaVLA + Kairos-Curated Data (P1)</td>${'<td><span class="tbd">TBD</span></td>'.repeat(8)}</tr>
+      <tr class="ours"><td>Kairos-VLA (Kairos-Learn Backbone, P1)</td>${'<td><span class="tbd">TBD</span></td>'.repeat(8)}</tr>
+    </tbody></table>`,
+  t5: `<table>
+    <thead><tr><th>Codex Execution Queue (todo_exp.sh)</th><th>Phase</th><th>Isolated Mechanism / Comparison</th><th>Primary Acceptance Gate</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>E0 · Necessity Gate (Scripts &amp; GBDT vs API)</td><td>Phase 0</td><td>Deterministic Blender tools vs. frozen GBDT vs. frontier API</td><td>Quantify rule/GBDT gap on real + optical strata</td><td><span class="tbd">QUEUED</span></td></tr>
+      <tr><td>E2 · Kairos-Verify-4B/9B + Kairos-Route</td><td>Phase 1 (P0)</td><td>Stage 1 Distillation + Stage 2 PA-GRPO + 5% Signed Routing</td><td>LOSO Worst-Rec ≥ 90%, 15–50× cost cut, beat RouteLLM</td><td><span class="tbd">QUEUED</span></td></tr>
+      <tr><td>E3 · Multi-Layer Stereo &amp; 105K Decoupling</td><td>Phase 1 (P0)</td><td>XYZ vs. (r, log d) + L_JMC across Stereo/ScanRefer/SQA3D</td><td>Reverse OOD Depth collapse (31.25% → &gt;81%)</td><td><span class="tbd">QUEUED</span></td></tr>
+      <tr><td>E1 · General &amp; Spatial Understanding (4B/9B)</td><td>Phase 1 (P0)</td><td>12 SpaVLA/Anvil spatial + general benchmarks</td><td>Dual-protocol exact/logit scoring, zero format crash</td><td><span class="tbd">QUEUED</span></td></tr>
+      <tr><td>E5a/b/c/d · Pipelines, Paradigms, 7 Ablations, 1×→8×</td><td>Phase 2 (P0)</td><td>Anvil/DataComp/FoundationStereo; SFT/DPO/GRPO/CICA vs PA-GRPO+JMC</td><td>Clustered bootstrap 95% CI (B=2000)</td><td><span class="tbd">QUEUED</span></td></tr>
+      <tr><td>E4 · Embodied Manipulation Transfer</td><td>Phase 2 (P1)</td><td>SpaVLA architecture on SimplerEnv-Spatial &amp; LIBERO</td><td>Exceed SpaVLA 65.6% SimplerEnv-Spatial &amp; 98.6% LIBERO</td><td><span class="tbd">QUEUED</span></td></tr>
+    </tbody></table>`
+};
+
+const content = document.getElementById('tabContent');
+const tabs = document.querySelectorAll('.tab');
+function renderTab(id){
+  content.innerHTML = TABLES[id];
+  tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+}
+tabs.forEach(t => t.addEventListener('click', () => renderTab(t.dataset.tab)));
+renderTab('t1');
+
+function zoom(src){
+  document.getElementById('lbImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function applyLang(l){
+  lang = l === 'en' ? 'en' : 'zh';
+  document.documentElement.lang = lang;
+  document.getElementById('langToggle').textContent = lang === 'zh' ? 'EN' : '中文';
+  document.querySelectorAll('[data-zh][data-en]').forEach(el => {
+    el.textContent = el.dataset[lang];
+  });
+}
+let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+applyLang(lang);
+document.getElementById('langToggle').addEventListener('click', () => {
+  applyLang(lang === 'zh' ? 'en' : 'zh');
+});
+</script>
+</body>
+</html>

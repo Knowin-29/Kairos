@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kairos · The last policy query and the last arm motion</title>
+<meta name="description" content="Follow the final action block of a robot placing an object. Compare the timing of release, policy calls and physical settlement across 27 simulated tasks.">
+<meta name="theme-color" content="#fcfbf8"><link rel="icon" href="assets/kairos.svg">
+<link rel="stylesheet" href="placement.css">
+<script>if(location.protocol!=='file:'&&/^#(replay|control|localization|camera-study|external|format-study|reproduce|pooled|checkpoints|models)$/.test(location.hash))location.replace('archive.html'+location.search+location.hash)</script>
+</head><body>
+<header><nav><a class="brand" href="#start"><img src="assets/kairos.svg" alt="">Kairos</a>
+<a href="#measure" data-zh="对照实验">Experiments</a><a href="#timing" data-zh="收尾动作">Timing</a><a href="archive.html" id="archive" data-zh="历史实验">Archive</a>
+<button id="language">中文</button><a class="repo" href="https://github.com/Knowin-29/Kairos">GitHub ↗</a></nav></header>
+<main id="start">
+<section class="hero">
+<div><div class="kicker" data-zh="机器人放置　/　仿真实验">ROBOTIC PLACEMENT　/　SIMULATION</div>
+<h1><span data-zh="最后一次预测">The last query.</span><br><em data-zh="最后一步动作">The last motion.</em></h1>
+<p class="intro" data-zh="一步张爪指令发出后，手臂还能继续动，物体也可能正在下落。Kairos 把模型调用、手臂动作和物体落稳分开计量。">One prediction can contain the release and several more arm movements. Kairos separates the cost of the last prediction from the motion that follows.</p>
+<div class="actions"><a class="button" href="#measure" data-zh="看配对结果 ↓">Compare outcomes ↓</a><a href="https://github.com/Knowin-29/Kairos/blob/main/docs/placement.md" data-zh="复现实验 ↗">Reproduce ↗</a></div>
+</div>
+<div class="viewer">
+<div class="label"><b data-zh="橙汁盒入篮">Orange juice into the basket</b><output id="step"></output></div>
+<div class="frames"><figure><img id="wrist" src="assets/placement/4-wrist.png" width="256" height="256" alt="Wrist camera"><figcaption data-zh="腕部">Wrist</figcaption></figure>
+<figure><img id="main" src="assets/placement/4-main.png" width="256" height="256" alt="Scene camera"><figcaption data-zh="外部">Scene</figcaption></figure></div>
+<div class="scrub"><button id="back" aria-label="Previous frame">←</button><input type="range" id="frame" min="0" max="8" value="4" aria-label="Recorded frame"><button id="next" aria-label="Next frame">→</button></div>
+<p id="moment" aria-live="polite"></p>
+</div>
+</section>
+<div class="stripe">
+<div><b>27</b><span data-zh="仿真放置任务">placement tasks</span></div>
+<div><b>432</b><span data-zh="配对测试起点">matched test starts</span></div>
+<div><b>260</b><span data-zh="统一终点步数">steps per rollout</span></div>
+<div><b>2 mm</b><span data-zh="末五步位置变化上限">final position tolerance</span></div>
+</div>
+<section id="measure">
+<div class="kicker" data-zh="01　/　重放相同起点">01　/　MATCHED STARTS</div>
+<h2 data-zh="撤手动作会改变策略排名">A common lift changes the ranking</h2>
+<p class="intro" id="takeaway"></p>
+<div class="bar"><div class="pills" id="schedule"><button value="h5" data-zh="每 5 步">Every 5 steps</button><button value="h10" data-zh="每 10 步">Every 10 steps</button></div>
+<div class="pills" id="suite"><button value="both" data-zh="全部">All</button><button value="Room">Room</button><button value="Bowl">Bowl</button></div></div>
+<div class="bar modes"><div class="pills" id="comparison" aria-label="Motion comparison"><button value="original" data-zh="各自的收尾动作">Original</button><button value="common" data-zh="统一短抬">Same lift</button><button value="refit" data-zh="重新校准">Recalibrated</button></div></div>
+<p id="context" class="sub" aria-live="polite"></p>
+<div class="sheet"><table><thead><tr><th data-zh="控制策略">Controller</th><th data-zh="放稳">Settled</th><th data-zh="每次平均调用">Calls / start</th><th data-zh="挽回">Rescued</th><th data-zh="损失">Lost</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="sub" id="breakdown"></p>
+<p class="sub" data-zh="同一行的挽回和损失都相对同频率全程控制计算。每 5 步一组时，序贯规则在校准阶段选中了全程控制。调用次数只计算视觉动作模型的前向推理。">Rescues and losses refer to uninterrupted control at the selected frequency. At five steps per query, the sequential rule falls back to uninterrupted control after calibration. Calls count model forwards.</p>
+</section>
+<section id="timing">
+<div class="kicker" data-zh="02　/　相同的模型调用次数">02　/　IDENTICAL QUERY COUNTS</div>
+<h2 data-zh="手指脱离与物体落稳">Finger clearance and support</h2>
+<div class="pair"><div><div class="frames"><figure><img src="assets/placement/open-bowl.png" alt="Open gripper held in place" width="256" height="256"><figcaption data-zh="原地张爪">Open in place</figcaption></figure><figure><img src="assets/placement/lift-bowl.png" alt="Open fingers lifted above the bowl" width="256" height="256"><figcaption data-zh="张爪上抬">Open and lift</figcaption></figure></div>
+<p class="sub" data-zh="配对的 Bowl 示例。第 100 步结束模型控制，两条路径各调用 8 次。第 260 步碗都在盘上，只有右图的手指已脱离。">Paired Bowl replay. Both paths end policy calls at step 100, after eight predictions. At step 260 the bowl sits on the plate in both images. Only the lifted fingers have cleared it.</p>
+</div><div class="timings"><div id="cuts"></div><p class="sub" id="cost"></p></div></div>
+</section>
+<section id="block">
+<div class="kicker" data-zh="同一段动作　/　相同的调用次数">ONE PREDICTION　/　EQUAL CALLS</div>
+<h2 data-zh="动作块里剩余的指令">The remaining commands matter</h2>
+<p data-zh="每一行只改变手臂停下的时刻。三种条件结束后都保持张爪、手臂静止，仿真持续到第 260 步。时序集成对两次重叠预测取加权平均。">Each row changes when the arm stops within an existing prediction. The fingers then stay open with zero arm increments through step 260. The ensemble averages two overlapping predictions.</p>
+<div class="bar"><div class="pills" id="cutSuite"><button value="Bowl">Bowl</button><button value="Room">Room</button><button value="both" data-zh="全部">All</button></div><div class="pills" id="reading"><button value="values" data-zh="稳定放置">Settled</button><button value="goal" data-zh="原生目标">Native goal</button></div></div>
+<div class="sheet"><table><thead><tr><th data-zh="执行频率">Schedule</th><th data-zh="总调用">Calls</th><th data-zh="张爪前">Before</th><th data-zh="一步后">One step</th><th data-zh="块末">End</th></tr></thead><tbody id="blockRows"></tbody></table></div>
+<p class="sub" id="blocknote" aria-live="polite"></p>
+</section>
+<section id="allocation"><div class="kicker" data-zh="03　/　固定模型调用总数">03　/　MATCHED QUERY TOTALS</div>
+<h2 data-zh="把 93 次额外调用分给 16 个起点">93 more calls for 16 starts</h2>
+<p data-zh="每 10 步调用一次时，432 个起点中有 416 个在首次松爪时退出。其余 16 个若立即上抬，全部失败。模型在这些起点继续控制，最终放稳了 8 个。">At ten steps per query, 416 of the 432 starts ended policy control at first release. Immediate lifting failed on all 16 deferred starts. Eight of those placements settled after further control.</p>
+<div class="sheet"><table><thead><tr><th data-zh="时机与动作">Timing and motion</th><th data-zh="总调用">Calls</th><th data-zh="放稳次数">Settled</th></tr></thead>
+<tbody>
+<tr><td data-zh="立即上抬">Lift immediately</td><td>4,888</td><td>375</td></tr>
+<tr><td data-zh="每个任务内重新分配等待时长，再上抬">Reassign delays within each task, then lift</td><td>4,981</td><td>376.25¹</td></tr>
+<tr><td data-zh="联合选择时机与动作">Select timing and motion</td><td>4,981</td><td>382</td></tr>
+<tr class="focus"><td data-zh="固定所选时机，动作统一为上抬">Preserve selected times, always lift</td><td>4,981</td><td>383</td></tr>
+</tbody></table></div>
+<p class="sub" data-zh="¹ 同任务内所有可行分配的精确均值。固定时机统一上抬是对本批结果的事后拆解，分母为 432 个起点。">¹ Exact mean over all feasible assignments within each task. Replacing the final motion while preserving selected times is a retrospective analysis of these 432 starts.</p>
+</section>
+<section class="earlier" id="reference"><div class="kicker" data-zh="04　/　直接执行基线">04　/　THE DIRECT REFERENCE</div>
+<h2 data-zh="旧版 Room 多成功的那一次">One more success in the earlier Room study</h2>
+<p data-zh="272 个起点在三个时限下共 816 次读数。直接执行成功 635 次。405 次重规划挽回了 8 次，同时损失 7 次，最终成功 636 次。只在中间时限重规划 270 次也达到 636 次。净差为 0.12 个百分点，按任务重采样的 95% 区间为 −0.86 至 1.23。">Across 272 starts and three deadlines, acting immediately succeeded in 635 of 816 readings. Allocating 405 replans rescued eight placements and lost seven, for 636. Replanning 270 times at the middle deadline alone also reached 636. The paired difference was 0.12 percentage points, with a task-bootstrap 95% interval from −0.86 to 1.23.</p>
+<p data-zh="即使提前知道两条轨迹的结局，也只能挽回直接执行的 181 次失败中的 11 次。因此，新实验把控制策略放到同一物理时钟下，每个起点只计一次最终结果。">Even hindsight could repair just 11 of the 181 failures by switching to the fresh plan. The placement experiment gives each start a single final reading on a shared physical clock.</p>
+</section>
+<footer><strong>Kairos</strong><a id="legacy" href="archive.html" data-zh="独立研究 · 旧版控制、三维定位与答案格式 ↗">Independent studies · Earlier control, 3D and response format ↗</a><a href="https://github.com/Knowin-29/Kairos/blob/main/docs/data/placements.json" data-zh="逐任务统计 ↗">Task counts ↗</a></footer>
+</main>
+<script src="placement-data.js"></script><script src="placement.js"></script>
+</body></html>
